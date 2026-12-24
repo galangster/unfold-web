@@ -88,7 +88,7 @@ export function Sky() {
 
       const { width, height } = frame;
       const tall = canvas.offsetHeight;
-      const shape = `${width} ${height} ${tall} ${document.body.scrollHeight}`;
+      const shape = `${width} ${height} ${tall} ${document.body.scrollHeight} ${document.fonts.status}`;
       if (shape !== size) {
         size = shape;
         const scale = quality * Math.min(window.devicePixelRatio, width < 700 ? 1.5 : 1.25, 1800 / width);
@@ -106,10 +106,16 @@ export function Sky() {
           edge: Math.min((0.065 * width) / height, 0.1),
           ground: dark ? [0.039, 0.039, 0.039] : [0.98, 0.969, 0.949],
         };
-        marks = [...document.querySelectorAll<HTMLElement>("[data-sky]")].map((element) => ({
-          top: pageTop(element),
-          scene: element.dataset.sky!.split(" ").map(Number) as Scene,
-        }));
+        marks = [...document.querySelectorAll<HTMLElement>("[data-sky]")].map((element) => {
+          const top = pageTop(element);
+          const scene = element.dataset.sky!.split(" ").map(Number) as Scene;
+          // The first horizon stays below the words by the button, where the window is short.
+          const button = element.querySelector(".hero-get");
+          const under = button ? Math.min(0.99, (pageTop(button) + button.clientHeight + 16 - top) / height) : 0;
+          scene[0] = Math.max(scene[0], under);
+          scene[5] = Math.max(scene[5], under);
+          return { top, scene };
+        });
       }
 
       const middle = frame.y + height / 2;

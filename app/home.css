@@ -53,7 +53,7 @@ html:not(.phone-on) .phone-hint { display: none; }
 .duo { height: 300svh; }
 .duo .step-words { grid-template-rows: auto auto; align-content: space-between; justify-items: center; padding-block: 12svh 6svh; text-align: center; }
 .duo .step-words h2 { max-width: none; font-size: clamp(2.5rem, min(5vw, 9svh), 5rem); }
-.duo .step-words > div { max-width: 36rem; }
+.duo .step-words > div { max-width: 36rem; text-shadow: 0 0 .5em #0a0a0a, 0 0 1em #0a0a0a; }
 .duo-shot { display: none; }
 html:not(.phone-on) .duo-shot { display: block; position: absolute; top: 50%; left: 50%; width: min(48rem, 84vw, 78svh); height: auto; border-radius: 2rem; box-shadow: 0 0 0 9px #0c0c0d, 0 0 0 11px #cfc9bf; translate: -50% -50%; }
 /* Until the 3D phone is ready, or without it, every step shows its own picture. */
