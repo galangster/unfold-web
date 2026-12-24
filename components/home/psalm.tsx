@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { PSALM_23, type Translation } from "@/content/psalm-23";
 
 // The app's highlighter inks on paper.
@@ -15,7 +15,7 @@ const INKS = [
 const withLord = (line: string) =>
   line.split(/(?<=\b[Tt]he )(Lord)\b/).map((part, i) => (part === "Lord" ? <span key={i} className="lord">Lord</span> : <Fragment key={i}>{part}</Fragment>));
 
-export function Psalm() {
+export function Psalm({ children }: { children: ReactNode }) {
   const [translation, setTranslation] = useState<Translation>("BSB");
   const [ink, setInk] = useState(0);
   const [marks, setMarks] = useState<Record<number, number>>({ 1: 0 });
@@ -25,19 +25,22 @@ export function Psalm() {
 
   return (
     <div className="psalm">
-      <div className="psalm-tools">
-        <fieldset className="psalm-inks">
-          <legend>Highlighter</legend>
-          {INKS.map(({ name, dot }, i) => (
-            <button key={name} type="button" aria-label={name} aria-pressed={i === ink} onClick={() => setInk(i)} style={{ "--dot": dot } as CSSProperties} />
-          ))}
-        </fieldset>
-        <fieldset className="psalm-text">
-          <legend>Translation</legend>
-          {(Object.keys(PSALM_23) as Translation[]).map((key) => (
-            <button key={key} type="button" aria-label={PSALM_23[key].name} aria-pressed={key === translation} onClick={() => setTranslation(key)}>{key}</button>
-          ))}
-        </fieldset>
+      <div className="psalm-side">
+        {children}
+        <div className="psalm-tools">
+          <fieldset className="psalm-inks">
+            <legend>Highlighter</legend>
+            {INKS.map(({ name, dot }, i) => (
+              <button key={name} type="button" aria-label={name} aria-pressed={i === ink} onClick={() => setInk(i)} style={{ "--dot": dot } as CSSProperties} />
+            ))}
+          </fieldset>
+          <fieldset className="psalm-text">
+            <legend>Translation</legend>
+            {(Object.keys(PSALM_23) as Translation[]).map((key) => (
+              <button key={key} type="button" aria-label={PSALM_23[key].name} aria-pressed={key === translation} onClick={() => setTranslation(key)}>{key}</button>
+            ))}
+          </fieldset>
+        </div>
       </div>
       <div className="psalm-page">
         <h3><span>Psalm</span> 23</h3>

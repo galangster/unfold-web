@@ -9,17 +9,18 @@ uniform float uTime, uHorizon, uSun, uDay, uGlow, uStars;
 uniform vec2 uPointer;
 uniform vec3 uPulse;
 
-const vec3 NIGHT = vec3(.0392);
-const vec3 PAPER = vec3(.9804, .9686, .9490);
-const vec3 GOLD = vec3(.7843, .6471, .3608);
-const vec3 HOT = vec3(1., .955, .85);
-
+float square(float x) { return x * x; }
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
 }
-float pool(vec2 at, vec2 size) { vec2 d = at / size; return exp(-dot(d, d) * 3.); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y);
+}
+float cloud(vec2 p) { return noise(p) * .55 + noise(p * 2.1 + 7.) * .3 + noise(p * 4.3 + 3.) * .15; }
 
 float stars(vec2 at, float scale, float chance) {
   vec2 cell = floor(at * scale);
@@ -27,61 +28,77 @@ float stars(vec2 at, float scale, float chance) {
   if (seed < 1. - chance) return 0.;
   vec2 place = vec2(hash(cell + 7.1), hash(cell + 3.7)) * .7 + .15;
   float d = length(fract(at * scale) - place) / scale;
-  float size = (.0006 + .0009 * hash(cell + 1.3));
-  float twinkle = .55 + .45 * sin(uTime * (.4 + seed) + seed * 40.);
-  return smoothstep(size + 1.2 / uSize.y, size * .3, d) * twinkle * (.3 + .7 * hash(cell + 9.2));
+  float bright = pow(hash(cell + 9.2), 3.);
+  float size = .0005 + .0009 * bright;
+  float twinkle = .7 + .3 * sin(uTime * (.5 + seed) + seed * 40.);
+  return (smoothstep(size + 1.1 / uSize.y, size * .3, d) * (.25 + .75 * bright) + exp(-d * 260.) * bright * bright * .35) * twinkle;
 }
 
 void main() {
   float aspect = uSize.x / uSize.y;
   vec2 at = vec2((gl_FragCoord.x - .5 * uSize.x) / uSize.y, 1. - gl_FragCoord.y / uSize.y);
   float across = at.x / (.5 * aspect);
-  float horizon = uHorizon + min(.065 * aspect, .1) * across * across;
-  float air = smoothstep(1. / uSize.y, -1. / uSize.y, at.y - horizon);
-  vec2 sun = vec2(uPointer.x * .03, uHorizon - uSun);
+  float limb = uHorizon + min(.065 * aspect, .1) * across * across;
+  float up = limb - at.y;
+  float air = smoothstep(-.8 / uSize.y, .8 / uSize.y, up);
+  float high = max(up, 0.);
+  vec2 sun = vec2(uPointer.x * .02, uHorizon - uSun);
 
-  // The light behind the horizon, or around the sun once it is up.
-  vec2 heart = vec2(sun.x, min(sun.y, uHorizon));
-  float wide = min(.62 * aspect, 1.);
-  float angle = atan(at.y - sun.y, at.x - sun.x);
-  float rays = 1. + .1 * sin(angle * 9. + uTime * .06) * sin(angle * 17. - uTime * .045);
-  float glow = (pool(at - heart, vec2(wide, .62)) * .5 + pool(at - heart, vec2(wide * .5, .26)) * .55) * rays * uGlow * air;
-  float edge = exp(-pow((at.y - horizon) * uSize.y / 1.3, 2.)) * exp(-across * across * 3.5) * min(uGlow, 1.);
+  // Light bends around the edge of the world: thin and bright at the edge, long and faint above it.
+  float reach = across * across + .5 * at.x * at.x;
+  float light = exp(-high * 34.) * exp(-reach * 1.7) * .62
+    + exp(-high * 9.) * exp(-reach * 2.3) * .30
+    + exp(-high * 3.1) * exp(-reach * 1.9) * .17;
+  light *= uGlow * (.94 + .06 * noise(vec2(across * 3., uTime * .12)));
+  float away = length((at - sun) * vec2(1., 1.12));
+  float risen = smoothstep(-.03, .05, uSun);
+  float bloom = (.95 * exp(-away * away * 420.) + .5 * exp(-away * 15.) + .16 * exp(-away * 4.2)) * risen;
+  bloom += .22 * exp(-abs(at.y - sun.y) * 95.) * exp(-abs(at.x) * 3.6) * risen;
+  light = max(light + bloom * uGlow, 1e-4);
+  light += .035 * exp(-dot(at - .5 * uPointer * vec2(aspect, 1.) - vec2(0., .5), at - .5 * uPointer * vec2(aspect, 1.) - vec2(0., .5)) * 9.) * min(1., abs(uPointer.x) * 50.);
 
-  float away = length(at - sun);
-  float up = smoothstep(-.03, .06, uSun);
-  float disc = (smoothstep(.024, .012, away) + .75 * exp(-away * away / .0035) + .3 * exp(-away * away / .022)) * up * air;
-
-  // Morning is a front of light that leaves the sun and crosses the page.
-  float flood = smoothstep(0., .4, uDay * 2.6 - away * .95 - (1. - air) * .35);
-  float front = flood * (1. - flood) * 4.;
-
-  vec2 finger = at - vec2(uPointer.x * .5 * aspect, uPointer.y * .5 + .5);
-  float touch = pool(finger, vec2(.3)) * .07 * min(1., abs(uPointer.x) * 50.);
-
-  float ring = 0.;
   if (uPulse.z >= 0.) {
     float far = length(at - uPulse.xy);
-    ring = exp(-pow((far - uPulse.z * .5) / .012, 2.)) * (1. - uPulse.z) * .5 + exp(-far * far / .02) * (1. - uPulse.z) * .5;
+    light += exp(-far * 26.) * (1. - uPulse.z) * .8 + exp(-far * 6.) * (1. - uPulse.z) * .14;
   }
 
-  float light = glow + touch * air + ring * .5;
-  vec3 night = mix(NIGHT, mix(GOLD, vec3(.95, .82, .56), clamp(glow * .5, 0., 1.)), clamp(light * .82, 0., .92));
-  night += GOLD * edge * .85;
-  float dust = 0.;
-  if (uStars > 0. && flood < 1.) {
-    vec2 drift = uPointer * -.006;
-    dust = stars(at + drift, 15., .3) + stars(at + drift * 2. + 4., 28., .16) * .7;
-    dust *= uStars * air * (1. - clamp(glow * 1.4, 0., 1.));
+  vec3 night = mix(vec3(.034, .034, .037), vec3(.022, .025, .036), smoothstep(.1, .9, high) * .8);
+  if (uStars > 0. && uDay < 1.) {
+    vec2 drift = uPointer * -.006 + vec2(uTime * .0006, 0.);
+    float river = exp(-square((at.y - .34 + at.x * .42) * 3.2));
+    float mist = cloud(at * 3.2 + 11.) * cloud(at * 7. + 2.);
+    float dust = stars(at + drift, 13., .26) + stars(at + drift * 2. + 4., 27., .15 + .2 * river) * .75 + stars(at + drift * 3. + 9., 55., .05 + .22 * river) * .5;
+    vec3 far = vec3(1., .96, .89) * dust + vec3(.62, .56, .60) * river * mist * .17;
+    // A falling star now and then.
+    float turn = floor(uTime / 11.), when = fract(uTime / 11.) * 11.;
+    vec2 start = vec2((hash(vec2(turn, 3.)) - .5) * aspect * .8, .08 + .2 * hash(vec2(turn, 8.)));
+    vec2 way = normalize(vec2(hash(vec2(turn, 5.)) > .5 ? 1. : -1., .42));
+    vec2 back = at - start - way * when * .85;
+    float along = clamp(dot(back, -way), 0., .16);
+    float trail = exp(-square(length(back + way * along) * 900. / (1. - along * 5.))) * (1. - along / .16);
+    far += vec3(1., .93, .8) * trail * step(when, .7) * step(1., turn) * smoothstep(.7, .3, when);
+    night += far * uStars * exp(-light * 5.);
   }
-  night += vec3(.96, .92, .85) * dust;
-  night = mix(night, HOT, clamp(disc, 0., 1.));
+  // Each color fades at its own pace, so the light runs from white through gold to ember.
+  vec3 glow = vec3(pow(light, .92), pow(light, 1.16) * .84, pow(light, 1.62) * .62) * 1.18;
+  night += glow * (1. - night);
+  vec3 ground = vec3(.031) + vec3(.9, .62, .3) * exp(min(up, 0.) * 26.) * exp(-reach * 2.2) * .085 * uGlow;
+  night = mix(ground, night, air);
 
-  vec3 day = mix(PAPER, vec3(.905, .775, .48), clamp(glow * .5 + touch * 1.6, 0., .75));
-  day = mix(day, GOLD, edge * .5);
-  day = mix(day, vec3(1., .99, .96), clamp(disc, 0., 1.));
-
-  vec3 color = mix(night, day, flood) + front * GOLD * .16;
-  color += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 160.;
+  // Morning comes up from the edge of the world. Leaves move in the window light.
+  float lit = smoothstep(0., 1., uDay * 2.05 - abs(up) * 1.05);
+  vec3 color = night;
+  if (lit > 0.) {
+    vec2 wind = vec2(sin(uTime * .21), cos(uTime * .17)) * .05 + uPointer * .015;
+    vec2 slant = vec2(at.x * .86 + at.y * .5, at.y * .86 - at.x * .5);
+    float leaves = cloud(slant * vec2(3.4, 2.2) + wind * 1.6 + 5.);
+    float shade = smoothstep(.62, .36, leaves) * smoothstep(-.1, .75, .55 + at.x * .55 / max(aspect, .7) - at.y * .5 + .2 * cloud(slant * 1.3 + wind));
+    float warm = exp(-dot(at - vec2(.32 * aspect, -.05), at - vec2(.32 * aspect, -.05)) * 1.1);
+    vec3 day = vec3(.980, .968, .949) + vec3(.02, .012, -.018) * warm;
+    day -= vec3(.045, .066, .100) * shade;
+    day -= vec3(.0, .012, .035) * uGlow * smoothstep(.2, 1.1, at.y);
+    color = mix(night, day, lit) + vec3(.50, .27, .05) * lit * (1. - lit) * 1.25;
+  }
+  color += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 140.;
   gl_FragColor = vec4(color, 1.);
 }`;

@@ -30,7 +30,7 @@ it("answers a feeling, then offers its next passage", () => {
 });
 
 it("highlights a verse, clears it, and keeps it across translations", () => {
-  show(<Psalm />);
+  show(<Psalm>Mark a line</Psalm>);
   const verse = () => box.querySelectorAll<HTMLElement>("ol button")[3];
   tap(verse());
   tap(button("King James Version"));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, ease, onFrame, pageTop } from "./engine";
+import { clamp, ease, footerRise, onFrame, pageTop } from "./engine";
 import { FRAGMENT, VERTEX } from "./sky-shader";
 
 // horizon, sun, day, glow, stars, narrow horizon: written by `skyAt`.
@@ -52,15 +52,24 @@ export function Sky() {
     );
 
     let marks: { top: number; scene: Scene }[] = [];
+    let footer = Infinity;
     let size = "";
     let last = -1;
     let ready = false;
+    // Slower graphics get a coarser sky, which is soft enough not to show it.
+    let quality = 1;
+    let slow = 0;
+    let before = 0;
 
     const lost = (event: Event) => { event.preventDefault(); root.classList.remove("sky-on"); };
     canvas.addEventListener("webglcontextlost", lost);
 
     const off = onFrame((frame) => {
       if (gl.isContextLost()) return;
+      const took = frame.time - before;
+      before = frame.time;
+      slow = took > 0.024 && took < 0.25 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 30 && quality > 0.5) { slow = 0; quality *= 0.75; size = ""; }
       const pulsing = frame.time - pulse.at < 1.6;
       // While nothing moves, the stars only need a few frames a second.
       if (!frame.moved && !pulsing && (frame.still || frame.time - last < 1 / 15)) return;
@@ -70,10 +79,12 @@ export function Sky() {
       const shape = `${width} ${height} ${document.body.scrollHeight}`;
       if (shape !== size) {
         size = shape;
-        const scale = Math.min(window.devicePixelRatio, width < 700 ? 1.5 : 1.25, 1800 / width);
+        const scale = quality * Math.min(window.devicePixelRatio, width < 700 ? 1.5 : 1.25, 1800 / width);
         canvas.width = Math.round(width * scale);
         canvas.height = Math.round(height * scale);
         gl.viewport(0, 0, canvas.width, canvas.height);
+        const end = document.querySelector(".site-footer");
+        footer = end ? pageTop(end) : Infinity;
         marks = [...document.querySelectorAll<HTMLElement>("[data-sky]")].map((element) => ({
           top: pageTop(element),
           scene: element.dataset.sky!.split(" ").map(Number) as Scene,
@@ -88,7 +99,7 @@ export function Sky() {
         mark.scene.forEach((value, i) => { scene[i] += (value - scene[i]) * passed; });
       }
       const [wide, sun, light, glow, stars, narrow] = scene;
-      const horizon = width > 860 || width > height ? wide : narrow;
+      const horizon = (width > 860 || width > height ? wide : narrow) - footerRise(frame.y, height, footer);
       // Dusk and dawn pass quickly: words are hardest to read halfway.
       const day = clamp((light - 0.5) * 1.8 + 0.5);
       // Light spreads from the middle, so a narrow window is bright sooner.

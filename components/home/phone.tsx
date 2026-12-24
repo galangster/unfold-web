@@ -1,34 +1,136 @@
-import Image, { type StaticImageData } from "next/image";
-import type { Ref } from "react";
-import companion from "./shots/companion.webp";
-import journal from "./shots/journal.webp";
-import psalm from "./shots/psalm.webp";
-import readingBar from "./shots/reading-bar.webp";
-import readingPage from "./shots/reading-page.webp";
-import readingTabs from "./shots/reading-tabs.webp";
-import today from "./shots/today.webp";
+"use client";
 
-function Shot({ src, className, first }: { src: StaticImageData; className?: string; first?: boolean }) {
-  return <Image src={src} alt="" className={className} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : "auto"} />;
-}
+import { useEffect, useRef } from "react";
+import { clamp, ease, footerRise, onFrame, pageTop } from "./engine";
+import { createPhone, type Pose } from "./phone-gl";
+import { LONG, loadScreens } from "./screens";
 
-/** Real screens of the app, one on top of the other. `DayStory` decides which one shows. */
-export function Phone({ ref }: { ref: Ref<HTMLDivElement> }) {
-  return (
-    <div ref={ref} className="phone" aria-hidden="true">
-      <div className="phone-glass">
-        <div className="phone-screen" data-screen><Shot src={today} first /></div>
-        <div className="phone-screen is-paper" data-screen>
-          <div className="phone-scroll"><Shot src={readingPage} /></div>
-          <Shot src={readingBar} className="phone-bar" />
-          <Shot src={readingTabs} className="phone-tabs" />
-        </div>
-        <div className="phone-screen is-paper" data-screen><Shot src={psalm} /></div>
-        <div className="phone-screen" data-screen><Shot src={companion} /></div>
-        <div className="phone-screen" data-screen><Shot src={journal} /></div>
-        <div className="phone-status"><span>9:41</span><i /><svg viewBox="0 0 54 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1" /><rect x="5" y="4.5" width="3" height="7.5" rx="1" /><rect x="10" y="2" width="3" height="10" rx="1" /><rect x="30" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45" /><rect x="32" y="2.5" width="17" height="7" rx="2" /><rect x="52" y="4" width="1.6" height="4" rx=".8" opacity=".5" /></svg></div>
-        <div className="phone-gleam" />
-      </div>
-    </div>
-  );
+type Stop = Pose & {
+  screen: number;
+  /** Turns all the way round on the way in, so the screen changes while its back shows. */
+  spin?: 1 | -1;
+  rise?: true;
+  /** Moves here at once, while out of view. */
+  cut?: true;
+  day?: number;
+  glow?: number;
+};
+
+const away: Stop = { x: -0.1, y: 1.3, size: 0.8, rx: 0.3, ry: 0.3, rz: -0.06, screen: 4 };
+// Where the phone is when a section marked `data-phone` holds the window. x is a
+// share of the window's width, y and size of its height, from the middle. `tall` is a phone held upright, `low` one on its side.
+const STOPS: Record<string, { wide: Stop; tall: Partial<Stop>; low?: Partial<Stop> }> = {
+  hero: { wide: { x: 0, y: -0.68, size: 0.98, rx: -0.62, ry: 0, rz: 0, screen: 0, glow: 1 }, tall: { y: -0.6, size: 0.74 }, low: { x: 0.25, y: -0.3, size: 1.15, rx: -0.5, ry: -0.3 } },
+  today: { wide: { x: 0, y: -0.04, size: 0.82, rx: -0.04, ry: -0.3, rz: 0, screen: 0, glow: 1.1 }, tall: { y: 0.105, size: 0.58, ry: -0.24 } },
+  reading: { wide: { x: 0.2, y: -0.05, size: 0.87, rx: 0.06, ry: -0.5, rz: -0.05, screen: 1, spin: 1, day: 1 }, tall: { x: 0, y: 0.105, size: 0.58, ry: -0.26, rz: 0 } },
+  bible: { wide: { x: -0.2, y: -0.05, size: 0.87, rx: 0.06, ry: 0.5, rz: 0.05, screen: 2, day: 1 }, tall: { x: 0, y: 0.105, size: 0.58, ry: 0.26, rz: 0 } },
+  companion: { wide: { x: 0.2, y: -0.05, size: 0.87, rx: -0.06, ry: -0.46, rz: 0.05, screen: 3, spin: -1, glow: 0.7 }, tall: { x: 0, y: 0.105, size: 0.58, ry: -0.26, rz: 0 } },
+  journal: { wide: { x: -0.2, y: -0.05, size: 0.87, rx: -0.12, ry: 0.5, rz: -0.06, screen: 4, glow: 0.5 }, tall: { x: 0, y: 0.105, size: 0.58, ry: 0.26, rz: 0 } },
+  away: { wide: away, tall: { x: 0 } },
+  waiting: { wide: { x: 0, y: -1.3, size: 0.8, rx: -0.9, ry: 0, rz: 0, screen: 0, cut: true }, tall: {} },
+  dawn: { wide: { x: 0, y: -0.74, size: 0.98, rx: -0.62, ry: 0, rz: 0, screen: 0, glow: 1.4, rise: true }, tall: { y: -0.66, size: 0.74 }, low: { x: 0.25, y: -0.3, size: 1.15, rx: -0.5, ry: -0.3 } },
+};
+
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** One phone for the whole page. Until it is ready, and without WebGL, each section shows its own picture. */
+export function Phone() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current!;
+    const root = document.documentElement;
+    let gone = false;
+    let off = () => {};
+    const lost = (event: Event) => { event.preventDefault(); gone = true; off(); root.classList.remove("phone-on"); };
+    canvas.addEventListener("webglcontextlost", lost);
+
+    loadScreens().then(({ screens, page }) => {
+      if (gone) return;
+      const phone = createPhone(canvas, screens, page, LONG);
+      if (!phone) return;
+      const parts = [...document.querySelectorAll<HTMLElement>("[data-phone]")];
+      let places: { top: number; height: number; stop: Stop }[] = [];
+      let footer = Infinity;
+      let shape = "";
+      let born = -1;
+      let hidden = false;
+
+      off = onFrame(({ time, y, width, height, pointer, still, moved }) => {
+        if (born < 0) born = time;
+        const age = time - born;
+        const now = `${width} ${height} ${document.body.scrollHeight}`;
+        if (now !== shape) {
+          shape = now;
+          const scale = Math.min(window.devicePixelRatio, 2, 2600 / width);
+          phone.resize(Math.round(width * scale), Math.round(height * scale));
+          const tall = width <= 860 && height > width;
+          const low = height <= 520 && width > height;
+          const end = document.querySelector(".site-footer");
+          footer = end ? pageTop(end) : Infinity;
+          places = parts.map((part) => {
+            const { wide, tall: upright, low: side } = STOPS[part.dataset.phone!];
+            return { top: pageTop(part), height: part.offsetHeight, stop: { ...wide, ...(tall ? upright : low ? side : {}) } };
+          });
+        }
+
+        const pose: Stop = { ...places[0].stop };
+        let [from, to, swap, scroll, turn] = [0, 0, 0, 0, 0];
+        let [day, glow] = [0, pose.glow ?? 0];
+        for (const [i, { top, height: long, stop }] of places.entries()) {
+          if (i > 0) {
+            const raw = clamp((y + height / 2 - top) / (height * 0.95) + 0.5);
+            if (raw === 0) break;
+            const t = stop.cut ? 1 : ease(raw);
+            const lean = stop.spin && !still ? stop.spin * Math.PI * 2 * t : 0;
+            for (const key of ["x", "y", "size", "rx", "ry", "rz"] as const) pose[key] = mix(pose[key], stop[key], t);
+            turn = t < 1 ? lean : 0;
+            from = places[i - 1].stop.screen;
+            to = stop.screen;
+            swap = from === to ? 0 : stop.spin && !still ? Number(t > 0.5) : ease((t - 0.2) / 0.6);
+            day = mix(day, stop.day ?? 0, clamp((t - 0.3) / 0.4));
+            glow = mix(glow, stop.glow ?? 0.3, t);
+            // The last one comes up with the page, so it stays below the words.
+            if (stop.rise) pose.y -= clamp((top - y) / height);
+            // It comes a little closer in the middle of a turn.
+            if (stop.spin) pose.size *= 1 + 0.06 * Math.sin(t * Math.PI);
+          }
+          const through = clamp((y - top) / Math.max(1, long - height));
+          if (stop.screen === LONG) scroll = ease(through);
+          if (!still) pose.ry += (through - 0.5) * 0.16 * Number(i > 0) * clamp((y - top) / height + 1);
+        }
+
+        pose.y += footerRise(y, height, footer);
+        const out = Math.abs(pose.y) > 0.5 + pose.size * 0.55;
+        if (out) {
+          if (!hidden) { hidden = true; phone.clear(); }
+          return;
+        }
+        if (!moved && !hidden && still && age > 2) return;
+        hidden = false;
+        const arrive = still ? 1 : 1 - Math.pow(1 - clamp(age / 1.6), 4);
+        const float = still ? 0 : 1;
+        phone.draw(
+          {
+            ...pose,
+            x: (pose.x * Math.min(width, 1500)) / height,
+            y: pose.y - (1 - arrive) * 0.4 + Math.sin(time * 0.9) * 0.004 * float,
+            rx: pose.rx + pointer.y * 0.07 + Math.sin(time * 0.7) * 0.012 * float,
+            ry: pose.ry + turn + pointer.x * 0.13 + Math.sin(time * 0.5) * 0.02 * float,
+          },
+          { from, to, swap, scroll, day, glow },
+        );
+        if (!root.classList.contains("phone-on")) root.classList.add("phone-on");
+      });
+    }).catch(() => {});
+
+    return () => {
+      gone = true;
+      off();
+      canvas.removeEventListener("webglcontextlost", lost);
+      root.classList.remove("phone-on");
+    };
+  }, []);
+
+  return <canvas ref={ref} className="phone" aria-hidden="true" />;
 }

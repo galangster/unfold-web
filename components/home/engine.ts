@@ -94,4 +94,6 @@ export function onFrame(listener: Listener) {
 
 export const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const ease = (value: number) => { const t = clamp(value); return t * t * (3 - 2 * t); };
+/** How far the footer has come into the window, in window heights. The last scene rises with it. */
+export const footerRise = (y: number, height: number, footer: number) => Math.max(0, (y + height - footer) / height);
 export const pageTop = (element: Element) => element.getBoundingClientRect().top + window.scrollY;
