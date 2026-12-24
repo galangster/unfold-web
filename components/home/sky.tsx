@@ -25,6 +25,14 @@ function compile(gl: WebGLRenderingContext) {
   return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
 
+/** The sky's color behind the menu bar, by the same sum as the end of the shader. */
+function topOfSky(day: number, horizon: number) {
+  const lit = ease(day * 2.05 - Math.abs(horizon - 0.04) * 1.05);
+  const dusk = lit * (1 - lit) * 1.25;
+  const mix = (night: number, paper: number, warm: number) => Math.round(Math.min(1, night + (paper - night) * lit + warm * dusk) * 255);
+  return { lit, color: `rgb(${mix(0.035, 0.985, 0.5)} ${mix(0.035, 0.97, 0.27)} ${mix(0.038, 0.94, 0.05)})` };
+}
+
 /** One sky behind the whole page. Without WebGL each section keeps its own plain ground. */
 export function Sky() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -105,8 +113,10 @@ export function Sky() {
       // Light spreads from the middle, so a narrow window is bright sooner.
       root.dataset.tone = day > 0.16 + (0.08 * width) / height ? "day" : "night";
 
-      // Dawn climbs from the horizon, so the menu bar at the top changes last.
-      root.dataset.bar = day > 0.3 + 0.55 * clamp(horizon) ? "day" : "night";
+      // Dawn climbs from the horizon, so the top changes last. The menu bar takes the sky's color there.
+      const top = topOfSky(day, horizon);
+      root.dataset.bar = top.lit > 0.33 ? "day" : "night";
+      root.style.setProperty("--sky-top", top.color);
 
       const age = (frame.time - pulse.at) / 1.6;
       gl.uniform2f(uniform.uSize, canvas.width, canvas.height);
@@ -129,6 +139,7 @@ export function Sky() {
       root.classList.remove("sky-on");
       delete root.dataset.tone;
       delete root.dataset.bar;
+      root.style.removeProperty("--sky-top");
     };
   }, [life]);
 
