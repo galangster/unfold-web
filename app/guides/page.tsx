@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbs, JsonLd } from "@/components/article-page";
 import { SitePage } from "@/components/site-page";
+import { StarPath } from "@/components/star-path";
 import { GUIDES } from "@/content/guides";
 
 const title = "Bible Study Guides With Worked Examples | Unfold";
@@ -17,19 +18,21 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <SitePage>
+    <SitePage invite opening={<>
+      <h1>Bible study guides</h1>
+      <p className="opening-lead">Simple ways to read, study, and pray with Scripture. Each guide has a finished example, and none of them needs an app.</p>
+    </>}>
       <JsonLd graph={[breadcrumbs([{ name: "Guides", path: "/guides" }])]} />
-      <h1 className="mb-7">Bible study guides</h1>
-      <p className="text-xl leading-relaxed text-foreground/90">Simple ways to read, study, and pray with Scripture. Each guide has a finished example, and none of them needs an app.</p>
-      <ul className="mt-14 divide-y divide-border border-t border-border">
+      <ul className="shelf">
         {GUIDES.map((guide) => (
-          <li key={guide.path} className="py-8">
-            <h2 className="mb-2"><Link href={guide.path} className="hover:underline underline-offset-4">{guide.name}</Link></h2>
-            <p className="text-muted-foreground leading-relaxed">{guide.description}</p>
+          <li key={guide.path}>
+            <StarPath stars={guide.sections.length + 2} seed={guide.path} />
+            <h2><Link href={guide.path}>{guide.name}</Link></h2>
+            <p>{guide.description}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-muted-foreground">Looking for more? See <Link href="/methods" className="text-gold-accent underline underline-offset-4">all 32 study methods in Unfold</Link>.</p>
+      <p className="shelf-more">Looking for more? See <Link href="/methods">all 32 study methods in Unfold</Link>.</p>
     </SitePage>
   );
 }

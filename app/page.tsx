@@ -11,19 +11,11 @@ import { StarPicture } from "@/components/home/star-picture";
 import { Step } from "@/components/home/step";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StoreBadge } from "@/components/store-badge";
 import { FREE, HOME_FAQS, PREMIUM, STEPS } from "@/content/home";
-import { APP_STORE_URL } from "@/lib/site";
 import "./home.css";
 
 const STORY = "Nick built Unfold because he needed it himself. He was a new dad, in a season of life that felt like the wilderness. Unfold began there, in Honolulu in 2026.".split(" ");
-
-function StoreBadge() {
-  return (
-    <a href={APP_STORE_URL} className="store-badge">
-      <Image src="/app-store-badge.svg" alt="Download Unfold on the App Store" width={180} height={60} />
-    </a>
-  );
-}
 
 export default function Home() {
   return (

@@ -10,6 +10,8 @@ type Stop = Pose & {
   /** Turns all the way round on the way in, so the screen changes while its back shows. */
   spin?: 1 | -1;
   rise?: true;
+  /** Scrolls with its section. */
+  pinned?: true;
   /** Moves here at once, while out of view. */
   cut?: true;
   day?: number;
@@ -28,6 +30,9 @@ const STOPS: Record<string, { wide: Stop; tall: Partial<Stop>; low?: Partial<Sto
   journal: { wide: { x: -0.2, y: -0.05, size: 0.87, rx: -0.12, ry: 0.5, rz: -0.06, screen: 4, glow: 0.5 }, tall: { x: 0, y: 0.105, size: 0.58, ry: 0.26, rz: 0 } },
   away: { wide: away, tall: { x: 0 } },
   waiting: { wide: { x: 0, y: -1.3, size: 0.8, rx: -0.9, ry: 0, rz: 0, screen: 0, cut: true }, tall: {} },
+  // The other pages: the phone stands beside the heading and leaves with it.
+  devotional: { wide: { x: 0.25, y: -0.04, size: 0.84, rx: 0.02, ry: -0.42, rz: 0.03, screen: 1, glow: 1, pinned: true }, tall: { x: 0, y: -0.52, size: 0.66, ry: -0.24 }, low: { x: 0.27, y: -0.2, size: 1.1 } },
+  journaling: { wide: { x: 0.25, y: -0.04, size: 0.84, rx: 0.02, ry: -0.42, rz: 0.03, screen: 4, glow: 1, pinned: true }, tall: { x: 0, y: -0.52, size: 0.66, ry: -0.24 }, low: { x: 0.27, y: -0.2, size: 1.1 } },
   dawn: { wide: { x: 0, y: -0.74, size: 0.98, rx: -0.62, ry: 0, rz: 0, screen: 0, glow: 1.4, rise: true }, tall: { y: -0.66, size: 0.74 }, low: { x: 0.25, y: -0.3, size: 1.15, rx: -0.5, ry: -0.3 } },
 };
 
@@ -42,6 +47,7 @@ export function Phone() {
     const root = document.documentElement;
     let gone = false;
     let off = () => {};
+    let letGo = () => {};
     const lost = (event: Event) => { event.preventDefault(); gone = true; off(); root.classList.remove("phone-on"); };
     canvas.addEventListener("webglcontextlost", lost);
 
@@ -54,6 +60,39 @@ export function Phone() {
       let footer = Infinity;
       let shape = "";
       let born = -1;
+      // Drag it with a mouse and it turns, then swings back to face you.
+      let held: { x: number; at: number } | null = null;
+      let twist = 0;
+      let speed = 0;
+      let shown = { left: 0, right: 0, top: 0, bottom: 0 };
+      const over = ({ clientX: x, clientY: y, target }: PointerEvent) =>
+        x > shown.left && x < shown.right && y > shown.top && y < shown.bottom && !(target as Element).closest?.("a, button, summary, .site-header");
+      const grab = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse" || event.button !== 0 || !over(event)) return;
+        event.preventDefault();
+        held = { x: event.clientX, at: twist };
+        root.classList.add("phone-held");
+      };
+      const pull = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        root.classList.toggle("phone-near", held !== null || over(event));
+        if (!held) return;
+        const next = held.at + (event.clientX - held.x) * 0.0085;
+        speed = next - twist;
+        twist = next;
+      };
+      const drop = () => { held = null; root.classList.remove("phone-held"); };
+      window.addEventListener("pointerdown", grab);
+      window.addEventListener("pointermove", pull);
+      window.addEventListener("pointerup", drop);
+      window.addEventListener("blur", drop);
+      letGo = () => {
+        window.removeEventListener("pointerdown", grab);
+        window.removeEventListener("pointermove", pull);
+        window.removeEventListener("pointerup", drop);
+        window.removeEventListener("blur", drop);
+        root.classList.remove("phone-near", "phone-held");
+      };
       let hidden = false;
 
       off = onFrame(({ time, y, width, height, pointer, still, moved }) => {
@@ -75,7 +114,7 @@ export function Phone() {
         }
 
         const pose: Stop = { ...places[0].stop };
-        let [from, to, swap, scroll, turn] = [0, 0, 0, 0, 0];
+        let [from, to, swap, scroll, turn] = [pose.screen, pose.screen, 0, 0, 0];
         let [day, glow] = [0, pose.glow ?? 0];
         for (const [i, { top, height: long, stop }] of places.entries()) {
           if (i > 0) {
@@ -96,17 +135,26 @@ export function Phone() {
             if (stop.spin) pose.size *= 1 + 0.06 * Math.sin(t * Math.PI);
           }
           const through = clamp((y - top) / Math.max(1, long - height));
-          if (stop.screen === LONG) scroll = ease(through);
+          if (stop.screen === LONG) scroll = stop.pinned ? clamp((y - top) / height) * 0.5 : ease(through);
+          if (stop.pinned) pose.y += (y - top) / height;
           if (!still) pose.ry += (through - 0.5) * 0.16 * Number(i > 0) * clamp((y - top) / height + 1);
         }
 
         pose.y += footerRise(y, height, footer);
         const out = Math.abs(pose.y) > 0.5 + pose.size * 0.55;
         if (out) {
+          shown = { left: 0, right: 0, top: 0, bottom: 0 };
           if (!hidden) { hidden = true; phone.clear(); }
           return;
         }
-        if (!moved && !hidden && still && age > 2) return;
+        if (!held && (twist !== 0 || speed !== 0)) {
+          // A soft spring towards the nearest full turn.
+          const rest = Math.round((twist + speed * 12) / (Math.PI * 2)) * Math.PI * 2;
+          speed = (speed + (rest - twist) * 0.014) * 0.9;
+          twist += speed;
+          if (Math.abs(twist - rest) < 0.001 && Math.abs(speed) < 0.001) twist = speed = 0;
+        }
+        if (!moved && !hidden && still && twist === 0 && !held && age > 2) return;
         hidden = false;
         const arrive = still ? 1 : 1 - Math.pow(1 - clamp(age / 1.6), 4);
         const float = still ? 0 : 1;
@@ -116,10 +164,13 @@ export function Phone() {
             x: (pose.x * Math.min(width, 1500)) / height,
             y: pose.y - (1 - arrive) * 0.4 + Math.sin(time * 0.9) * 0.004 * float,
             rx: pose.rx + pointer.y * 0.07 + Math.sin(time * 0.7) * 0.012 * float,
-            ry: pose.ry + turn + pointer.x * 0.13 + Math.sin(time * 0.5) * 0.02 * float,
+            ry: pose.ry + turn + twist + pointer.x * 0.13 + Math.sin(time * 0.5) * 0.02 * float,
           },
           { from, to, swap, scroll, day, glow },
         );
+        const middle = width / 2 + pose.x * Math.min(width, 1500);
+        const half = pose.size * height * 0.24;
+        shown = { left: middle - half, right: middle + half, top: height * (0.5 - pose.y - pose.size / 2), bottom: height * (0.5 - pose.y + pose.size / 2) };
         if (!root.classList.contains("phone-on")) root.classList.add("phone-on");
       });
     }).catch(() => {});
@@ -127,6 +178,7 @@ export function Phone() {
     return () => {
       gone = true;
       off();
+      letGo();
       canvas.removeEventListener("webglcontextlost", lost);
       root.classList.remove("phone-on");
     };

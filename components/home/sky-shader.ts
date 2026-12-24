@@ -6,6 +6,7 @@ export const FRAGMENT = `
 precision highp float;
 uniform vec2 uSize;
 uniform float uTime, uHorizon, uSun, uDay, uGlow, uStars;
+uniform vec3 uGround;
 uniform vec2 uPointer;
 uniform vec3 uPulse;
 
@@ -82,7 +83,7 @@ void main() {
   // Each color fades at its own pace, so the light runs from white through gold to ember.
   vec3 glow = vec3(pow(light, .92), pow(light, 1.16) * .84, pow(light, 1.62) * .62) * 1.18;
   night += glow * (1. - night);
-  vec3 ground = vec3(.031) + vec3(.9, .62, .3) * exp(min(up, 0.) * 26.) * exp(-reach * 2.2) * .085 * uGlow;
+  vec3 ground = uGround + (1. - uGround) * vec3(.9, .62, .3) * exp(min(up, 0.) * 26.) * exp(-reach * 2.2) * .085 * uGlow;
   night = mix(ground, night, air);
 
   // Morning comes up from the edge of the world. Leaves move in the window light.

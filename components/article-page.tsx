@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { SitePage } from "@/components/site-page";
 import { articleByPath } from "@/content";
-import { APP_STORE_URL } from "@/lib/site";
 import type { Article, Block } from "@/content/types";
+
+/** Pages about one part of the app open beside that screen. */
+const PHONES: Record<string, "devotional" | "journaling"> = { "/daily-devotional-app": "devotional", "/bible-journaling-app": "journaling" };
 
 const SITE = "https://unfoldapp.co";
 const LINK = "text-gold-accent underline underline-offset-4";
@@ -45,47 +47,47 @@ export function inline(text: string): ReactNode {
 }
 
 function BlockView({ block }: { block: Block }) {
-  if (typeof block === "string") return <p className="text-muted-foreground leading-relaxed">{inline(block)}</p>;
+  if (typeof block === "string") return <p>{inline(block)}</p>;
   if ("list" in block) {
     return (
-      <ul className="list-disc pl-5 space-y-3 text-muted-foreground leading-relaxed">
+      <ul className="points">
         {block.list.map((item) => <li key={item}>{inline(item)}</li>)}
       </ul>
     );
   }
   if ("steps" in block) {
     return (
-      <ol className="list-decimal pl-5 space-y-4 text-muted-foreground leading-relaxed">
-        {block.steps.map(({ name, text }) => <li key={name}><strong className="text-foreground">{name}.</strong> {inline(text)}</li>)}
+      <ol className="steps">
+        {block.steps.map(({ name, text }) => <li key={name}><strong>{name}.</strong> {inline(text)}</li>)}
       </ol>
     );
   }
   if ("quote" in block) {
     return (
-      <figure className="border-l-2 border-gold-accent pl-5">
-        <blockquote className="font-serif text-xl leading-relaxed">{block.quote}</blockquote>
-        <figcaption className="mt-2 text-sm text-muted-foreground">{block.reference}</figcaption>
+      <figure className={block.quote.length < 320 ? "passage is-marked" : "passage"}>
+        <blockquote><span>{block.quote}</span></blockquote>
+        <figcaption>{block.reference}</figcaption>
       </figure>
     );
   }
   const { caption, columns, rows } = block.table;
   return (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-[32rem] text-left text-sm">
-        <caption className="text-left text-muted-foreground pb-3">{caption}</caption>
+    <div className="compare">
+      <table>
+        <caption>{caption}</caption>
         <thead>
-          <tr className="border-b border-border">
+          <tr>
             {columns.map((column, i) => column
-              ? <th key={i} scope="col" className="py-3 pr-4 font-medium">{column}</th>
+              ? <th key={i} scope="col">{column}</th>
               : <td key={i} />)}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.join("|")} className="border-b border-border align-top">
+            <tr key={row.join("|")}>
               {row.map((cell, i) => i === 0
-                ? <th key={i} scope="row" className="py-3 pr-4 font-medium">{cell}</th>
-                : <td key={i} className="py-3 pr-4 text-muted-foreground leading-relaxed">{cell}</td>)}
+                ? <th key={i} scope="row">{cell}</th>
+                : <td key={i} data-label={columns[i]}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
@@ -115,7 +117,12 @@ export function ArticlePage({ article }: { article: Article }) {
   const updated = new Date(`${article.updated}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
   return (
-    <SitePage>
+    <SitePage invite phone={PHONES[article.path]} opening={<>
+      {inGuides && <p className="opening-trail"><Link href="/guides">Guides</Link></p>}
+      <h1>{article.heading}</h1>
+      <p className="opening-lead">{article.summary}</p>
+      <p className="opening-note">By <Link href="/about">the team at Unfold</Link>. Updated <time dateTime={article.updated}>{updated}</time>.</p>
+    </>}>
       <JsonLd graph={[
         {
           "@type": "Article",
@@ -141,38 +148,32 @@ export function ArticlePage({ article }: { article: Article }) {
         },
       ]} />
       <article>
-        {inGuides && <p className="mb-5 text-sm"><Link href="/guides" className="text-gold-accent hover:underline">Guides</Link></p>}
-        <h1 className="mb-7">{article.heading}</h1>
-        <p className="text-xl leading-relaxed text-foreground/90">{article.summary}</p>
-        <p className="mt-6 text-sm text-muted-foreground">By <Link href="/about" className="underline underline-offset-4">the team at Unfold</Link>. Updated <time dateTime={article.updated}>{updated}</time>.</p>
-
         {article.sections.map(({ id, heading, blocks }) => (
-          <section key={id} aria-labelledby={id} className="mt-14 border-t border-border pt-10">
-            <h2 id={id} className="mb-6 scroll-mt-8">{heading}</h2>
-            <div className="space-y-5">{blocks.map((block, i) => <BlockView key={i} block={block} />)}</div>
+          <section key={id} aria-labelledby={id}>
+            <h2 id={id}>{heading}</h2>
+            <div className="blocks">{blocks.map((block, i) => <BlockView key={i} block={block} />)}</div>
           </section>
         ))}
 
-        <section aria-labelledby="faq" className="mt-14 border-t border-border pt-10">
-          <h2 id="faq" className="mb-8">Questions people ask</h2>
-          <div className="space-y-8">
+        <section aria-labelledby="faq">
+          <h2 id="faq">Questions people ask</h2>
+          <div className="answers">
             {article.faqs.map(({ question, answer }) => (
               <div key={question}>
-                <h3 className="text-lg font-semibold mb-2">{question}</h3>
-                <p className="text-muted-foreground leading-relaxed">{answer}</p>
+                <h3>{question}</h3>
+                <p>{answer}</p>
               </div>
             ))}
           </div>
         </section>
       </article>
 
-      <nav aria-labelledby="related" className="mt-14 border-t border-border pt-10">
-        <h2 id="related" className="mb-6">Read next</h2>
-        <ul className="space-y-2">
-          {article.related.map((path) => <li key={path}><Link href={path} className={`${LINK} min-h-11 inline-flex items-center`}>{articleByPath(path)?.name ?? "All 32 study methods"}</Link></li>)}
+      <nav aria-labelledby="related" className="read-next">
+        <h2 id="related">Read next</h2>
+        <ul>
+          {article.related.map((path) => <li key={path}><Link href={path}>{articleByPath(path)?.name ?? "All 32 study methods"}</Link></li>)}
         </ul>
       </nav>
-      <a href={APP_STORE_URL} className="mt-12 inline-flex min-h-12 items-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">Download Unfold on the App Store</a>
     </SitePage>
   );
 }

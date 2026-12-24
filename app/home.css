@@ -14,21 +14,15 @@ html[data-tone="day"] .home, html[data-bar="day"] .home .site-header, html:not(.
 html:not(.sky-on) :is(.tone-night, .tone-day) { background: var(--background); color: var(--foreground); }
 html:not(.sky-on) .hero { background: radial-gradient(60% 45% at 50% 82%, rgb(200 165 92 / .6), transparent), #0a0a0a; }
 
-.sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
 
 .home h1, .home h2 { font-family: var(--font-serif), serif; font-weight: 400; text-wrap: balance; }
 .home h2 { font-size: clamp(2.5rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.02em; }
 .home p { text-wrap: pretty; }
 
-.store-badge { display: inline-block; border-radius: 9px; transition: transform .3s var(--ease-out); }
-.store-badge img { width: 180px; height: 60px; }
-.store-badge:active { transform: scale(.97); }
-@media (hover: hover) { .store-badge:hover { transform: translateY(-2px); } }
 
 .home .site-header { --bar: var(--sky-top, var(--background)); transition: color .3s; }
 
 /* ---- One phone, one day ---- */
-.phone { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .home main { position: relative; z-index: 1; }
 
 .hero { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: clamp(5.75rem, 14svh, 9rem) 1.5rem 27svh; text-align: center; }
@@ -201,7 +195,7 @@ html:not(.sky-on) .band { width: 100%; padding-inline: max(1.5rem, calc((100% - 
 
 .faqs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(3rem, 8vw, 8rem); padding-top: 0; }
 .faqs h2 { position: sticky; top: 7rem; align-self: start; font-size: clamp(2.25rem, 4vw, 3.5rem); }
-.faqs h3 { font-size: 1.1875rem; font-weight: 500; }
+.faqs h3 { font-family: var(--font-serif), serif; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.2; }
 .faqs div > div { padding-block: 1.75rem; border-top: 1px solid var(--border); }
 .faqs p { margin-top: .6rem; line-height: 1.65; color: var(--muted-foreground); }
 @media (max-width: 860px) { .faqs { grid-template-columns: minmax(0, 1fr); } .faqs h2 { position: static; } }
@@ -219,6 +213,10 @@ html:not(.sky-on) .band { width: 100%; padding-inline: max(1.5rem, calc((100% - 
   @supports (animation-timeline: view()) {
     .band-head > *, .plans > div, .faqs div > div, .finale-words > * { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes settle { from { opacity: .15; translate: 0 3.5rem; } }
+    /* What belongs to the day before leaves before the light changes. */
+    .picture, .methods { view-timeline: --before; }
+    .picture-stage, .methods-stage { animation: leave linear both; animation-timeline: --before; animation-range: exit 8% exit 42%; }
+    @keyframes leave { to { opacity: 0; } }
     .founder-story { view-timeline: --story; }
     .founder-story span { animation: word-light linear both; animation-timeline: --story; animation-range: cover calc(18% + var(--at) * 34%) cover calc(26% + var(--at) * 34%); }
     @keyframes word-light { from { opacity: .22; } }

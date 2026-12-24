@@ -28,29 +28,26 @@ const GROUPS = ["accessible", "intermediate", "advanced"] as const;
 
 export default function MethodsPage() {
   return (
-    <SitePage>
-
-        <h1 className="mb-6">
-          The 32 Bible study methods in Unfold
-        </h1>
-
-        <p className="text-lg text-foreground/90 leading-relaxed mb-4">
+    <SitePage invite opening={<>
+        <h1>The 32 Bible study methods in Unfold</h1>
+        <p className="opening-lead">
           A study method is the shape a day&apos;s reading takes. Unfold draws on
           32 of them, and assigns one to a day when that day&apos;s passage calls
           for it, so a series moves between close analysis, quiet contemplation
           and honest lament rather than doing the same thing every morning.
         </p>
-        <p className="text-foreground/80 leading-relaxed mb-12">
+    </>}>
+        <p className="sheet-lead">
           These are fixed frameworks written into the app, not something
           generated for you. The devotional writing around them is written fresh
           each time by Anthropic&apos;s Claude models. Reading the Bible in Unfold
           is free; see{" "}
-          <Link href="/#pricing" className="underline underline-offset-2">
+          <Link href="/#pricing">
             pricing
           </Link>{" "}
           for what a subscription opens. For step-by-step help with SOAP, Lectio
           Divina and others, see our{" "}
-          <Link href="/guides" className="text-gold-accent underline underline-offset-4">
+          <Link href="/guides">
             study guides
           </Link>
           .
@@ -60,23 +57,23 @@ export default function MethodsPage() {
           const group = METHODS.filter((m) => m.difficulty === level);
           if (group.length === 0) return null;
           return (
-            <section key={level} className="mb-14">
-              <h2 className="mb-1">
+            <section key={level}>
+              <h2>
                 {DIFFICULTY_LABEL[level]}
               </h2>
-              <p className="text-sm text-muted-foreground mb-6">
+              <p className="methods-count">
                 {group.length} {group.length === 1 ? "method" : "methods"}
               </p>
-              <dl className="space-y-7">
+              <dl className="methods-list">
                 {group.map((m) => (
                   <div key={m.name}>
-                    <dt className="text-lg font-semibold text-foreground">
+                    <dt>
                       {m.name}
                     </dt>
-                    <dd className="text-foreground/80 leading-relaxed mt-1">
+                    <dd>
                       {m.description}
                     </dd>
-                    <dd className="text-sm text-muted-foreground mt-1">
+                    <dd className="methods-texture">
                       {m.texture}
                     </dd>
                   </div>
@@ -86,14 +83,13 @@ export default function MethodsPage() {
           );
         })}
 
-        <p className="text-foreground/80 leading-relaxed border-t border-border pt-8">
+        <p>
           That is 32 methods in total. Unfold is free to download on iPhone,
           iOS 16.4 or later.{" "}
           <a
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2"
           >
             Get it on the App Store
           </a>

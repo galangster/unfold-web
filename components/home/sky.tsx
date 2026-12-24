@@ -56,11 +56,13 @@ export function Sky() {
     gl.bindAttribLocation(program, 0, "a");
     gl.vertexAttribPointer(gl.getAttribLocation(program, "a"), 2, gl.FLOAT, false, 0, 0);
     const uniform = Object.fromEntries(
-      ["uSize", "uTime", "uHorizon", "uSun", "uDay", "uGlow", "uStars", "uPointer", "uPulse"].map((name) => [name, gl.getUniformLocation(program, name)]),
+      ["uSize", "uTime", "uHorizon", "uSun", "uDay", "uGlow", "uStars", "uPointer", "uPulse", "uGround"].map((name) => [name, gl.getUniformLocation(program, name)]),
     );
 
     let marks: { top: number; scene: Scene }[] = [];
     let footer = Infinity;
+    let sheet: { top: number; end: number; edge: number; ground: number[] } | null = null;
+    let dark = false;
     let size = "";
     let last = -1;
     let ready = false;
@@ -78,9 +80,10 @@ export function Sky() {
       before = frame.time;
       slow = took > 0.024 && took < 0.25 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 30 && quality > 0.5) { slow = 0; quality *= 0.75; size = ""; }
+      if (sheet && dark !== root.classList.contains("dark")) size = "";
       const pulsing = frame.time - pulse.at < 1.6;
       // While nothing moves, the stars only need a few frames a second.
-      if (!frame.moved && !pulsing && (frame.still || frame.time - last < 1 / 15)) return;
+      if (size && !frame.moved && !pulsing && (frame.still || frame.time - last < 1 / 15)) return;
       last = frame.time;
 
       const { width, height } = frame;
@@ -93,6 +96,15 @@ export function Sky() {
         gl.viewport(0, 0, canvas.width, canvas.height);
         const end = document.querySelector(".site-footer");
         footer = end ? pageTop(end) : Infinity;
+        // On the other pages the words lie on the world itself, so its edge moves with them.
+        const page = document.querySelector<HTMLElement>("[data-sheet]");
+        dark = root.classList.contains("dark");
+        sheet = page && {
+          top: pageTop(page),
+          end: pageTop(page) + page.offsetHeight,
+          edge: Math.min((0.065 * width) / height, 0.1),
+          ground: dark ? [0.039, 0.039, 0.039] : [0.98, 0.969, 0.949],
+        };
         marks = [...document.querySelectorAll<HTMLElement>("[data-sky]")].map((element) => ({
           top: pageTop(element),
           scene: element.dataset.sky!.split(" ").map(Number) as Scene,
@@ -100,14 +112,19 @@ export function Sky() {
       }
 
       const middle = frame.y + height / 2;
-      const scene = [...marks[0].scene] as Scene;
-      for (const mark of marks.slice(1)) {
+      const below = sheet !== null && middle > (sheet.top + sheet.end) / 2;
+      const scene = [...marks[below ? marks.length - 1 : 0].scene] as Scene;
+      for (const mark of sheet ? [] : marks.slice(1)) {
         const passed = ease((middle - mark.top) / (height * 0.6) + 0.5);
         if (passed === 0) break;
         mark.scene.forEach((value, i) => { scene[i] += (value - scene[i]) * passed; });
       }
-      const [wide, sun, light, glow, stars, narrow] = scene;
-      const horizon = (width > 860 || width > height ? wide : narrow) - footerRise(frame.y, height, footer);
+      const [wide, risen, light, glow, stars, narrow] = scene;
+      // The sun at the end of a page waits until the words above it have passed.
+      const sun = below ? risen - 0.25 * (1 - ease((frame.y + height - footer) / (height * 0.4) + 0.45)) : risen;
+      const horizon = sheet && !below
+        ? (sheet.top - frame.y) / height - sheet.edge
+        : (width > 860 || width > height ? wide : narrow) - footerRise(frame.y, height, footer);
       // Dusk and dawn pass quickly: words are hardest to read halfway.
       const day = clamp((light - 0.5) * 1.8 + 0.5);
       // Light spreads from the middle, so a narrow window is bright sooner.
@@ -115,8 +132,11 @@ export function Sky() {
 
       // Dawn climbs from the horizon, so the top changes last. The menu bar takes the sky's color there.
       const top = topOfSky(day, horizon);
-      root.dataset.bar = top.lit > 0.33 ? "day" : "night";
+      const covered = sheet && frame.y + 44 > sheet.top - sheet.edge * height * 0.5 && frame.y + 44 < sheet.end;
+      root.dataset.bar = covered ? "page" : top.lit > 0.33 ? "day" : "night";
       root.style.setProperty("--sky-top", top.color);
+
+      if (sheet && ready && frame.y > sheet.top && frame.y + height < sheet.end) return;
 
       const age = (frame.time - pulse.at) / 1.6;
       gl.uniform2f(uniform.uSize, canvas.width, canvas.height);
@@ -126,6 +146,7 @@ export function Sky() {
       gl.uniform1f(uniform.uDay, day);
       gl.uniform1f(uniform.uGlow, glow);
       gl.uniform1f(uniform.uStars, stars);
+      gl.uniform3fv(uniform.uGround, sheet && !below ? sheet.ground : [0.031, 0.031, 0.031]);
       gl.uniform2f(uniform.uPointer, frame.pointer.x, frame.pointer.y);
       gl.uniform3f(uniform.uPulse, pulse.x, pulse.y, frame.still || age > 1 ? -1 : clamp(age));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
