@@ -17,13 +17,13 @@ export default function SupportPage() {
   return (
     <SitePage opening={<>
       <h1>Support</h1>
-      <p className="opening-lead">We&apos;re here to help you on your spiritual journey.</p>
+      <p className="opening-lead">Answers to common questions, and how to reach us.</p>
     </>}>
 
         <section>
           <h2>Email Support</h2>
           <a href="mailto:support@unfoldapp.co" className="big-link">support@unfoldapp.co</a>
-          <p>Get a response within 24-48 hours</p>
+          <p>We answer within 24 to 48 hours.</p>
         </section>
 
         <section>
@@ -111,7 +111,7 @@ export default function SupportPage() {
             Still need help?
           </h2>
           <p>
-            Our team is ready to assist you with any questions or issues.
+            Write to us and tell us what happened.
           </p>
           <a href="mailto:support@unfoldapp.co" className="site-get">Contact Support</a>
         </section>

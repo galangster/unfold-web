@@ -17,16 +17,16 @@ export const metadata: Metadata = {
 const features = [
   { name: "Personalized daily devotionals", text: "Tell Unfold what you are walking through and what you hope to learn. Each series brings Scripture, a devotional reflection, and questions for your own response together in one daily reading." },
   { name: "Bible reading and study", text: "Read the Berean Standard Bible or King James Version, highlight a verse, and return to it later. Unfold includes 32 study methods, from SOAP journaling to verse-by-verse study and Lectio Divina." },
-  { name: "Prayer and reflection", text: "Keep prayers and journal entries alongside your reading. Guided prompts give you a place to begin when you know something matters but do not yet have the words." },
-  { name: "Audio and a daily rhythm", text: "Listen to devotional readings with Premium, or read at your own pace. Optional reminders and reading streaks help you make room for Scripture in an ordinary day." },
+  { name: "Prayer and reflection", text: "Keep prayers and journal entries alongside your reading. When you don't know what to write, a guided prompt gives you a question to start from." },
+  { name: "Audio and reminders", text: "Listen to devotional readings with Premium, or read at your own pace. Optional reminders and reading streaks help you keep the habit." },
 ];
 
 const differences = [
-  { name: "A series shaped around your life", text: "Your answers help shape the topic, length, and direction of a devotional series. You can return with a new question or a different season of life when you begin another." },
-  { name: "32 ways to approach Scripture", text: "Some passages invite close study. Others invite prayer or reflection. Unfold draws from 32 named study methods so you can explore more than one way of reading." },
-  { name: "Scripture stays close to the reflection", text: "A devotional reading brings its Bible passage and reflection together. The full BSB and KJV Bible readers are also available when you want to keep reading in context." },
-  { name: "A place to respond", text: "Reading is only part of the practice. Reflection prompts, highlighting, and a prayer journal help you put what you notice into your own words." },
-  { name: "A quiet space without advertising", text: "Unfold has no advertising and does not sell your personal data. Reading themes, fonts, and a calm interface help you settle into the passage." },
+  { name: "A series shaped around your life", text: "Your answers help shape the topic, length, and direction of a devotional series. When you start another series, you can choose something new." },
+  { name: "32 ways to approach Scripture", text: "Some passages are best studied word by word. Others are best prayed. Unfold uses 32 named study methods, so you learn more than one way to read the Bible." },
+  { name: "The passage and the reflection together", text: "Each reading shows its Bible passage in full, next to the reflection. To read the rest of the chapter, open it in the BSB or KJV Bible reader." },
+  { name: "A journal to answer in", text: "Each reading comes with questions. Write your answers, highlight verses, and keep your prayers in the journal." },
+  { name: "No ads", text: "Unfold has no advertising and does not sell your personal data. You can change the theme and the font to make reading easier." },
 ];
 
 const faqs = [
@@ -87,10 +87,9 @@ const schema = {
 export default function AboutPage() {
   return (
     <SitePage invite opening={<>
-      <p className="opening-trail">A daily rhythm with God</p>
       <h1>About Unfold</h1>
       <p className="opening-lead">Unfold is a Bible devotional app that helps Christians build a daily rhythm of Scripture, reflection, and prayer.</p>
-      <p className="opening-more">Bring the questions, hopes, and ordinary moments of your life. Unfold gives you a passage to sit with and space to respond.</p>
+      <p className="opening-more">Tell it what is going on in your life. Each day you get a Bible passage, a reading about it, and questions to answer.</p>
       <p className="opening-note">Product details reviewed <time dateTime="2026-12-24">December 24, 2026</time>.</p>
     </>}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
@@ -113,7 +112,7 @@ export default function AboutPage() {
           <ul className="points">
             <li>People beginning a Bible reading habit who want a clear place to start.</li>
             <li>Christians returning to Scripture after time away.</li>
-            <li>Readers who want to connect Bible study with the season of life they are in.</li>
+            <li>Readers who want Bible study to speak to what is happening in their lives.</li>
             <li>People who value guided reflection, prayer journaling, and time to listen.</li>
           </ul>
         </section>
@@ -122,16 +121,16 @@ export default function AboutPage() {
           <h2 id="team">The team behind Unfold</h2>
           <h3 id="founder">Nick Galang, founder</h3>
           <p>Nick built Unfold because he needed it himself. He was a new dad, in a season of life that felt like the wilderness. Unfold began there, in Honolulu in 2026.</p>
-          <p>That personal beginning still shapes the app: a place to bring the life you are living to Scripture. Unfold is published by The Creative Co. Marketing Firm LLC, the company listed on our App Store page.</p>
-          <p>Questions and feedback reach us at <a href="mailto:support@unfoldapp.co" className="break-words">support@unfoldapp.co</a>. Tell us what is helping and where the experience could be clearer.</p>
+          <p>Unfold is still made for that: help from the Bible for what you are going through. It is published by The Creative Co. Marketing Firm LLC, the company listed on our App Store page.</p>
+          <p>Questions and feedback reach us at <a href="mailto:support@unfoldapp.co" className="break-words">support@unfoldapp.co</a>. Tell us what helps you and what is confusing.</p>
         </section>
 
         <section aria-labelledby="how-unfold-works">
           <h2 id="how-unfold-works">How Unfold works</h2>
           <ol className="steps">
-            <li><strong>Start with your life.</strong> Download the app and answer a few questions about your spiritual life and what you want to explore.</li>
-            <li><strong>Make room each day.</strong> Read your passage and devotional, then use the reflection prompts to notice what stays with you.</li>
-            <li><strong>Keep the conversation going.</strong> Write, pray, highlight a verse, or ask the companion a question. Begin another series when you are ready.</li>
+            <li><strong>Answer a few questions.</strong> Download the app and tell it about your life, your faith, and what you want to explore.</li>
+            <li><strong>Read each day.</strong> Read the Bible passage and the devotional, then answer the questions that come with them.</li>
+            <li><strong>Go further if you like.</strong> Write in your journal, pray, highlight a verse, or ask the companion a question. Start another series when you are ready.</li>
           </ol>
           <p>The first devotional series is free. Premium is optional, and you can manage or cancel a subscription through Apple. Visit <Link href="/support">Support</Link> for help with the app.</p>
         </section>

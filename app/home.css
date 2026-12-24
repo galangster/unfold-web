@@ -62,7 +62,7 @@ html:not(.phone-on) .step-shot { display: block; position: absolute; top: 50%; l
 }
 /* A phone on its side */
 @media (max-height: 520px) and (orientation: landscape) {
-  .hero, .finale-words { align-items: flex-start; padding-inline: max(1.5rem, 6vw) 46vw; text-align: left; }
+  .hero { align-items: flex-start; padding-inline: max(1.5rem, 6vw) 46vw; text-align: left; }
   .hero { padding-block: 5rem 2rem; }
   .hero p { font-size: 1rem; line-height: 1.45; }
   .hero-get { justify-content: flex-start; margin-top: 1rem; }
@@ -201,13 +201,17 @@ html:not(.sky-on) .band { width: 100%; padding-inline: max(1.5rem, calc((100% - 
 @media (max-width: 860px) { .faqs { grid-template-columns: minmax(0, 1fr); } .faqs h2 { position: static; } }
 
 .finale { padding-top: 20svh; }
-.finale-words { display: flex; flex-direction: column; align-items: center; min-height: 115svh; padding: 17svh 1.5rem 0; text-align: center; }
+.finale-words { display: flex; flex-direction: column; align-items: center; min-height: 122svh; padding: 17svh 1.5rem 0; text-align: center; }
 .finale h2 { max-width: 13ch; font-size: clamp(3rem, min(7.4vw, 11svh), 7rem); }
+@media (max-height: 520px) and (orientation: landscape) { .finale-words { align-items: flex-start; padding-inline: max(1.5rem, 6vw) 46vw; text-align: left; } }
 .finale-get { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; }
 .finale-qr { padding: 6px; border-radius: 10px; background: #faf7f2; }
 .finale-scan { max-width: 9rem; text-align: left; font-size: .9375rem; line-height: 1.45; }
 @media (max-width: 860px), (pointer: coarse) { .finale-qr, .finale-scan { display: none; } }
-.home .site-footer { position: relative; z-index: 1; background: #0a0a0a; }
+.finale-words > p { max-width: 32rem; margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.55; color: var(--muted-foreground); }
+/* The phone sinks into the dark ground that the footer stands on. */
+.home .site-footer { position: relative; z-index: 1; border: 0; background: #080808; }
+.home .site-footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 14svh; background: linear-gradient(transparent, #080808); pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

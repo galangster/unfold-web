@@ -1,31 +1,31 @@
 export const STEPS = [
   {
     id: "today",
-    title: "The day starts with one thing.",
-    text: "Open Unfold and one reading is waiting behind the horizon. There is no feed to scroll and there are no ads.",
+    title: "One reading, ready each day.",
+    text: "Open Unfold and tap to read today’s devotional. There is no feed to scroll, and there are no ads.",
   },
   {
     id: "reading",
-    title: "It’s written around your life.",
-    text: "Say your father is ill, or that the new job starts Monday. Each day AI writes a fresh reading around that and a passage of Scripture, at the length you choose.",
+    title: "Written for what you’re going through.",
+    text: "Tell Unfold that your father is ill, or that a new job starts Monday. Each day, AI writes a new reading that connects it to a Bible passage. You choose how long it is.",
     note: "Your first series is free.",
   },
   {
     id: "bible",
-    title: "The whole Bible comes with it.",
-    text: "Read the Berean Standard Bible or the King James Version, stored on your phone so it opens without a connection. Highlight a verse and find it again later.",
+    title: "The whole Bible, even offline.",
+    text: "Read the Berean Standard Bible or the King James Version without an internet connection. Highlight a verse and find it again later.",
     note: "Free, in both translations.",
   },
   {
     id: "companion",
-    title: "Ask what you’d ask at 3am.",
-    text: "The companion is an AI you can talk to. It answers with Scripture, helps you put a prayer into words, and asks a question back.",
+    title: "Talk it through, even at 3am.",
+    text: "The companion is an AI you can chat with. It answers with Scripture, helps you write a prayer, and asks you questions too.",
     note: "Five messages a day are free.",
   },
   {
     id: "journal",
-    title: "Then put it in your own words.",
-    text: "A question from the day’s reading, a few empty lines, and somewhere to keep your prayers beside the passage that started them.",
+    title: "Write down what you’re learning.",
+    text: "Each reading gives you a question to answer in your journal. You can write your prayers there too, and read them again later.",
     note: "Journaling is part of Premium.",
   },
 ] as const;
@@ -41,7 +41,7 @@ export const PREMIUM = [
   "Unlimited devotional series",
   "A companion that adapts to you",
   "Prayer journal and guided prompts",
-  "Every reading, read aloud",
+  "Audio for every reading",
   "Longer, deeper readings",
   "All themes, fonts and colors",
 ];

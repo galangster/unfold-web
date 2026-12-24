@@ -26,7 +26,7 @@ export default function Home() {
       <main id="main">
         <section className="hero tone-night" data-phone="hero" {...skyAt({ horizon: 0.8, sun: -0.06, stars: 1 })}>
           <h1>Scripture for the day you’re actually having.</h1>
-          <p>Unfold is a personal Bible study and daily devotional app for iPhone and iPad. Tell it what you’re walking through, and each morning brings a passage and a reading written for you.</p>
+          <p>Unfold is a personal Bible study and daily devotional app for iPhone and iPad. Tell it what’s going on in your life, and each day you get a Bible passage and a reading written for you.</p>
           <div className="hero-get"><StoreBadge /><span>Free to download. iOS 16.4 or later.</span></div>
         </section>
         {STEPS.map((step) => <Step key={step.id} step={step} />)}
@@ -34,8 +34,8 @@ export default function Home() {
         <section className="picture tone-night" data-phone="away" {...skyAt({ horizon: 0.93, sun: -0.2, glow: 0.3, stars: 1 })}>
           <div className="picture-stage">
             <div className="picture-words">
-              <h2>Every finished day lights a star.</h2>
-              <p>Finish the series and they join into a picture from Scripture. There are fifteen more to find, and we won’t spoil them.</p>
+              <h2>Finish a day, light a star.</h2>
+              <p>Each day you finish adds a star. At the end of a series, the stars join into a picture from the Bible. This one is a harp, and there are fifteen more to find.</p>
             </div>
             <StarPicture />
           </div>
@@ -43,24 +43,24 @@ export default function Home() {
 
         <section className="band tone-day" {...skyAt({ horizon: 0.98, sun: 0.3, day: 1 })}>
           <div className="feelings-head">
-            <h2>How are you, really?</h2>
-            <p>Pick a word. Unfold asks the same question, and answers with Scripture.</p>
+            <h2>How are you feeling?</h2>
+            <p>Pick a word to read a Bible passage for it. You can do the same in the app.</p>
           </div>
           <Feelings />
         </section>
 
         <section className="band tone-day" {...skyAt({ horizon: 1.1, sun: 0.8, day: 1, glow: 0.5 })}>
           <Psalm>
-            <h2>Mark the line that holds you.</h2>
-            <p>Tap a verse to highlight it, the way you would in the app. Tap it again to clear it.</p>
+            <h2>Highlight your favorite verses.</h2>
+            <p>Try it here. Pick a color and tap a verse. Tap the verse again to remove the highlight.</p>
           </Psalm>
         </section>
 
         <section className="methods tone-day" {...skyAt({ horizon: 1.05, sun: -0.1, day: 1, glow: 0.8 })}>
           <div className="methods-stage">
             <div className="methods-head">
-              <h2>Thirty-two ways to read one passage.</h2>
-              <p>Unfold picks a study method to suit each day’s passage, so no two weeks read the same. <Link href="/methods">See what each one does</Link></p>
+              <h2>32 ways to study the Bible.</h2>
+              <p>Each one is a different way to read a passage. Unfold picks one that suits the day’s reading, so your days don’t all feel the same. <Link href="/methods">See all 32 methods</Link></p>
             </div>
             <MethodsWheel />
           </div>
@@ -76,7 +76,7 @@ export default function Home() {
 
         <section className="band tone-night" id="pricing" {...skyAt({ horizon: 1.1, sun: -0.1, glow: 0.35, stars: 0.22 })}>
           <div className="band-head">
-            <h2>Start free. Stay free if you like.</h2>
+            <h2>Free to start. Premium if you want more.</h2>
             <p>There are no ads on either plan, and we never sell your data.</p>
           </div>
           <div className="plans">
@@ -104,13 +104,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="finale tone-night" {...skyAt({ horizon: 0.78, sun: -0.2, glow: 0.4, stars: 0.6 })}>
+        <section className="finale tone-night" {...skyAt({ horizon: 0.96, sun: -0.2, glow: 0.4, stars: 0.6 })}>
           <div className="finale-words" data-phone="dawn">
-            <h2>Tomorrow morning is a good place to begin.</h2>
-            <div className="finale-get" {...skyAt({ horizon: 0.86, sun: 0.12, glow: 1.3 })}>
+            <h2>Your first series is free.</h2>
+            <p>Answer a few questions and Unfold writes your first reading. It can remind you when the next one is ready.</p>
+            <div className="finale-get" {...skyAt({ horizon: 0.72, sun: 0.12, glow: 1.3 })}>
               <StoreBadge />
               <Image src="/app-store-qr.svg" alt="QR code that opens Unfold on the App Store" width={92} height={92} className="finale-qr" loading="lazy" />
-              <span className="finale-scan">Or point your iPhone’s camera here.</span>
+              <span className="finale-scan">On a computer? Scan this with your iPhone.</span>
             </div>
           </div>
         </section>

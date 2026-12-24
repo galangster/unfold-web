@@ -9,6 +9,7 @@ type Stop = Pose & {
   screen: number;
   /** Turns all the way round on the way in, so the screen changes while its back shows. */
   spin?: 1 | -1;
+  /** Comes up with the page. Its reminder arrives with the sun. */
   rise?: true;
   /** Scrolls with its section. */
   pinned?: true;
@@ -29,11 +30,11 @@ const STOPS: Record<string, { wide: Stop; tall: Partial<Stop>; low?: Partial<Sto
   companion: { wide: { x: 0.2, y: -0.05, size: 0.87, rx: -0.06, ry: -0.46, rz: 0.05, screen: 3, spin: -1, glow: 0.7 }, tall: { x: 0, y: 0.105, size: 0.58, ry: -0.26, rz: 0 } },
   journal: { wide: { x: -0.2, y: -0.05, size: 0.87, rx: -0.12, ry: 0.5, rz: -0.06, screen: 4, glow: 0.5 }, tall: { x: 0, y: 0.105, size: 0.58, ry: 0.26, rz: 0 } },
   away: { wide: away, tall: { x: 0 } },
-  waiting: { wide: { x: 0, y: -1.3, size: 0.8, rx: -0.9, ry: 0, rz: 0, screen: 0, cut: true }, tall: {} },
+  waiting: { wide: { x: 0, y: -1.3, size: 0.8, rx: -0.9, ry: 0, rz: 0, screen: 5, cut: true }, tall: {} },
   // The other pages: the phone stands beside the heading and leaves with it.
   devotional: { wide: { x: 0.25, y: -0.04, size: 0.84, rx: 0.02, ry: -0.42, rz: 0.03, screen: 1, glow: 1, pinned: true }, tall: { x: 0, y: -0.52, size: 0.66, ry: -0.24 }, low: { x: 0.27, y: -0.2, size: 1.1 } },
   journaling: { wide: { x: 0.25, y: -0.04, size: 0.84, rx: 0.02, ry: -0.42, rz: 0.03, screen: 4, glow: 1, pinned: true }, tall: { x: 0, y: -0.52, size: 0.66, ry: -0.24 }, low: { x: 0.27, y: -0.2, size: 1.1 } },
-  dawn: { wide: { x: 0, y: -0.74, size: 0.98, rx: -0.62, ry: 0, rz: 0, screen: 0, glow: 1.4, rise: true }, tall: { y: -0.66, size: 0.74 }, low: { x: 0.25, y: -0.3, size: 1.15, rx: -0.5, ry: -0.3 } },
+  dawn: { wide: { x: 0, y: -0.58, size: 1, rx: -0.3, ry: 0, rz: 0, screen: 5, glow: 1.4, rise: true }, tall: { y: -0.46, size: 0.76 }, low: { x: 0.25, y: -0.3, size: 1.15, rx: -0.3, ry: -0.3 } },
 };
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -130,7 +131,10 @@ export function Phone() {
             day = mix(day, stop.day ?? 0, clamp((t - 0.3) / 0.4));
             glow = mix(glow, stop.glow ?? 0.3, t);
             // The last one comes up with the page, so it stays below the words.
-            if (stop.rise) pose.y -= clamp((top - y) / height);
+            if (stop.rise) {
+              pose.y -= clamp((top - y) / height);
+              [from, to, swap] = [5, 6, ease((y + height - footer) / (height * 0.3) + 0.35)];
+            }
             // It comes a little closer in the middle of a turn.
             if (stop.spin) pose.size *= 1 + 0.06 * Math.sin(t * Math.PI);
           }

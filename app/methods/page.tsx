@@ -31,21 +31,20 @@ export default function MethodsPage() {
     <SitePage invite opening={<>
         <h1>The 32 Bible study methods in Unfold</h1>
         <p className="opening-lead">
-          A study method is the shape a day&apos;s reading takes. Unfold draws on
-          32 of them, and assigns one to a day when that day&apos;s passage calls
-          for it, so a series moves between close analysis, quiet contemplation
-          and honest lament rather than doing the same thing every morning.
+          A study method is a way to read a Bible passage. Unfold uses 32 of
+          them and picks one that suits the passage. One day you might study a
+          single word closely, and the next you might pray through a psalm.
         </p>
     </>}>
         <p className="sheet-lead">
-          These are fixed frameworks written into the app, not something
-          generated for you. The devotional writing around them is written fresh
-          each time by Anthropic&apos;s Claude models. Reading the Bible in Unfold
+          The methods are built into the app and stay the same. The devotional
+          you read is written fresh each time by Anthropic&apos;s Claude
+          models. Reading the Bible in Unfold
           is free; see{" "}
           <Link href="/#pricing">
             pricing
           </Link>{" "}
-          for what a subscription opens. For step-by-step help with SOAP, Lectio
+          for what Premium adds. For step-by-step help with SOAP, Lectio
           Divina and others, see our{" "}
           <Link href="/guides">
             study guides
