@@ -27,7 +27,7 @@ The app includes a full Bible reader, verse highlighting, guided reflection, pra
 
 Unfold includes 32 named study methods, including SOAP journaling, Inductive Study, Lectio Divina, and verse-by-verse study. See the full descriptions at https://unfoldapp.co/methods.
 
-The Berean Standard Bible (BSB) and King James Version (KJV) are stored on the device for Bible reading without an internet connection. Preparing a new devotional requires a connection.
+Unfold downloads the Berean Standard Bible (BSB) and the King James Version (KJV) once. After that you can read them without an internet connection. Preparing a new devotional requires a connection.
 
 ## Pricing
 

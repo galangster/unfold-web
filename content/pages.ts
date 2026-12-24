@@ -276,7 +276,7 @@ export const BEST_DEVOTIONAL_APPS: Article = {
       blocks: [
         "These apps ask what you are going through and use AI to write a reading for it. They suit a season that no printed page seems to fit. AI can be wrong, so check what you read against the Bible itself. Our page on [AI devotional apps](/ai-devotional-app) lists what to look for.",
         { list: [
-          "**Unfold** plans a connected series and draws on [32 study methods](/methods), such as SOAP and Lectio Divina. It includes an offline Bible in two translations, the BSB and KJV, and has no ads. It is new, and it runs only on iPhone and iPad. See [how it works](/daily-devotional-app).",
+          "**Unfold** plans a connected series and draws on [32 study methods](/methods), such as SOAP and Lectio Divina. It downloads the BSB and the KJV once, and after that you can read them without an internet connection. It has no ads. It is new, and it runs only on iPhone and iPad. See [how it works](/daily-devotional-app).",
           "**Devote** writes a plan for as many days as you ask, and has an audio Bible in the NIV, ESV, and NKJV. [See Devote on the App Store](https://apps.apple.com/us/app/devote-bible-study/id6738973167).",
           "**FaithSpark** writes one reading a day around your name and situation, and also runs on Android. [Visit FaithSpark](https://faithspark.app/daily-devotional-app).",
         ] },
