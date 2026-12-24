@@ -6,7 +6,6 @@ export const PEARL = {
   lit: '#FFF9F0',
   mid: '#E6D7C2',
   dark: '#9C866D',
-  eye: '#493D32',
   eyeDeep: '#211B17',
   halo: '#D0AA5F',
 } as const;
@@ -35,6 +34,8 @@ export const COMPANION_FORM_COLORS = {
 } as const;
 export const COMPANION_LEAF = { lit: '#C6D6A2', dark: '#6C8B57' } as const;
 export const COMPANION_BLUSH = '#E58C78';
+/** Its eyes are lit by its own glow: how much red, green and blue of it each depth lets through. */
+export const COMPANION_IRIS = { deep: [0.3, 0.22, 0.17], warm: [0.5, 0.4, 0.31] } as const;
 export const COMPANION_TONE_NAMES = ['pearl', 'honey', 'rose', 'sage', 'sky', 'dusk'] as const;
 export const COMPANION_HALOS = ['ring', 'twin', 'stars', 'laurel'] as const;
 export const HEAD = { cx: 25.8, cy: 25.8, r: 22.2 } as const;
