@@ -105,6 +105,9 @@ export function Sky() {
       // Light spreads from the middle, so a narrow window is bright sooner.
       root.dataset.tone = day > 0.16 + (0.08 * width) / height ? "day" : "night";
 
+      // Dawn climbs from the horizon, so the menu bar at the top changes last.
+      root.dataset.bar = day > 0.3 + 0.55 * clamp(horizon) ? "day" : "night";
+
       const age = (frame.time - pulse.at) / 1.6;
       gl.uniform2f(uniform.uSize, canvas.width, canvas.height);
       gl.uniform1f(uniform.uTime, frame.still ? 0 : frame.time % 1000);
@@ -125,6 +128,7 @@ export function Sky() {
       canvas.removeEventListener("webglcontextlost", lost);
       root.classList.remove("sky-on");
       delete root.dataset.tone;
+      delete root.dataset.bar;
     };
   }, [life]);
 

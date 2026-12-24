@@ -64,7 +64,7 @@ export default function Home() {
           </Psalm>
         </section>
 
-        <section className="methods tone-day" {...skyAt({ horizon: 1.05, sun: 0.4, day: 1, glow: 0.8 })}>
+        <section className="methods tone-day" {...skyAt({ horizon: 1.05, sun: -0.1, day: 1, glow: 0.8 })}>
           <div className="methods-stage">
             <div className="methods-head">
               <h2>Thirty-two ways to read one passage.</h2>

@@ -17,7 +17,8 @@ export function MethodsWheel() {
     const off = onFrame(({ moved, still, y, height }) => {
       list.classList.toggle("is-wheel", !still);
       section.classList.toggle("has-wheel", !still);
-      if (still || !moved) return;
+      if (still) { if (last >= 0) items.forEach((item) => { item.style.visibility = ""; }); last = -1; return; }
+      if (!moved) return;
       const at = clamp((y - pageTop(section)) / (section.offsetHeight - height)) * (items.length - 1);
       if (at === last) return;
       last = at;
@@ -32,7 +33,10 @@ export function MethodsWheel() {
         item.style.setProperty("--turn", `${(-angle * 57.3).toFixed(2)}deg`);
         item.style.setProperty("--drop", Math.sin(angle).toFixed(4));
         item.style.setProperty("--light", Math.pow(Math.max(0, Math.cos(angle)), 3).toFixed(3));
-        item.style.setProperty("--now", clamp(1 - Math.abs(away) * 2.2).toFixed(3));
+        // Halfway, two names share the light, and the lower one is crossing the gap.
+        item.style.setProperty("--now", clamp(1.3 - Math.abs(away) * 1.5).toFixed(3));
+        item.style.setProperty("--told", clamp(1.15 - Math.abs(away) * 7).toFixed(3));
+        item.style.setProperty("--gap", clamp(away).toFixed(4));
       });
     });
     return () => { off(); list.classList.remove("is-wheel"); section.classList.remove("has-wheel"); };
