@@ -28,6 +28,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Proves site ownership to Google Search Console. Removing it ends the
+  // verification. Vercel drops ".html" from exported files, so Google's
+  // file method can't be used here.
+  verification: {
+    google: "mNNM_ggQzO856ha-QupzehIDEI_Y1dJXFtNjPM_I2_8",
+  },
   openGraph: {
     title: "Unfold: Personal Bible Study & Daily Devotional App",
     description:
