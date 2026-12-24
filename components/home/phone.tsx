@@ -132,7 +132,7 @@ export function Phone() {
             glow = mix(glow, stop.glow ?? 0.3, t);
             // The last one comes up with the page, so it stays below the words.
             if (stop.rise) {
-              pose.y -= clamp((top - y) / height);
+              pose.y -= clamp((footer - height - y) / height);
               [from, to, swap] = [5, 6, ease((y + height - footer) / (height * 0.3) + 0.35)];
             }
             // It comes a little closer in the middle of a turn.
