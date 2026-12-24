@@ -32,7 +32,9 @@ float stars(vec2 at, float scale, float chance) {
   float bright = pow(hash(cell + 9.2), 3.);
   float size = .0005 + .0009 * bright;
   float twinkle = .7 + .3 * sin(uTime * (.5 + seed) + seed * 40.);
-  return (smoothstep(size + 1.1 / uSize.y, size * .3, d) * (.25 + .75 * bright) + exp(-d * 260.) * bright * bright * .35) * twinkle;
+  // The glow ends before the edge of its cell, or the edge shows as a square.
+  float halo = exp(-d * 260.) * smoothstep(.15 / scale, 0., d);
+  return (smoothstep(size + 1.1 / uSize.y, size * .3, d) * (.25 + .75 * bright) + halo * bright * bright * .45) * twinkle;
 }
 
 void main() {

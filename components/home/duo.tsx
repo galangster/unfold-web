@@ -6,7 +6,7 @@ import { StepWords } from "./step-words";
 /** The iPhone Duo's own moment: it opens as you scroll. */
 export function Duo() {
   return (
-    <section id="duo" data-phone="duo" className="step duo tone-night" {...skyAt({ horizon: 0.86, sun: -0.05, glow: 0.8, stars: 1 })}>
+    <section id="duo" data-phone="duo" className="step duo tone-night" {...skyAt({ horizon: 0.86, narrow: 0.94, sun: -0.05, glow: 0.8, stars: 1 })}>
       <StepWords>
         <h2>It opens like a book.</h2>
         <div>
