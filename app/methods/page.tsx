@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "The 32 Bible Study Methods in Unfold",
+  title: "32 Bible Study Methods, Explained Simply | Unfold",
   description:
     "Every Bible study method Unfold uses, from Lectio Divina and SOAP journaling to verse mapping and inductive study. 32 named methods, each with what it is and how it feels to read.",
   alternates: { canonical: "/methods" },
@@ -31,12 +31,12 @@ const METHODS: Method[] = [
   { name: "Word Study", description: "Deep dive into one Hebrew or Greek word — its root, semantic range, and how context shapes meaning.", texture: "Mind-expanding, with fresh eyes on familiar text.", difficulty: "intermediate" },
   { name: "Rhetorical / Literary Analysis", description: "Surface the literary architecture — parallelism, chiasmus, inclusio, repetition, irony.", texture: "Elegant and revelatory — seeing the artistry behind the text.", difficulty: "advanced" },
   { name: "Manuscript Study", description: "Strip away verse numbers and headings — engage the raw text as the original audience received it.", texture: "Immersive and raw — seeing the text as whole cloth.", difficulty: "advanced" },
-  { name: "Typological Study", description: "Old Testament people, events, and objects that foreshadow Christ — the shadow points to the substance.", texture: "Awe-inducing — &quot;it was all pointing here.&quot;", difficulty: "intermediate" },
+  { name: "Typological Study", description: "Old Testament people, events, and objects that foreshadow Christ — the shadow points to the substance.", texture: "Awe-inducing — “it was all pointing here.”", difficulty: "intermediate" },
   { name: "Cross-Reference / Theme Tracing", description: "Trace a single theme across the entire biblical narrative — how it develops and resolves in Christ.", texture: "Epic and cinematic — part of a story larger than any passage.", difficulty: "intermediate" },
   { name: "Historical-Cultural Background", description: "Investigate the cultural context that transforms how we read the passage.", texture: "Illuminating and grounding — the text becomes real.", difficulty: "intermediate" },
   { name: "Lectio Divina (Divine Reading)", description: "Ancient 4-movement contemplative practice: Read, Meditate, Pray, Contemplate.", texture: "Intimate, slow, and receptive — listening to God, not studying about God.", difficulty: "accessible" },
   { name: "Ignatian Contemplation (Imaginative Prayer)", description: "Enter a Gospel scene using all five senses and encounter Jesus within the imagined story.", texture: "Vivid, emotional, and personal.", difficulty: "accessible" },
-  { name: "Scripture Meditation &amp; Memorization", description: "Commit a short passage to memory and ruminate on it throughout the day.", texture: "Deeply personal and accumulative — building over the day.", difficulty: "accessible" },
+  { name: "Scripture Meditation & Memorization", description: "Commit a short passage to memory and ruminate on it throughout the day.", texture: "Deeply personal and accumulative — building over the day.", difficulty: "accessible" },
   { name: "Breath Prayer with Scripture", description: "Extract a short phrase from the passage and synchronize it with breathing.", texture: "Calming and embodied — bridging theology and physiology.", difficulty: "accessible" },
   { name: "SOAP Journaling", description: "Scripture, Observation, Application, Prayer — a structured journaling framework.", texture: "Grounded, practical, and personal.", difficulty: "accessible" },
   { name: "Verse Mapping", description: "Visual multi-layer annotation of a single verse — keywords, Greek/Hebrew, cross-references, context.", texture: "Creative and exploratory — unpacking layer by layer.", difficulty: "intermediate" },
@@ -46,7 +46,7 @@ const METHODS: Method[] = [
   { name: "Character / Biographical Study", description: "Reconstruct a biblical figure\u2019s life, choices, failures, and growth as a mirror for the reader.", texture: "Relatable and narrative-driven — seeing yourself in their story.", difficulty: "accessible" },
   { name: "Thematic Thread", description: "Trace one narrow thread through carefully selected passages — deeper than topical, more focused.", texture: "Focused and progressive — the thread tightens each day.", difficulty: "intermediate" },
   { name: "Narrative / Story Analysis", description: "Follow the story structure: exposition, conflict, climax, resolution. Show, don\u2019t tell.", texture: "Tension and resolution — story-driven.", difficulty: "accessible" },
-  { name: "Poetry &amp; Psalms Study", description: "Slow reading of Hebrew poetry — parallelism, imagery, emotional arc, the turning point.", texture: "Emotional and beautiful — feeling the turn.", difficulty: "intermediate" },
+  { name: "Poetry & Psalms Study", description: "Slow reading of Hebrew poetry — parallelism, imagery, emotional arc, the turning point.", texture: "Emotional and beautiful — feeling the turn.", difficulty: "intermediate" },
   { name: "Wisdom Literature Study", description: "Proverbs as patterns (not promises), Ecclesiastes as honest observation, Job as dramatic dialogue.", texture: "Honest and challenging — permission to wrestle.", difficulty: "intermediate" },
   { name: "Prophetic Literature Study", description: "Forth-telling before foretelling — historical context first, then a bridge to today.", texture: "Urgent — bridging past and present.", difficulty: "advanced" },
   { name: "Epistle / Letter Study", description: "Follow the logical flow — map the therefore-because chain, identify the problem being addressed.", texture: "Logical and persuasive — following an argument.", difficulty: "intermediate" },
@@ -101,7 +101,12 @@ export default function MethodsPage() {
           <Link href="/#pricing" className="underline underline-offset-2">
             pricing
           </Link>{" "}
-          for what a subscription opens.
+          for what a subscription opens. For step-by-step help with SOAP, Lectio
+          Divina and others, see our{" "}
+          <Link href="/guides" className="text-gold-accent underline underline-offset-4">
+            study guides
+          </Link>
+          .
         </p>
 
         {GROUPS.map((level) => {

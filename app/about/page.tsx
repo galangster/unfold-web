@@ -34,7 +34,7 @@ const faqs = [
   { id: "is-unfold-free", question: "Is Unfold free to use?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds further devotional series, audio narration, journaling, and more customization. U.S. pricing is $9.99 per month or $69.99 per year; local prices appear in the App Store." },
   { id: "bible-translations", question: "Which Bible translations does Unfold include?", answer: "Unfold includes the Berean Standard Bible (BSB) and the King James Version (KJV). Both translations are stored on your device for Bible reading without an internet connection. Preparing a new devotional requires a connection." },
   { id: "devices", question: "Where can I download Unfold?", answer: "Download Unfold: Personal Bible Study from Apple's App Store. Unfold runs on iPhone and iPad with iOS or iPadOS 16.4 or later. There is currently no Android or browser version of the app." },
-  { id: "which-unfold", question: "Is this the same as other apps named Unfold?", answer: "This website belongs to Unfold: Personal Bible Study, published by The Creative Co. Marketing Firm LLC. Its App Store ID is 6760814444. Use the download link on this page to find the correct app." },
+  { id: "which-unfold", question: "Is this the same as other apps named Unfold?", answer: "This website belongs to Unfold: Personal Bible Study, published by The Creative Co. Marketing Firm LLC. Its App Store ID is 6760814444. It is not connected to Unfold Bible, the Bible study app at unfoldbible.app, or to Unfold, the photo and story editor. Use the download link on this page to find the correct app." },
 ];
 
 const facts = [
@@ -62,7 +62,7 @@ const schema = {
       url: `${site}/about`,
       name: title,
       description,
-      dateModified: "2026-09-23",
+      dateModified: "2026-12-24",
       about: [{ "@id": `${site}/#app` }, { "@id": `${site}/#publisher` }],
       isPartOf: { "@id": `${site}/#website` },
     },
@@ -104,12 +104,14 @@ export default function AboutPage() {
         <h1 className="font-serif text-5xl sm:text-7xl leading-tight mb-7">About Unfold</h1>
         <p className="text-xl sm:text-2xl leading-relaxed text-foreground/90">Unfold is a Bible devotional app that helps Christians build a daily rhythm of Scripture, reflection, and prayer.</p>
         <p className="mt-5 text-muted-foreground leading-relaxed">Bring the questions, hopes, and ordinary moments of your life. Unfold gives you a passage to sit with and space to respond.</p>
-        <p className="mt-6 text-sm text-muted-foreground">Product details reviewed <time dateTime="2026-09-23">September 23, 2026</time>.</p>
+        <p className="mt-6 text-sm text-muted-foreground">Product details reviewed <time dateTime="2026-12-24">December 24, 2026</time>.</p>
 
         <section aria-labelledby="what-unfold-does" className="mt-16 border-t border-border pt-10">
           <h2 id="what-unfold-does" className="font-serif text-3xl sm:text-4xl mb-8">What Unfold does</h2>
           <div className="space-y-8">{features.map(({ name, text }) => <div key={name}><h3 className="text-lg font-semibold mb-2">{name}</h3><p className="text-muted-foreground leading-relaxed">{text}</p></div>)}</div>
-          <Link href="/methods" className="mt-6 inline-flex items-center min-h-11 text-gold-accent underline underline-offset-4">Explore all 32 study methods</Link>
+          <ul className="mt-6 space-y-1">
+            {[["/daily-devotional-app", "How the daily devotional works"], ["/bible-journaling-app", "How the prayer journal works"], ["/methods", "Explore all 32 study methods"], ["/guides", "Read our Bible study guides"], ["/best-bible-apps", "Compare Unfold with other Bible apps"]].map(([href, label]) => <li key={href}><Link href={href} className="inline-flex items-center min-h-11 text-gold-accent underline underline-offset-4">{label}</Link></li>)}
+          </ul>
         </section>
 
         <section aria-labelledby="different" className="mt-14 border-t border-border pt-10">

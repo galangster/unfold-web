@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/content";
 
 const SITE = "https://unfoldapp.co";
 
@@ -11,9 +12,11 @@ export const dynamic = "force-static";
 // signal. Update the date on a route when its content actually changes.
 // changeFrequency and priority are deliberately omitted: Google ignores both.
 const ROUTES: Array<{ path: string; lastModified: string }> = [
-  { path: "/", lastModified: "2026-09-23" },
-  { path: "/about", lastModified: "2026-09-23" },
-  { path: "/methods", lastModified: "2026-09-08" },
+  { path: "/", lastModified: "2026-12-24" },
+  { path: "/about", lastModified: "2026-12-24" },
+  { path: "/methods", lastModified: "2026-12-24" },
+  { path: "/guides", lastModified: "2026-12-24" },
+  ...ARTICLES.map(({ path, updated }) => ({ path, lastModified: updated })),
   { path: "/support", lastModified: "2026-09-23" },
   { path: "/privacy", lastModified: "2026-09-23" },
   { path: "/terms", lastModified: "2026-02-13" },

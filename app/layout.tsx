@@ -22,34 +22,25 @@ export const metadata: Metadata = {
   // Without it Next falls back to http://localhost:3000 and every share
   // card breaks.
   metadataBase: new URL("https://unfoldapp.co"),
-  title: "Unfold: AI Daily Devotionals & Bible Study App for iOS",
+  title: "Unfold: Personal Bible Study & Daily Devotional App",
   description:
-    "Unfold is a Bible study app that shapes each day's devotional around your spiritual season, with verse highlighting and a quiet place to journal your prayers.",
-  keywords: [
-    "AI Bible study app",
-    "personalized devotional app",
-    "daily devotional app",
-    "Bible study app with journaling",
-    "personal Bible study",
-    "Bible reading app",
-    "daily Bible study",
-  ],
+    "Unfold is a personal Bible study app for iPhone and iPad. Daily devotionals written around your life, a full offline Bible, and a prayer journal. Free to start.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Unfold: A Sacred Daily Bible Study",
+    title: "Unfold: Personal Bible Study & Daily Devotional App",
     description:
-      "Personalized devotionals, Bible reading, and a quiet place to journal your prayers.",
+      "Daily devotionals written around your life, a full offline Bible, and a prayer journal.",
     type: "website",
     siteName: "Unfold",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unfold: A Sacred Daily Bible Study",
+    title: "Unfold: Personal Bible Study & Daily Devotional App",
     description:
-      "Personalized devotionals, Bible reading, and a quiet place to journal your prayers.",
+      "Daily devotionals written around your life, a full offline Bible, and a prayer journal.",
   },
 };
 
@@ -62,6 +53,7 @@ const ORG_SCHEMA = {
   "@id": `${SITE}/#publisher`,
   name: "The Creative Co. Marketing Firm LLC",
   url: SITE,
+  logo: `${SITE}/app-icon.png`,
   email: "support@unfoldapp.co",
 };
 
@@ -77,6 +69,16 @@ const APP_SCHEMA = {
   url: SITE,
   installUrl: APP_STORE,
   image: `${SITE}/app-icon.png`,
+  downloadUrl: APP_STORE,
+  identifier: { "@type": "PropertyValue", propertyID: "App Store ID", value: "6760814444" },
+  featureList: [
+    "Personalized daily devotionals",
+    "Offline Bible reader (BSB and KJV)",
+    "32 Bible study methods",
+    "Verse highlighting",
+    "Prayer journal",
+    "Audio devotionals",
+  ],
   sameAs: [APP_STORE],
   description:
     "Personalized daily devotionals and Bible study for iPhone and iPad. Unfold builds each day's reading around your spiritual season, with 32 named study methods, verse highlighting in the Berean Standard Bible and King James Version, guided reflection prompts and a prayer journal.",
