@@ -319,7 +319,7 @@ export const AI_DEVOTIONAL: Article = {
       heading: "How Unfold uses AI",
       blocks: [
         { list: [
-          "**The reflections are written by AI.** Unfold uses Anthropic's Claude models, guided by the answers you give and what you have written in the app.",
+          "**The reflections are written by AI.** Unfold uses Anthropic's Claude models, guided by the answers you give and some of what you write in the app. Standalone notes are not used.",
           "**The Bible text is not.** Passages come from the Berean Standard Bible and the King James Version.",
           "**You can ask questions.** A companion answers inside the app, with 5 messages a day on the free version.",
         ] },
@@ -358,7 +358,9 @@ export const AI_DEVOTIONAL: Article = {
       id: "privacy",
       heading: "Where your words go in Unfold",
       blocks: [
-        "What you write is stored on your device and backed up to our server. The backup is not end-to-end encrypted, so we are technically able to read it. Your answers and what you write are also sent to an AI provider, through our server, when Unfold writes your next devotional, when you message the companion, and in some other features. We do not sell your data, and there are no ads. The [privacy policy](/privacy) lists what each feature sends.",
+        "What you write is stored on your device and backed up to our server. The backup is not end-to-end encrypted, so we are technically able to read it. Your answers and some of what you write are also sent to an AI provider, through our server, when Unfold writes your next devotional, when you message the companion, and in some other features. Standalone notes are not sent to an AI model. If you record a voice check-in or a spoken answer, the recording goes to a transcription provider to be turned into text; for spoken life updates, that provider is OpenAI.",
+        "You can delete a note, a companion conversation, or a voice check-in. You cannot delete a single journal entry. To clear everything, open Profile and choose Reset app data, which erases the app's data from your device and asks our server to delete its copy. Gift records are handled separately. Deleting a note or conversation hides it from your devices, but its record stays on our server until your data is deleted in full.",
+        "We do not sell your data, and there are no ads. The [privacy policy](/privacy) lists what each feature sends and how deletion works.",
       ],
     },
     {

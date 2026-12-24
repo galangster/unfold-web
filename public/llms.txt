@@ -47,7 +47,7 @@ Core devotional reading does not require an account. Gift features use optional 
 
 Devotionals, journal entries, notes, check-ins, and companion conversations are stored on the device and backed up to Unfold's server. Backups are encrypted in transit, not end-to-end encrypted. Unfold does not sell personal data or use advertising or ad tracking.
 
-What a reader writes is also sent to AI model providers, through Unfold's server, when the app writes the next devotional, when the reader messages the companion, and in some other features. Voice recordings go to a transcription provider. See https://unfoldapp.co/privacy for the current details on processing, diagnostics, gift accounts, and deletion. Contact support@unfoldapp.co for support or corrections.
+Some of what a reader writes, but not standalone notes, is also sent to AI model providers, through Unfold's server, when the app writes the next devotional, when the reader messages the companion, and in some other features. Voice recordings go to a transcription provider. See https://unfoldapp.co/privacy for the current details on processing, diagnostics, gift accounts, and deletion. Contact support@unfoldapp.co for support or corrections.
 
 ## Pages
 
