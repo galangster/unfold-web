@@ -92,7 +92,7 @@ export const JOURNALING: Article = {
       heading: "Who can read your journal",
       blocks: [
         "Your journal is stored on your device and backed up to our server, so that it is not lost. The backup is encrypted on its way to us. It is not end-to-end encrypted, which means we are technically able to read it. We open it only to run, debug, and support the service. We never sell it or use it for advertising.",
-        "What you write goes to an AI model when you ask for it, for example by tapping Go Deeper on an entry. The [privacy policy](/privacy) has the details. If you want something that no company could ever read, use paper.",
+        "What you write is sent to an AI model when Unfold writes your next devotional, when you message your companion, and when you tap Go Deeper on an entry. The [privacy policy](/privacy) has the details. If you want something that no company could ever read, use paper.",
       ],
     },
     {

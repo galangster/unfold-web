@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         </h1>
         
         <p className="text-muted-foreground mb-8">
-          Last updated: September 23, 2026
+          Last updated: December 24, 2026
         </p>
 
         <div className="max-w-none">
@@ -84,11 +84,11 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
-            Two features send your journal writing to an AI model, and only when you ask: tapping &quot;Go Deeper&quot; on a journal entry sends up to 2,000 characters of that entry, and rating a companion reply sends that reply and your preceding message, up to 5,000 characters each. Your journal entries and notes are not sent to an AI model for anything else.
+            Your journal entries, answers to reflection questions, prayer requests and check-ins are sent to an AI model in these situations. First, when we write your next devotional: we include what you recently wrote in your current series, any recent voice check-ins, and a short summary of earlier days, so that the reading can speak to where you are. Second, when you send your companion a message: we include your open and recently answered prayer requests, your recent moods, any recent voice check-ins and a short summary of your series, and the companion can look up excerpts of your journal entries and check-ins to answer you. Third, when you tap &quot;Go Deeper&quot; on a journal entry, which sends up to 2,000 characters of that entry. Rating a companion reply sends that reply and your preceding message, up to 5,000 characters each, to our server, where they are stored.
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
-            Your check-in reflections are treated differently, and two features send them without being asked. Opening the evening wind-down sends that day&apos;s check-in — the mood you picked, the answer you tapped and up to 500 characters of what you wrote — to generate your reflection. On subscribed accounts, opening Today can do the same with the previous day&apos;s check-in to write the short bridge at the top of the screen. Both also include your first name and up to 500 characters of the situation you described during onboarding.
+            Two other features also send your check-in reflections, without being asked. Opening the evening wind-down sends that day&apos;s check-in — the mood you picked, the answer you tapped and up to 500 characters of what you wrote — to generate your reflection. On subscribed accounts, opening Today can do the same with the previous day&apos;s check-in to write the short bridge at the top of the screen. Both also include your first name and up to 500 characters of the situation you described during onboarding.
           </p>
 
           <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">
@@ -158,7 +158,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
-            Devotional generation includes your first name and the answers you gave during onboarding: what you are walking through, how you are feeling, what you are seeking, how you describe your relationship with God, your growth goals and obstacles, the names of people in your life and how they are related to you, a dated event you told us about, and your answers to the app&apos;s follow-up questions, along with your chosen theme, reading length, translation and writing style.
+            Devotional generation includes your first name and the answers you gave during onboarding: what you are walking through, how you are feeling, what you are seeking, how you describe your relationship with God, your growth goals and obstacles, the names of people in your life and how they are related to you, a dated event you told us about, and your answers to the app&apos;s follow-up questions, along with your chosen theme, reading length, translation and writing style. It also includes what you recently wrote or answered in your devotionals (journal entries, reflections, prayer requests and check-ins), and text from the earlier readings in your series.
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
-            Your journal entries and notes are not sent to an AI model for any other feature. Other parts of the app do use AI, and what they send is not your journal: explaining a passage sends the reference and up to 2,500 characters of the passage with the devotional you are on; verse commentary sends the reference and up to 1,000 characters of the verse with the day&apos;s theme; naming a companion conversation sends its first message and first reply; the onboarding follow-up questions and the summary the app reads back to you send your earlier onboarding answers; and pulling a shareable quote sends up to 3,000 characters of the devotional text we generated for you.
+            Your standalone notes are not sent to an AI model. Other parts of the app do use AI, and what they send is not your journal: explaining a passage sends the reference and up to 2,500 characters of the passage with the devotional you are on; verse commentary sends the reference and up to 1,000 characters of the verse with the day&apos;s theme; naming a companion conversation sends its first message and first reply; the onboarding follow-up questions and the summary the app reads back to you send your earlier onboarding answers; and pulling a shareable quote sends up to 3,000 characters of the devotional text we generated for you.
           </p>
 
           <p className="text-foreground/80 leading-relaxed mb-4">
