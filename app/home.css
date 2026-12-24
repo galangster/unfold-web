@@ -44,12 +44,20 @@ html:not(.sky-on) .hero { background: radial-gradient(60% 45% at 50% 82%, rgb(20
 .step-shot { display: none; }
 @media (min-width: 861px), (orientation: landscape) {
   .step[data-phone="today"] .step-words { grid-template-columns: 1fr 1fr; align-items: center; }
-  .step[data-phone="today"] .step-words > div { justify-self: end; max-width: 19rem; }
+  .step[data-phone="today"] .step-words > div { justify-self: end; max-width: min(19rem, 45vw - 24svh); }
   .step[data-phone="bible"] .step-words, .step[data-phone="journal"] .step-words { justify-content: end; }
   .step[data-phone="bible"] h2, .step[data-phone="journal"] h2 { width: 25rem; }
 }
+/* The Duo stands in the middle, with its words above and below. */
+html:not(.phone-on) .phone-hint { display: none; }
+.duo { height: 300svh; }
+.duo .step-words { grid-template-rows: auto auto; align-content: space-between; justify-items: center; padding-block: 12svh 6svh; text-align: center; }
+.duo .step-words h2 { max-width: none; font-size: clamp(2.5rem, min(5vw, 9svh), 5rem); }
+.duo .step-words > div { max-width: 36rem; }
+.duo-shot { display: none; }
+html:not(.phone-on) .duo-shot { display: block; position: absolute; top: 50%; left: 50%; width: min(48rem, 84vw, 78svh); height: auto; border-radius: 2rem; box-shadow: 0 0 0 9px #0c0c0d, 0 0 0 11px #cfc9bf; translate: -50% -50%; }
 /* Until the 3D phone is ready, or without it, every step shows its own picture. */
-html:not(.phone-on) .step-shot { display: block; position: absolute; top: 50%; left: 50%; width: min(19rem, 36svh); aspect-ratio: 786 / 1596; height: auto; object-fit: cover; object-position: top; border-radius: 2.25rem; box-shadow: 0 0 0 7px #17130f, 0 0 0 8.5px #7d6c58; translate: -50% -50%; }
+html:not(.phone-on) .step-shot { display: block; position: absolute; top: 50%; left: 50%; width: min(19rem, 36svh); height: auto; border-radius: 2.6rem; box-shadow: 0 0 0 7px #0c0c0d, 0 0 0 8.5px #a9acb1; translate: -50% -50%; }
 @media (max-width: 860px) and (orientation: portrait) {
   .hero { padding: 6.5rem 1.5rem 30svh; }
   .hero p { margin-top: 1.1rem; }
@@ -58,6 +66,8 @@ html:not(.phone-on) .step-shot { display: block; position: absolute; top: 50%; l
   .step-words h2 { max-width: 16ch; font-size: clamp(1.9rem, 8.6vw, 2.75rem); }
   .step-words > div { font-size: 1rem; line-height: 1.5; }
   .step-note { margin-top: .4rem; font-size: .9375rem; }
+  .duo .step-words { align-content: space-between; padding-block: 15svh 12svh; }
+  .duo .step-words h2 { max-width: 9ch; font-size: clamp(2.75rem, 13vw, 4rem); }
   html:not(.phone-on) .step-shot { top: 40%; width: 27svh; }
 }
 /* A phone on its side */
@@ -70,6 +80,9 @@ html:not(.phone-on) .step-shot { display: block; position: absolute; top: 50%; l
   .hero h1 { font-size: 2.75rem; }
   .step-words { gap: .75rem; }
   .step[data-phone="today"] .step-words > div { max-width: 13rem; }
+  .duo .step-words { grid-template-rows: auto auto; align-content: center; justify-items: start; padding-block: 3rem 0; text-align: left; }
+  .duo .step-words h2 { max-width: 9ch; font-size: 2.1rem; }
+  .duo .step-words > div { max-width: 17rem; }
   .step-words h2, .picture h2 { font-size: 2.1rem; }
   .step-words > div, .picture-words p { margin-top: .25rem; font-size: 1rem; line-height: 1.45; }
   .stars svg { max-height: 58svh; }

@@ -154,6 +154,7 @@ html:not([data-bar]) .site-header { position: absolute; }
 
 /* The sky and the phone stand still behind the page. */
 .phone-near main { cursor: grab; }
+.phone-tap main { cursor: pointer; }
 .phone-held, .phone-held main { cursor: grabbing; user-select: none; }
 .sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .phone { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }

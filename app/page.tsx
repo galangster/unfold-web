@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Duo } from "@/components/home/duo";
 import { Feelings } from "@/components/home/feelings";
 import { MethodsWheel } from "@/components/home/methods-wheel";
 import { Phone } from "@/components/home/phone";
@@ -30,6 +31,7 @@ export default function Home() {
           <div className="hero-get"><StoreBadge /><span>Free to download. iOS 16.4 or later.</span></div>
         </section>
         {STEPS.map((step) => <Step key={step.id} step={step} />)}
+        <Duo />
 
         <section className="picture tone-night" data-phone="away" {...skyAt({ horizon: 0.93, sun: -0.2, glow: 0.3, stars: 1 })}>
           <div className="picture-stage">
