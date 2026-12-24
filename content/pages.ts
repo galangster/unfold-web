@@ -23,6 +23,7 @@ export const DAILY_DEVOTIONAL: Article = {
           { name: "You respond", text: "Answer the questions, highlight a verse, or pray." },
         ] },
         "The reflections are written by AI, using Anthropic's Claude models. The Bible text is not. It comes from the Berean Standard Bible and the King James Version.",
+        "To see what that looks like, read [three complete sample devotionals](/sample-devotionals), each written for a different person.",
       ],
     },
     {

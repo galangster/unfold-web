@@ -106,6 +106,13 @@ export const GUIDES: Article[] = [
         ],
       },
       {
+        id: "worksheet",
+        heading: "A free worksheet to print",
+        blocks: [
+          "One page to fill in, and one with the finished example above. [Download the SOAP Bible study worksheet](https://unfoldapp.co/worksheets/soap-bible-study.pdf) (PDF, US Letter). Copy it for your group if you like.",
+        ],
+      },
+      {
         id: "mistakes",
         heading: "Common mistakes",
         blocks: [
