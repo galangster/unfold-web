@@ -2,30 +2,39 @@
 import type { createPhones, Picture } from "./phone-gl";
 import { openScreen, travel, type Moment, type Point, type Screen } from "./screens";
 
-type Open = Screen & { id: string; picture: Picture; seen: number; since: number; touched: boolean; run?: ReturnType<typeof travel>; settled: boolean };
+type Open = Screen & { id: string; picture: Picture; seen: number; used: number; since: number; touched: boolean; run?: ReturnType<typeof travel>; settled: boolean };
 /** A picture takes about eight megabytes on the graphics card, so only the latest few stay. */
 const ROOM = 7;
 
 export function createShelf(phones: NonNullable<ReturnType<typeof createPhones>>, onReady: () => void) {
   const open = new Map<string, Open>();
   const coming = new Map<string, Promise<void>>();
+  /** Screens that didn't load, and when to ask again. */
+  const failed = new Map<string, { times: number; until: number }>();
 
   const fetch = (id: string) => {
-    if (open.has(id) || coming.has(id)) return coming.get(id);
+    const it = open.get(id);
+    if (it) { it.used = performance.now(); return; }
+    if (coming.has(id)) return coming.get(id);
+    if (performance.now() < (failed.get(id)?.until ?? 0)) return;
     const wait = openScreen(id).then((screen) => {
       if (open.size >= ROOM) {
-        const oldest = [...open.values()].sort((a, b) => a.seen - b.seen)[0];
+        const oldest = [...open.values()].sort((a, b) => a.used - b.used)[0];
         phones.drop(oldest.picture.screen);
         if (oldest.picture.page) phones.drop(oldest.picture.page.texture);
         open.delete(oldest.id);
       }
       const { base, page } = screen;
       open.set(id, {
-        ...screen, id, seen: -1, since: 0, touched: false, settled: false,
+        ...screen, id, seen: -1, used: performance.now(), since: 0, touched: false, settled: false,
         picture: { screen: phones.texture(base), page: page && { texture: phones.texture(page), width: page.naturalWidth, height: page.naturalHeight } },
       });
+      failed.delete(id);
       onReady();
-    }).catch(() => {}).finally(() => { coming.delete(id); });
+    }).catch(() => {
+      const times = (failed.get(id)?.times ?? 0) + 1;
+      failed.set(id, { times, until: performance.now() + 2000 * 2 ** Math.min(times, 6) });
+    }).finally(() => { coming.delete(id); });
     coming.set(id, wait);
     return wait;
   };
@@ -48,6 +57,7 @@ export function createShelf(phones: NonNullable<ReturnType<typeof createPhones>>
       }
       const dt = fresh ? 0 : now.time - it.seen;
       it.seen = now.time;
+      it.used = performance.now();
       const moment: Moment = { ...now, dt, age: now.time - it.since, alone: !it.touched };
       const changed = it.step(moment).map((i) => it.parts[i]);
       if (it.run) {

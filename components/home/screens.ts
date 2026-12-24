@@ -160,12 +160,12 @@ function theoPart(theo: Theo, box: Box, x: number, y: number, size: number): Par
 }
 function hello(theo: Theo): Behavior {
   const auto: Part = {
-    box: [24, 579, 354, 52],
+    box: [24, 568, 354, 52],
     paint: (draw, { age, alone, still, go }) => {
       if (still || !alone || age < 4.4) return false;
       // Nobody picked one, so it picks one: the row lights as it does under a finger.
       draw.fillStyle = `rgb(200 165 92 / ${0.24 * ease((age - 4.4) / 0.25)})`;
-      draw.beginPath(); draw.roundRect(24, 579, 354, 52, 14); draw.fill();
+      draw.beginPath(); draw.roundRect(24, 568.5, 354, 51, 14); draw.fill();
       if (age > 5) go("chat");
     },
   };

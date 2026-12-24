@@ -63,9 +63,8 @@ export function Phone() {
         return { x: place.x * w, y: place.y * h };
       };
       const pick = (of: Showing, id: string) => {
-        if (id === of.now) return;
-        shelf.fetch(id);
         of.picked = id;
+        shelf.fetch(id);
       };
       const go = (name: string) => {
         if (!stand) return;
@@ -106,6 +105,8 @@ export function Phone() {
         const [w, h] = stand.folding ? DUO : PHONE;
         touch = { x: at.x / w, y: at.y / h, at: clock };
         fresh = true;
+        // The keys belong to the phone now, not to the link that had them.
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
         const to = shelf.tap(stand.id, at, event.pointerType !== "mouse");
         if (to) go(to);
       });
@@ -241,7 +242,7 @@ export function Phone() {
             x: (room.x * width) / height,
             y: room.y - (1 - arriving) * 0.75 + Math.max(0, past) + Math.sin(seconds * 0.9) * 0.004,
             // The half that swings toward you looks taller, so it steps back a little.
-            size: mix(Math.min(wide * 1.5, 0.5, room.height), wide, open) * (1 - 0.13 * Math.sin(open * Math.PI)),
+            size: mix(Math.min(wide * 1.5, 0.5, room.height * 0.93), wide, open) * (1 - 0.13 * Math.sin(open * Math.PI)),
             rx: 0.04 + (1 - arriving) * 0.5 - 0.16 * Math.sin(open * Math.PI) + pointer.y * 0.05 + Math.sin(seconds * 0.7) * 0.01 * float,
             ry: mix(-0.5, 0, open) - (1 - arriving) * 3.3 + twist + pointer.x * 0.1 * (1 - open * 0.4) + Math.sin(seconds * 0.5) * 0.016 * float,
             rz: 0.05 * (1 - open),
