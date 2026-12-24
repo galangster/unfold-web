@@ -26,6 +26,8 @@ export const FOOTER_GROUPS = [
       { href: "/daily-devotional-app", label: "Daily devotional app" },
       { href: "/bible-journaling-app", label: "Bible journaling app" },
       { href: "/best-bible-apps", label: "Best Bible apps" },
+      { href: "/best-daily-devotional-apps", label: "Best daily devotional apps" },
+      { href: "/ai-devotional-app", label: "AI devotional app" },
     ],
   },
   {
