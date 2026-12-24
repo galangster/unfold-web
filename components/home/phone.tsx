@@ -137,7 +137,7 @@ export function Phone() {
       off = onFrame(({ time, y, width, height, pointer, still, moved }) => {
         clock = time;
         size = { width, height };
-        const now = `${width} ${height} ${document.body.scrollHeight}`;
+        const now = [width, height, document.body.scrollHeight, document.documentElement.classList.contains("phone-on"), document.fonts.status].join();
         if (now !== shape) {
           shape = now;
           const scale = Math.min(window.devicePixelRatio, 2, 2600 / width);
@@ -153,6 +153,13 @@ export function Phone() {
             // Held upright, the words come first and the phone stands right below them, however long they are.
             const words = part.querySelector(".opening-words");
             if (tall && stop.pinned && words) stop.y = 0.5 - stop.size / 2 - (pageTop(words) + words.clientHeight + 40 - top) / height;
+            // In a step it fits between the menu bar and the words.
+            const title = part.querySelector<HTMLElement>(".step-words h2");
+            if (tall && title && stop.size < 1 && part.dataset.phone !== "duo") {
+              const [from, to] = [Math.max(0.105, 68 / height), title.offsetTop / height - 0.03];
+              stop.size = Math.min(stop.size, to - from);
+              stop.y = 0.5 - (from + to) / 2;
+            }
             return { name: part.dataset.phone!, top, height: part.offsetHeight, stop };
           });
           // The Duo fits between its words, or beside them on a phone on its side.
