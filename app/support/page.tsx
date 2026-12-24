@@ -114,9 +114,10 @@ export default function SupportPage() {
               Your journal stays on your device and is also backed up to our own server so it is
               not lost. That backup is encrypted in transit but it is not end-to-end encrypted,
               so we are technically able to read it. We access it only to run, debug and support
-              the service, and we never sell it or share it with advertisers. Two features send
-              your writing to an AI model, and only when you ask: tapping &quot;Go Deeper&quot;
-              on a journal entry, and rating a companion reply.
+              the service, and we never sell it or share it with advertisers. What you
+              write is sent to an AI model when we write your next devotional, when you message
+              your companion, and when you tap &quot;Go Deeper&quot; on a journal entry. The
+              privacy policy lists what each one sends.
             </p>
           </div>
 
