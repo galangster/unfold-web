@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { clamp, ease, footerRise, onFrame, pageTop } from "./engine";
+import { clamp, ease, hold, onFrame, pageTop } from "./engine";
 import { createPhones, placeOn, type Pose } from "./phone-gl";
 import { WINDOW } from "./screens";
 import { createShelf } from "./shelf";
@@ -35,11 +35,11 @@ export function Phone() {
       const coarse = window.matchMedia("(pointer: coarse)").matches;
       const parts = [...document.querySelectorAll<HTMLElement>("[data-phone]")];
       let places: { name: string; top: number; height: number; stop: Stop }[] = [];
-      let footer = Infinity;
+      let footer = 0;
       let shape = "";
       let born = -1;
       let clock = 0;
-      let size = { width: 1, height: 1 };
+      let size = { width: 1, full: 1, top: 0 };
       const phone = showing(), duo = showing();
 
       // Where each device is, for the pointer: what it shows, and how it stands.
@@ -57,7 +57,7 @@ export function Phone() {
         x > shown.left && x < shown.right && y > shown.top && y < shown.bottom && !(target as Element).closest?.("a, button, summary, input, .site-header");
       /** The place on the screen under the pointer, in the app's points. */
       const under = (at: { x: number; y: number }, bound: boolean) => {
-        const place = stand && placeOn(stand.pose, at, size.width, size.height, stand.folding);
+        const place = stand && placeOn(stand.pose, { x: at.x, y: at.y + window.scrollY - size.top }, size.width, size.full, stand.folding);
         if (!place || (bound && (place.x < 0 || place.x > 1 || place.y < 0 || place.y > 1))) return null;
         const [w, h] = stand!.folding ? DUO : PHONE;
         return { x: place.x * w, y: place.y * h };
@@ -134,18 +134,17 @@ export function Phone() {
       let room = { x: 0, y: 0, height: 0.57, width: 1 };
       let hidden = false;
       let odd = false;
-      off = onFrame(({ time, y, width, height, pointer, still, moved }) => {
+      off = onFrame(({ time, y, width, height, full, pointer, still, moved }) => {
         clock = time;
-        size = { width, height };
-        const now = [width, height, document.body.scrollHeight, document.documentElement.classList.contains("phone-on"), document.fonts.status].join();
+        const now = [width, height, full, document.body.scrollHeight, document.documentElement.classList.contains("phone-on"), document.fonts.status].join();
         if (now !== shape) {
           shape = now;
           const scale = Math.min(window.devicePixelRatio, 2, 2600 / width);
-          phones.resize(Math.round(width * scale), Math.round(height * scale));
+          phones.resize(Math.round(width * scale), Math.round(full * scale));
           const tall = width <= 860 && height > width;
           const low = height <= 520 && width > height;
           const end = document.querySelector(".site-footer");
-          footer = end ? pageTop(end) : Infinity;
+          footer = end ? pageTop(end) : document.body.scrollHeight;
           places = parts.map((part) => {
             const { wide, tall: upright, low: side } = STOPS[part.dataset.phone!];
             const stop = { ...wide, ...(tall ? upright : low ? side : {}) };
@@ -153,6 +152,9 @@ export function Phone() {
             // Held upright, the words come first and the phone stands right below them, however long they are.
             const words = part.querySelector(".opening-words");
             if (tall && stop.pinned && words) stop.y = 0.5 - stop.size / 2 - (pageTop(words) + words.clientHeight + 40 - top) / height;
+            // On the home page it rises from the bottom edge, or from below the button where the window is short.
+            const button = part.querySelector(".hero-get");
+            if (button && !low) stop.y = Math.min(stop.y, 0.5 - stop.size * 0.45 - (pageTop(button) + button.clientHeight + 20 - top) / height);
             // In a step it fits between the menu bar and the words.
             const title = part.querySelector<HTMLElement>(".step-words h2");
             if (tall && title && stop.size < 1 && part.dataset.phone !== "duo") {
@@ -201,13 +203,20 @@ export function Phone() {
           if (stop.pinned) pose.y += (y - top) / height;
           if (!still) pose.ry += (through - 0.5) * 0.16 * Number(i > 0) * clamp((y - top) / height + 1);
         }
-        pose.y += footerRise(y, height, footer);
+        pose.y += Math.max(0, (y + height - footer) / height);
 
         // The Duo comes in closed, shows its back, faces you and opens.
         const own = places.findIndex(({ name }) => name === "duo");
         const { top = Infinity, height: long = 1 } = places[own] ?? {};
         const into = (y + height - top) / height, past = (y + height - top - long) / height;
         const duoIn = into > 0.12 && past < 1;
+        // While a device goes with the page, the canvas does too, and it stands still on the canvas.
+        const goal = places[here].stop;
+        const along = goal.pinned ? places[here].top + (0.5 - goal.y) * height - full / 2 : goal.rise && y > footer - height * 2 ? footer - height : null;
+        const canvasTop = along !== null ? hold(canvas, y, along) : hold(canvas, y, 0, Math.max(0, (duoIn ? top + long : footer) - height));
+        size = { width, full, top: canvasTop };
+        /** From a place in the window to the same place on the canvas. */
+        const onCanvas = (it: Pose): Pose => ({ ...it, x: (it.x * height) / full, size: (it.size * height) / full, y: 0.5 - ((0.5 - it.y) * height + y - canvasTop) / full });
         const phoneIn = Math.abs(pose.y) <= 0.5 + pose.size * 0.55;
         if (!phoneIn && !duoIn) {
           shown = NOWHERE;
@@ -259,10 +268,10 @@ export function Phone() {
           for (const id of new Set([view.from, view.to])) shelf.live(id, moment(id));
           const [a, b, outside] = [view.from, view.to, "duo-out"].map((id) => shelf.get(id)?.picture);
           if (b && outside) {
-            stand = open > 0.94 ? { pose: it, id: view.to, folding: true } : null;
+            stand = open > 0.94 ? { pose: onCanvas(it), id: view.to, folding: true } : null;
             const half = it.size * height * mix(0.36, 0.7, open);
             shown = { left: width * (0.5 + it.x) - half, right: width * (0.5 + it.x) + half, top: height * (0.5 - it.y - it.size / 2), bottom: height * (0.5 - it.y + it.size / 2) };
-            phones.draw(it, { from: a ?? b, to: b, swap: a ? view.swap : 0, soft: true, scroll: 0, day: 0, glow: 0.7, touch: finger(true), open, outside });
+            phones.draw(onCanvas(it), { from: a ?? b, to: b, swap: a ? view.swap : 0, soft: true, scroll: 0, day: 0, glow: 0.7, touch: finger(true), open, outside });
             drawn = true;
           }
         } else if (y + height * 2 > top) { shelf.fetch("duo-out"); shelf.fetch("duo-read"); }
@@ -295,13 +304,13 @@ export function Phone() {
               const half = pose.size * height * 0.24;
               const center = width / 2 + pose.x * middle;
               shown = { left: center - half, right: center + half, top: height * (0.5 - pose.y - pose.size / 2), bottom: height * (0.5 - pose.y + pose.size / 2) };
-              stand = turn === 0 || Math.abs(turn) > 6 ? { pose: it, id: between && swap < 0.5 ? view.from : view.to, folding: false } : null;
+              stand = turn === 0 || Math.abs(turn) > 6 ? { pose: onCanvas(it), id: between && swap < 0.5 ? view.from : view.to, folding: false } : null;
             }
             // It also reads on slowly by itself, and from the top after a tap opens it.
             const picked = phone.picked?.startsWith("read") && !between;
             const drift = still || !reading ? 0 : 0.05 * (1 - Math.exp(-Math.max(0, age) / 9));
             const at = picked ? drift * 3 : clamp(scroll * 0.95 + drift);
-            phones.draw(it, { from: first, to: next, swap: a && b ? view.swap : 0, soft: !between, scroll: at, day, glow, touch: finger(false) });
+            phones.draw(onCanvas(it), { from: first, to: next, swap: a && b ? view.swap : 0, soft: !between, scroll: at, day, glow, touch: finger(false) });
             drawn = true;
           }
         }
@@ -317,5 +326,5 @@ export function Phone() {
     };
   }, []);
 
-  return <canvas ref={ref} className="phone" aria-hidden="true" />;
+  return <div className="behind" aria-hidden="true"><canvas ref={ref} /></div>;
 }

@@ -160,7 +160,7 @@ html:not(.sky-on) .sheet { border-top-left-radius: 50% 4vw; border-top-right-rad
 html:not(.sky-on) .invite { background: radial-gradient(60% 50% at 50% 100%, rgb(200 165 92 / .6), transparent), #0a0a0a; }
 .site-page .site-footer { position: relative; z-index: 1; background: var(--background); }
 /* The end of a page stands on the sky's own ground. */
-.sky-on .site-page:has(.invite) .site-footer { border: 0; background: none; }
+.sky-on .site-page:has(.invite) .site-footer { border: 0; background: #080808; }
 
 @media (prefers-reduced-motion: no-preference) {
   .opening-words > * { animation: opening .9s var(--ease-out) backwards; }
