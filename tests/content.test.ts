@@ -4,7 +4,8 @@ import sitemap from "@/app/sitemap";
 import { ARTICLES, articleByPath } from "@/content";
 
 const llms = readFileSync("public/llms.txt", "utf8");
-const isPage = (path: string) => Boolean(articleByPath(path)) || existsSync(`app${path}/page.tsx`);
+const isPage = (path: string) => Boolean(articleByPath(path)) || existsSync(`app${path}/page.tsx`)
+  || (path.includes(".") && existsSync(`public${path}`));
 
 describe("search pages", () => {
   it.each(ARTICLES.map((article) => [article.path, article] as const))("%s is complete and reachable", (path, article) => {

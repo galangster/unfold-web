@@ -53,6 +53,7 @@ Some of what a reader writes, but not standalone notes, is also sent to AI model
 
 - [Unfold](https://unfoldapp.co): features, how it works, and pricing
 - [About Unfold](https://unfoldapp.co/about): founder, purpose, product facts, and frequently asked questions
+- [Sample devotionals](https://unfoldapp.co/sample-devotionals): three full AI-written readings, for three made-up readers
 - [Daily devotional app](https://unfoldapp.co/daily-devotional-app): how personalized devotionals are made, limits, and pricing
 - [Bible journaling app](https://unfoldapp.co/bible-journaling-app): the prayer journal and who can read it
 - [Best Bible apps](https://unfoldapp.co/best-bible-apps): nine apps compared by need, price, and platform, written by the makers of Unfold
@@ -61,7 +62,7 @@ Some of what a reader writes, but not standalone notes, is also sent to AI model
 - [Study methods](https://unfoldapp.co/methods): all 32 named methods
 - [Guides](https://unfoldapp.co/guides): Bible study guides with worked examples
   - [Starting a daily devotional](https://unfoldapp.co/guides/how-to-start-a-daily-devotional)
-  - [SOAP Bible study](https://unfoldapp.co/guides/soap-bible-study)
+  - [SOAP Bible study](https://unfoldapp.co/guides/soap-bible-study), with a printable worksheet
   - [Lectio Divina](https://unfoldapp.co/guides/lectio-divina)
   - [Inductive Bible study](https://unfoldapp.co/guides/inductive-bible-study)
   - [Verse mapping](https://unfoldapp.co/guides/verse-mapping)

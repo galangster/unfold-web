@@ -36,7 +36,8 @@ export function inline(text: string): ReactNode {
   return text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
-      return link[2].startsWith("/")
+      // Files such as PDFs are not pages, so they need a plain link.
+      return link[2].startsWith("/") && !link[2].includes(".")
         ? <Link key={i} href={link[2]} className={LINK}>{link[1]}</Link>
         : <a key={i} href={link[2]} className={LINK}>{link[1]}</a>;
     }
