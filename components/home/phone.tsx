@@ -110,7 +110,12 @@ export function Phone() {
           footer = end ? pageTop(end) : Infinity;
           places = parts.map((part) => {
             const { wide, tall: upright, low: side } = STOPS[part.dataset.phone!];
-            return { top: pageTop(part), height: part.offsetHeight, stop: { ...wide, ...(tall ? upright : low ? side : {}) } };
+            const stop = { ...wide, ...(tall ? upright : low ? side : {}) };
+            const top = pageTop(part);
+            // Held upright, the words come first and the phone stands right below them, however long they are.
+            const words = part.querySelector(".opening-words");
+            if (tall && stop.pinned && words) stop.y = 0.5 - stop.size / 2 - (pageTop(words) + words.clientHeight + 40 - top) / height;
+            return { top, height: part.offsetHeight, stop };
           });
         }
 

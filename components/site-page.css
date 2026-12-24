@@ -48,7 +48,7 @@ html:not(.sky-on) .sheet { border-top-left-radius: 50% 4vw; border-top-right-rad
 @media (min-width: 1140px) {
   .sheet { grid-template-columns: 17rem minmax(0, 46rem) minmax(0, 5rem); gap: clamp(2.5rem, 5vw, 5.5rem); }
   .rail { display: block; }
-  .rail > div { position: sticky; top: max(7rem, 20svh); max-height: 76svh; overflow: clip; animation: rail-in .8s var(--ease-out); }
+  .rail > div { position: sticky; top: max(7rem, 20svh); max-height: 76svh; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; animation: rail-in .8s var(--ease-out); }
 }
 @keyframes rail-in { from { opacity: 0; } }
 .rail svg { position: absolute; inset: 0 auto auto 0; overflow: visible; }

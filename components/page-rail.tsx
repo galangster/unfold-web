@@ -44,6 +44,9 @@ export function PageRail() {
         item.classList.toggle("is-lit", i <= at);
         item.classList.toggle("is-here", i === at);
       });
+      // In a short window the list is taller than its place, so it follows along.
+      const list = nav.firstElementChild;
+      if (list) list.scrollTop = (at + 0.5) * ROW - list.clientHeight / 2;
     });
   }, [path]);
 

@@ -108,8 +108,8 @@ vec3 screen(sampler2D still, float page, vec2 at) {
   vec3 c = texture(still, at).rgb;
   float y = 1. - at.y;
   // A long page slides between the bars that the picture already holds.
-  if (page > .5 && y > .1244 && y < .9248) c = texture(uPage, vec2(at.x, 1. - ((y - .1244) * uLong.x + uScroll * uLong.y))).rgb;
-  return c;
+  vec3 sliding = texture(uPage, vec2(at.x, 1. - ((y - .1244) * uLong.x + uScroll * uLong.y))).rgb;
+  return page > .5 && y > .1244 && y < .9248 ? sliding : c;
 }
 
 void main() {
@@ -135,7 +135,8 @@ void main() {
     vec3 shown;
     float front = uSwap * 1.16 - .08;
     float over = at.y + .035 * cos((at.x - .5) * 3.);
-    shown = over < front ? screen(uTo, uPages.y, at) : screen(uFrom, uPages.x, at);
+    // Both pictures are read on every pixel: reading one or the other leaves a seam in some browsers.
+    shown = mix(screen(uTo, uPages.y, at), screen(uFrom, uPages.x, at), step(front, over));
     c = mix(vec3(.004), toLinear(shown), smoothstep(-fwidth(inside), fwidth(inside), inside));
     float glint = step(.001, uSwap) * step(uSwap, .999) * exp(-abs(over - front) * 26.) * step(0., inside);
     c += vec3(1., .72, .34) * glint * .55;
