@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { APP_STORE_URL } from "@/lib/site";
+import { SitePage } from "@/components/site-page";
 
 const title = "About Unfold | A Personal Bible Devotional App";
 const description = "Unfold helps Christians build a daily rhythm of Scripture, reflection, and prayer. Learn about the app, its study methods, pricing, and the team behind it.";
 const site = "https://unfoldapp.co";
-const appStore = "https://apps.apple.com/app/id6760814444";
 
 export const metadata: Metadata = {
   title,
@@ -86,28 +87,17 @@ const schema = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <SitePage>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <header className="border-b border-border">
-        <nav aria-label="Main navigation" className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="font-serif text-2xl min-h-11 inline-flex items-center">Unfold</Link>
-          <div className="flex flex-wrap gap-x-6 text-sm text-muted-foreground">
-            <Link href="/methods" className="min-h-11 inline-flex items-center hover:text-foreground">Study methods</Link>
-            <Link href="/support" className="min-h-11 inline-flex items-center hover:text-foreground">Support</Link>
-            <a href={appStore} className="min-h-11 inline-flex items-center text-gold-accent hover:underline">Get Unfold</a>
-          </div>
-        </nav>
-      </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-16 sm:py-24">
         <p className="text-sm tracking-normal text-gold-accent mb-5">A daily rhythm with God</p>
-        <h1 className="font-serif text-5xl sm:text-7xl leading-tight mb-7">About Unfold</h1>
+        <h1 className="mb-6">About Unfold</h1>
         <p className="text-xl sm:text-2xl leading-relaxed text-foreground/90">Unfold is a Bible devotional app that helps Christians build a daily rhythm of Scripture, reflection, and prayer.</p>
         <p className="mt-5 text-muted-foreground leading-relaxed">Bring the questions, hopes, and ordinary moments of your life. Unfold gives you a passage to sit with and space to respond.</p>
         <p className="mt-6 text-sm text-muted-foreground">Product details reviewed <time dateTime="2026-12-24">December 24, 2026</time>.</p>
 
         <section aria-labelledby="what-unfold-does" className="mt-16 border-t border-border pt-10">
-          <h2 id="what-unfold-does" className="font-serif text-3xl sm:text-4xl mb-8">What Unfold does</h2>
+          <h2 id="what-unfold-does" className="mb-8">What Unfold does</h2>
           <div className="space-y-8">{features.map(({ name, text }) => <div key={name}><h3 className="text-lg font-semibold mb-2">{name}</h3><p className="text-muted-foreground leading-relaxed">{text}</p></div>)}</div>
           <ul className="mt-6 space-y-1">
             {[["/daily-devotional-app", "How the daily devotional works"], ["/bible-journaling-app", "How the prayer journal works"], ["/methods", "Explore all 32 study methods"], ["/guides", "Read our Bible study guides"], ["/best-bible-apps", "Compare Unfold with other Bible apps"]].map(([href, label]) => <li key={href}><Link href={href} className="inline-flex items-center min-h-11 text-gold-accent underline underline-offset-4">{label}</Link></li>)}
@@ -115,12 +105,12 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="different" className="mt-14 border-t border-border pt-10">
-          <h2 id="different" className="font-serif text-3xl sm:text-4xl mb-8">What makes Unfold different</h2>
+          <h2 id="different" className="mb-8">What makes Unfold different</h2>
           <div className="space-y-8">{differences.map(({ name, text }) => <div key={name}><h3 className="text-lg font-semibold mb-2">{name}</h3><p className="text-muted-foreground leading-relaxed">{text}</p></div>)}</div>
         </section>
 
         <section aria-labelledby="who-unfold-is-for" className="mt-14 border-t border-border pt-10">
-          <h2 id="who-unfold-is-for" className="font-serif text-3xl sm:text-4xl mb-6">Who Unfold is for</h2>
+          <h2 id="who-unfold-is-for" className="mb-6">Who Unfold is for</h2>
           <ul className="list-disc pl-5 space-y-3 text-muted-foreground leading-relaxed">
             <li>People beginning a Bible reading habit who want a clear place to start.</li>
             <li>Christians returning to Scripture after time away.</li>
@@ -130,7 +120,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="team" className="mt-14 border-t border-border pt-10">
-          <h2 id="team" className="font-serif text-3xl sm:text-4xl mb-6">The team behind Unfold</h2>
+          <h2 id="team" className="mb-6">The team behind Unfold</h2>
           <h3 id="founder" className="text-lg font-semibold mb-3">Nick Galang, founder</h3>
           <p className="text-muted-foreground leading-relaxed">Nick built Unfold because he needed it himself. He was a new dad, in a season of life that felt like the wilderness. Unfold began there, in Honolulu in 2026.</p>
           <p className="mt-4 text-muted-foreground leading-relaxed">That personal beginning still shapes the app: a place to bring the life you are living to Scripture. Unfold is published by The Creative Co. Marketing Firm LLC, the company listed on our App Store page.</p>
@@ -138,7 +128,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="how-unfold-works" className="mt-14 border-t border-border pt-10">
-          <h2 id="how-unfold-works" className="font-serif text-3xl sm:text-4xl mb-6">How Unfold works</h2>
+          <h2 id="how-unfold-works" className="mb-6">How Unfold works</h2>
           <ol className="list-decimal pl-5 space-y-4 text-muted-foreground leading-relaxed">
             <li><strong className="text-foreground">Start with your life.</strong> Download the app and answer a few questions about your spiritual life and what you want to explore.</li>
             <li><strong className="text-foreground">Make room each day.</strong> Read your passage and devotional, then use the reflection prompts to notice what stays with you.</li>
@@ -148,7 +138,7 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="key-facts" className="mt-14 border-t border-border pt-10">
-          <h2 id="key-facts" className="font-serif text-3xl sm:text-4xl mb-6">Key facts</h2>
+          <h2 id="key-facts" className="mb-6">Key facts</h2>
           <dl className="divide-y divide-border">
             {facts.map(([label, value]) => <div key={label} className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-4"><dt className="font-medium">{label}</dt><dd className="text-muted-foreground leading-relaxed">{value}</dd></div>)}
             <div className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-6 py-4"><dt className="font-medium">Website</dt><dd><a href={site} className="text-gold-accent underline underline-offset-4">unfoldapp.co</a></dd></div>
@@ -157,21 +147,11 @@ export default function AboutPage() {
         </section>
 
         <section aria-labelledby="faq" className="mt-14 border-t border-border pt-10">
-          <h2 id="faq" className="font-serif text-3xl sm:text-4xl mb-8">Frequently asked questions</h2>
+          <h2 id="faq" className="mb-8">Frequently asked questions</h2>
           <div className="space-y-8">{faqs.map(({ id, question, answer }) => <div key={id} id={id} className="scroll-mt-8"><h3 className="text-lg font-semibold mb-2">{question}</h3><p className="text-muted-foreground leading-relaxed">{answer}</p></div>)}</div>
         </section>
 
-        <a href={appStore} className="mt-12 inline-flex min-h-12 items-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">Download Unfold on the App Store</a>
-      </main>
-      <footer className="border-t border-border">
-        <nav aria-label="Footer navigation" className="max-w-3xl mx-auto px-6 py-8 flex flex-wrap gap-x-6 text-sm text-muted-foreground">
-          <Link href="/" className="min-h-11 inline-flex items-center hover:text-foreground">Home</Link>
-          <Link href="/methods" className="min-h-11 inline-flex items-center hover:text-foreground">Study methods</Link>
-          <Link href="/privacy" className="min-h-11 inline-flex items-center hover:text-foreground">Privacy</Link>
-          <Link href="/terms" className="min-h-11 inline-flex items-center hover:text-foreground">Terms</Link>
-          <Link href="/support" className="min-h-11 inline-flex items-center hover:text-foreground">Support</Link>
-        </nav>
-      </footer>
-    </div>
+        <a href={APP_STORE_URL} className="mt-12 inline-flex min-h-12 items-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">Download Unfold on the App Store</a>
+    </SitePage>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SitePage } from "@/components/site-page";
 
 export const metadata: Metadata = {
   title: "Terms of Service - Unfold",
@@ -15,22 +15,9 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border">
-        <div className="max-w-4xl mx-auto px-6 py-6">
-          <Link 
-            href="/" 
-            className="text-xl font-serif font-semibold text-foreground hover:text-muted-foreground transition-colors"
-          >
-            Unfold
-          </Link>
-        </div>
-      </header>
+    <SitePage>
 
-      {/* Content */}
-      <main className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-serif font-bold text-foreground mb-8">
+        <h1 className="mb-6">
           Terms of Service
         </h1>
         
@@ -45,7 +32,7 @@ export default function TermsPage() {
             the Service, you agree to be bound by these Terms.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             1. Acceptance of Terms
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -53,7 +40,7 @@ export default function TermsPage() {
             If you do not agree to these Terms, you may not use the Service.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             2. Description of Service
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -63,7 +50,7 @@ export default function TermsPage() {
             tracking spiritual progress, and accessing biblical content.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             3. Account Registration
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -76,7 +63,7 @@ export default function TermsPage() {
             <li>Notify us immediately of any unauthorized access</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             4. Subscription and Payments
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -89,7 +76,7 @@ export default function TermsPage() {
             <li>Refunds are handled according to Apple&apos;s App Store policies</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             5. User Content
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -98,7 +85,7 @@ export default function TermsPage() {
             process your content solely for the purpose of providing the Service to you.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             6. Acceptable Use
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -112,7 +99,7 @@ export default function TermsPage() {
             <li>Use the Service to generate content that is harmful, offensive, or inappropriate</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             7. Intellectual Property
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -121,7 +108,7 @@ export default function TermsPage() {
             Biblical content is used in accordance with respective translation licenses.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             8. AI-Generated Content
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -134,7 +121,7 @@ export default function TermsPage() {
             <li>Content is generated for personal edification and not as professional pastoral advice</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             9. Disclaimer of Warranties
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -142,7 +129,7 @@ export default function TermsPage() {
             implied. We do not warrant that the Service will be uninterrupted, secure, or error-free.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             10. Limitation of Liability
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -151,7 +138,7 @@ export default function TermsPage() {
             of or inability to use the Service.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             11. Termination
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -161,7 +148,7 @@ export default function TermsPage() {
             at any time.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             12. Changes to Terms
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -170,7 +157,7 @@ export default function TermsPage() {
             after changes constitutes acceptance of the updated Terms.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             13. Governing Law
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -178,7 +165,7 @@ export default function TermsPage() {
             without regard to its conflict of law provisions.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             14. Contact Information
           </h2>
           <p className="text-foreground/80 leading-relaxed">
@@ -194,32 +181,7 @@ export default function TermsPage() {
             </a>
           </p>
         </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border mt-20">
-        <div className="max-w-4xl mx-auto px-6 py-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 The Creative Co. Marketing Firm LLC. All rights reserved.
-            </p>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center min-h-11">
-                About
-              </Link>
-              <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
-                Privacy
-              </Link>
-              <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
-                Terms
-              </Link>
-              <Link href="/support" className="text-muted-foreground hover:text-foreground transition-colors">
-                Support
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </SitePage>
   );
 }

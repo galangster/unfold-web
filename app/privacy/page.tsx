@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SitePage } from "@/components/site-page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - Unfold",
@@ -15,22 +15,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border">
-        <div className="max-w-4xl mx-auto px-6 py-6">
-          <Link 
-            href="/" 
-            className="text-xl font-serif font-semibold text-foreground hover:text-muted-foreground transition-colors"
-          >
-            Unfold
-          </Link>
-        </div>
-      </header>
+    <SitePage>
 
-      {/* Content */}
-      <main className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-serif font-bold text-foreground mb-8">
+        <h1 className="mb-6">
           Privacy Policy
         </h1>
         
@@ -43,7 +30,7 @@ export default function PrivacyPage() {
             At Unfold, we take your privacy seriously. This Privacy Policy explains how we collect, use, and protect your information when you use our devotional app. It describes what the app actually does, and we have tried to be specific rather than reassuring.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Information We Collect
           </h2>
 
@@ -131,7 +118,7 @@ export default function PrivacyPage() {
             Product feedback you choose to send from your profile or after a reading milestone includes your note, app and build version, platform and Support ID. Our server records this feedback in Sentry so we can review it. Sending feedback is optional and does not submit an App Store rating.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             How We Use Your Information
           </h2>
 
@@ -145,7 +132,7 @@ export default function PrivacyPage() {
             <li>To deliver gifts, restore gift access and handle purchase refunds</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             AI and Data Processing
           </h2>
 
@@ -189,7 +176,7 @@ export default function PrivacyPage() {
             We do not use your content to train AI models.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Data Storage and Security
           </h2>
 
@@ -209,7 +196,7 @@ export default function PrivacyPage() {
             Data held on our server is encrypted in transit but is not end-to-end encrypted, so we are able to read it. We access it only to run, debug and support the service, and we never sell it or share it with advertisers.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Data Retention and Deletion
           </h2>
 
@@ -237,7 +224,7 @@ export default function PrivacyPage() {
             We do not currently publish a fixed retention period for our server copy, our backups, or the bug reports you send us. If you want us to confirm what remains under an old identifier, or to delete it, email support@unfoldapp.co — and copy your Support ID from Settings before you reset, because the reset changes it. If the app tells you the Support ID is unavailable, restart Unfold and try again before resetting.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Your Rights
           </h2>
 
@@ -255,7 +242,7 @@ export default function PrivacyPage() {
             <li>Turn off notifications at any time</li>
           </ul>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Third-Party Services
           </h2>
 
@@ -280,7 +267,7 @@ export default function PrivacyPage() {
             We do not use Firebase. There is no advertising SDK, no attribution SDK and no advertising or attribution identifier in the app. Each of these services has its own privacy policy and security measures.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Children&apos;s Privacy
           </h2>
 
@@ -288,7 +275,7 @@ export default function PrivacyPage() {
             Unfold is not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Changes to This Policy
           </h2>
 
@@ -296,7 +283,7 @@ export default function PrivacyPage() {
             We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy in the app and updating the effective date. Continued use of Unfold after changes constitutes acceptance of the updated policy.
           </p>
 
-          <h2 className="text-2xl font-serif font-semibold text-foreground mt-10 mb-4">
+          <h2 className="mt-10 mb-4">
             Contact Us
           </h2>
 
@@ -314,32 +301,7 @@ export default function PrivacyPage() {
             </a>
           </p>
         </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border mt-20">
-        <div className="max-w-4xl mx-auto px-6 py-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 The Creative Co. Marketing Firm LLC. All rights reserved.
-            </p>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center min-h-11">
-                About
-              </Link>
-              <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
-                Privacy
-              </Link>
-              <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
-                Terms
-              </Link>
-              <Link href="/support" className="text-muted-foreground hover:text-foreground transition-colors">
-                Support
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </SitePage>
   );
 }

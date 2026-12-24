@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { SitePage } from "@/components/site-page";
 import { articleByPath } from "@/content";
+import { APP_STORE_URL } from "@/lib/site";
 import type { Article, Block } from "@/content/types";
 
 const SITE = "https://unfoldapp.co";
-const APP_STORE = "https://apps.apple.com/app/id6760814444";
 const LINK = "text-gold-accent underline underline-offset-4";
 
 export function articleMetadata(article: Article): Metadata {
@@ -93,39 +94,6 @@ function BlockView({ block }: { block: Block }) {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <nav aria-label="Main navigation" className="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-          <Link href="/" className="font-serif text-2xl min-h-11 inline-flex items-center">Unfold</Link>
-          <div className="flex flex-wrap gap-x-6 text-sm text-muted-foreground">
-            <Link href="/guides" className="min-h-11 inline-flex items-center hover:text-foreground">Guides</Link>
-            <Link href="/about" className="min-h-11 inline-flex items-center hover:text-foreground">About</Link>
-            <a href={APP_STORE} className="min-h-11 inline-flex items-center text-gold-accent hover:underline">Get Unfold</a>
-          </div>
-        </nav>
-      </header>
-      <main className="max-w-3xl mx-auto px-6 py-16 sm:py-24">{children}</main>
-      <footer className="border-t border-border">
-        <nav aria-label="Footer navigation" className="max-w-3xl mx-auto px-6 py-8 flex flex-wrap gap-x-6 text-sm text-muted-foreground">
-          {[
-            ["/", "Home"],
-            ["/daily-devotional-app", "Daily devotional app"],
-            ["/bible-journaling-app", "Bible journaling app"],
-            ["/best-bible-apps", "Best Bible apps"],
-            ["/guides", "Guides"],
-            ["/methods", "Study methods"],
-            ["/about", "About"],
-            ["/privacy", "Privacy"],
-            ["/support", "Support"],
-          ].map(([href, label]) => <Link key={href} href={href} className="min-h-11 inline-flex items-center hover:text-foreground">{label}</Link>)}
-        </nav>
-      </footer>
-    </div>
-  );
-}
-
 export function JsonLd({ graph }: { graph: object[] }) {
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
@@ -147,7 +115,7 @@ export function ArticlePage({ article }: { article: Article }) {
   const updated = new Date(`${article.updated}T00:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
   return (
-    <PageShell>
+    <SitePage>
       <JsonLd graph={[
         {
           "@type": "Article",
@@ -174,19 +142,19 @@ export function ArticlePage({ article }: { article: Article }) {
       ]} />
       <article>
         {inGuides && <p className="mb-5 text-sm"><Link href="/guides" className="text-gold-accent hover:underline">Guides</Link></p>}
-        <h1 className="font-serif text-4xl sm:text-6xl leading-tight mb-7">{article.heading}</h1>
+        <h1 className="mb-7">{article.heading}</h1>
         <p className="text-xl leading-relaxed text-foreground/90">{article.summary}</p>
         <p className="mt-6 text-sm text-muted-foreground">By <Link href="/about" className="underline underline-offset-4">the team at Unfold</Link>. Updated <time dateTime={article.updated}>{updated}</time>.</p>
 
         {article.sections.map(({ id, heading, blocks }) => (
           <section key={id} aria-labelledby={id} className="mt-14 border-t border-border pt-10">
-            <h2 id={id} className="font-serif text-3xl mb-6 scroll-mt-8">{heading}</h2>
+            <h2 id={id} className="mb-6 scroll-mt-8">{heading}</h2>
             <div className="space-y-5">{blocks.map((block, i) => <BlockView key={i} block={block} />)}</div>
           </section>
         ))}
 
         <section aria-labelledby="faq" className="mt-14 border-t border-border pt-10">
-          <h2 id="faq" className="font-serif text-3xl mb-8">Questions people ask</h2>
+          <h2 id="faq" className="mb-8">Questions people ask</h2>
           <div className="space-y-8">
             {article.faqs.map(({ question, answer }) => (
               <div key={question}>
@@ -199,12 +167,12 @@ export function ArticlePage({ article }: { article: Article }) {
       </article>
 
       <nav aria-labelledby="related" className="mt-14 border-t border-border pt-10">
-        <h2 id="related" className="font-serif text-3xl mb-6">Read next</h2>
+        <h2 id="related" className="mb-6">Read next</h2>
         <ul className="space-y-2">
           {article.related.map((path) => <li key={path}><Link href={path} className={`${LINK} min-h-11 inline-flex items-center`}>{articleByPath(path)?.name ?? "All 32 study methods"}</Link></li>)}
         </ul>
       </nav>
-      <a href={APP_STORE} className="mt-12 inline-flex min-h-12 items-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">Download Unfold on the App Store</a>
-    </PageShell>
+      <a href={APP_STORE_URL} className="mt-12 inline-flex min-h-12 items-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-medium hover:opacity-90">Download Unfold on the App Store</a>
+    </SitePage>
   );
 }

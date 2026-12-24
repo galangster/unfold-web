@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Gupter, Inter } from "next/font/google";
+import { Instrument_Serif, Inter, Source_Serif_4 } from "next/font/google";
+import { APP_STORE_URL } from "@/lib/site";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 
-// Gupter — the serif Unfold uses for display/headings in the app.
-const gupter = Gupter({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "700"],
-});
+// The free face closest to the app's own titles, whose license does not cover the web.
+const instrument = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400" });
 
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  display: "swap",
 });
+
+// Scripture, in the app's default reading font.
+const source = Source_Serif_4({ variable: "--font-reading", subsets: ["latin"], preload: false });
+
+// Runs before the first paint, so a saved choice never flashes.
+const THEME = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)`;
 
 export const metadata: Metadata = {
   // Required for og:image / twitter:image to resolve to absolute URLs.
@@ -51,7 +51,6 @@ export const metadata: Metadata = {
 };
 
 const SITE = "https://unfoldapp.co";
-const APP_STORE = "https://apps.apple.com/app/id6760814444";
 
 // Keep entity facts stable. Current versions and ratings belong on the App Store.
 const ORG_SCHEMA = {
@@ -73,9 +72,9 @@ const APP_SCHEMA = {
   operatingSystem: "iOS / iPadOS 16.4 or later",
   inLanguage: "en",
   url: SITE,
-  installUrl: APP_STORE,
+  installUrl: APP_STORE_URL,
   image: `${SITE}/app-icon.png`,
-  downloadUrl: APP_STORE,
+  downloadUrl: APP_STORE_URL,
   identifier: { "@type": "PropertyValue", propertyID: "App Store ID", value: "6760814444" },
   featureList: [
     "Personalized daily devotionals",
@@ -85,7 +84,7 @@ const APP_SCHEMA = {
     "Prayer journal",
     "Audio devotionals",
   ],
-  sameAs: [APP_STORE],
+  sameAs: [APP_STORE_URL],
   description:
     "Personalized daily devotionals and Bible study for iPhone and iPad. Unfold builds each day's reading around your spiritual season, with 32 named study methods, verse highlighting in the Berean Standard Bible and King James Version, guided reflection prompts and a prayer journal.",
   publisher: { "@id": `${SITE}/#publisher` },
@@ -139,17 +138,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`${gupter.variable} ${inter.variable} antialiased font-sans`}
-      >
+    <html lang="en" className={`${instrument.variable} ${inter.variable} ${source.variable}`} suppressHydrationWarning>
+      <body className="antialiased font-sans">
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_SCHEMA) }}
         />
-        <ThemeProvider defaultTheme="dark" enableSystem>
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );

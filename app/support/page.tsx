@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Mail, MessageCircle, BookOpen } from "lucide-react";
+import { SitePage } from "@/components/site-page";
 
 export const metadata: Metadata = {
   title: "Support - Unfold",
@@ -16,69 +15,23 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border">
-        <div className="max-w-4xl mx-auto px-6 py-6">
-          <Link 
-            href="/" 
-            className="text-xl font-serif font-semibold text-foreground hover:text-muted-foreground transition-colors"
-          >
-            Unfold
-          </Link>
-        </div>
-      </header>
+    <SitePage>
 
-      {/* Content */}
-      <main className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-serif font-bold text-foreground mb-4">
+        <h1 className="mb-6">
           Support
         </h1>
         <p className="text-lg text-muted-foreground mb-12">
           We&apos;re here to help you on your spiritual journey.
         </p>
 
-        {/* Contact Cards */}
-        <div className="grid md:grid-cols-2 gap-6 mb-16">
-          <div className="p-6 rounded-xl border border-border bg-card">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-              <Mail className="w-6 h-6 text-primary" />
-            </div>
-            <h2 className="text-lg font-semibold text-foreground mb-2">
-              Email Support
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Get a response within 24-48 hours
-            </p>
-            <a 
-              href="mailto:support@unfoldapp.co"
-              className="text-primary hover:underline font-medium"
-            >
-              support@unfoldapp.co
-            </a>
-          </div>
-
-          <div className="p-6 rounded-xl border border-border bg-card">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-              <BookOpen className="w-6 h-6 text-primary" />
-            </div>
-            <h2 className="text-lg font-semibold text-foreground mb-2">
-              FAQ
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Common questions and answers
-            </p>
-            <Link 
-              href="#faq"
-              className="text-primary hover:underline font-medium"
-            >
-              View FAQ
-            </Link>
-          </div>
+        <div className="mb-16 border-y border-border py-8">
+          <h2 className="mb-2">Email Support</h2>
+          <a href="mailto:support@unfoldapp.co" className="inline-flex min-h-11 items-center text-xl text-gold-accent underline underline-offset-4">support@unfoldapp.co</a>
+          <p className="text-muted-foreground">Get a response within 24-48 hours</p>
         </div>
 
         {/* FAQ Section */}
-        <h2 id="faq" className="text-2xl font-serif font-semibold text-foreground mb-8">
+        <h2 id="faq" className="mb-8">
           Frequently Asked Questions
         </h2>
 
@@ -147,7 +100,7 @@ export default function SupportPage() {
             </h3>
             <p className="text-foreground/80 leading-relaxed">
               We&apos;re sorry for the trouble! Please email us at{" "}
-              <a href="mailto:support@unfoldapp.co" className="text-primary hover:underline">
+              <a href="mailto:support@unfoldapp.co" className="text-gold-accent underline underline-offset-4">
                 support@unfoldapp.co
               </a>{" "}
               with details about what happened, and we&apos;ll get it fixed as soon as possible.
@@ -157,7 +110,7 @@ export default function SupportPage() {
 
         {/* Contact CTA */}
         <div className="mt-16 p-8 rounded-2xl bg-muted text-center">
-          <h2 className="text-xl font-serif font-semibold text-foreground mb-3">
+          <h2 className="text-xl mb-3">
             Still need help?
           </h2>
           <p className="text-muted-foreground mb-6">
@@ -167,36 +120,10 @@ export default function SupportPage() {
             href="mailto:support@unfoldapp.co"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
           >
-            <Mail className="w-4 h-4" />
             Contact Support
           </a>
         </div>
-      </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border mt-20">
-        <div className="max-w-4xl mx-auto px-6 py-8">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 The Creative Co. Marketing Firm LLC. All rights reserved.
-            </p>
-            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-              <Link href="/about" className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center min-h-11">
-                About
-              </Link>
-              <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">
-                Privacy
-              </Link>
-              <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">
-                Terms
-              </Link>
-              <Link href="/support" className="text-muted-foreground hover:text-foreground transition-colors">
-                Support
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </SitePage>
   );
 }
