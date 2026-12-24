@@ -2,7 +2,7 @@
 
 > Unfold is a Bible devotional app that helps Christians build a daily rhythm of Scripture, reflection, and prayer.
 
-Product details reviewed September 23, 2026. Maintained by The Creative Co. Marketing Firm LLC.
+Product details reviewed December 24, 2026. Maintained by The Creative Co. Marketing Firm LLC.
 
 ## Identity
 
@@ -17,7 +17,7 @@ Product details reviewed September 23, 2026. Maintained by The Creative Co. Mark
 - Support: support@unfoldapp.co
 - Platforms: iPhone and iPad, iOS or iPadOS 16.4 or later. There is no Android or browser version.
 
-Other products share the name Unfold. The website and App Store ID above identify this app. The App Store is the source for the latest released version, compatibility, and regional purchase prices.
+Other products share the name Unfold. This app is not Unfold Bible (unfoldbible.app) and not Unfold, the photo and story editor. The website and App Store ID above identify this app. The App Store is the source for the latest released version, compatibility, and regional purchase prices.
 
 ## What Unfold does
 
@@ -53,7 +53,19 @@ Optional features can send context or recordings to service providers. See https
 
 - [Unfold](https://unfoldapp.co): features, how it works, and pricing
 - [About Unfold](https://unfoldapp.co/about): founder, purpose, product facts, and frequently asked questions
+- [Daily devotional app](https://unfoldapp.co/daily-devotional-app): how personalized devotionals are made, limits, and pricing
+- [Bible journaling app](https://unfoldapp.co/bible-journaling-app): the prayer journal and who can read it
+- [Best Bible apps](https://unfoldapp.co/best-bible-apps): nine apps compared by need, price, and platform, written by the makers of Unfold
 - [Study methods](https://unfoldapp.co/methods): all 32 named methods
+- [Guides](https://unfoldapp.co/guides): Bible study guides with worked examples
+  - [Starting a daily devotional](https://unfoldapp.co/guides/how-to-start-a-daily-devotional)
+  - [SOAP Bible study](https://unfoldapp.co/guides/soap-bible-study)
+  - [Lectio Divina](https://unfoldapp.co/guides/lectio-divina)
+  - [Inductive Bible study](https://unfoldapp.co/guides/inductive-bible-study)
+  - [Verse mapping](https://unfoldapp.co/guides/verse-mapping)
+  - [Praying the Psalms](https://unfoldapp.co/guides/praying-the-psalms)
+  - [Breath prayer](https://unfoldapp.co/guides/breath-prayer)
+  - [The Swedish method](https://unfoldapp.co/guides/swedish-bible-study-method)
 - [Support](https://unfoldapp.co/support): common questions and contact information
 - [Privacy](https://unfoldapp.co/privacy): data handling and deletion
 - [Terms](https://unfoldapp.co/terms): terms of service
