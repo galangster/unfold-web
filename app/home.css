@@ -41,6 +41,7 @@ html:not(.sky-on) .hero { background: radial-gradient(60% 45% at 50% 82%, rgb(20
 .step-words > div { max-width: 25rem; font-size: 1.1875rem; line-height: 1.6; }
 .step-words h2 { max-width: 9ch; font-size: clamp(2.75rem, 5.6vw, 5.75rem); }
 .step-note { margin-top: 1rem; font-size: 1rem; color: var(--gold-accent); }
+.step-note a { text-decoration: underline; text-underline-offset: .2em; }
 .step-shot { display: none; }
 @media (min-width: 861px), (orientation: landscape) {
   .step[data-phone="today"] .step-words { grid-template-columns: 1fr 1fr; align-items: center; }

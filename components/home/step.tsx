@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import type { STEPS } from "@/content/home";
 import { StepWords } from "./step-words";
 import chat from "./shots/chat-still.webp";
@@ -26,7 +27,9 @@ export function Step({ step }: { step: (typeof STEPS)[number] }) {
         <h2>{step.title}</h2>
         <div>
           <p>{step.text}</p>
-          {"note" in step && <p className="step-note">{step.note}</p>}
+          {"note" in step && (
+            <p className="step-note">{step.note}{"link" in step && <> <Link href={step.link.href}>{step.link.label}</Link></>}</p>
+          )}
           {step.id === "today" && <p className="step-note phone-hint">This phone works. Tap the tabs and try it.</p>}
         </div>
         <Image src={shot} alt={alt} className="step-shot" loading="lazy" />
