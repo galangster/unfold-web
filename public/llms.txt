@@ -47,7 +47,7 @@ Core devotional reading does not require an account. Gift features use optional 
 
 Devotionals, journal entries, notes, check-ins, and companion conversations are stored on the device and backed up to Unfold's server. Backups are encrypted in transit, not end-to-end encrypted. Unfold does not sell personal data or use advertising or ad tracking.
 
-Optional features can send context or recordings to service providers. See https://unfoldapp.co/privacy for the current details on processing, diagnostics, gift accounts, and deletion. Contact support@unfoldapp.co for support or corrections.
+What a reader writes is also sent to AI model providers, through Unfold's server, when the app writes the next devotional, when the reader messages the companion, and in some other features. Voice recordings go to a transcription provider. See https://unfoldapp.co/privacy for the current details on processing, diagnostics, gift accounts, and deletion. Contact support@unfoldapp.co for support or corrections.
 
 ## Pages
 
@@ -56,6 +56,8 @@ Optional features can send context or recordings to service providers. See https
 - [Daily devotional app](https://unfoldapp.co/daily-devotional-app): how personalized devotionals are made, limits, and pricing
 - [Bible journaling app](https://unfoldapp.co/bible-journaling-app): the prayer journal and who can read it
 - [Best Bible apps](https://unfoldapp.co/best-bible-apps): nine apps compared by need, price, and platform, written by the makers of Unfold
+- [Best daily devotional apps](https://unfoldapp.co/best-daily-devotional-apps): eight iPhone apps compared by who writes them and what they cost, written by the makers of Unfold
+- [AI devotional app](https://unfoldapp.co/ai-devotional-app): how AI devotionals work, their limits, and seven checks before trusting one
 - [Study methods](https://unfoldapp.co/methods): all 32 named methods
 - [Guides](https://unfoldapp.co/guides): Bible study guides with worked examples
   - [Starting a daily devotional](https://unfoldapp.co/guides/how-to-start-a-daily-devotional)

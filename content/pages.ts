@@ -62,7 +62,7 @@ export const DAILY_DEVOTIONAL: Article = {
     { question: "Can I use it without an account?", answer: "Yes. Reading your devotionals does not need an account. Only gift subscriptions use Sign in with Apple." },
     { question: "Does Unfold work on Android?", answer: "Not at present. Unfold runs on iPhone and iPad with iOS or iPadOS 16.4 or later." },
   ],
-  related: ["/guides/how-to-start-a-daily-devotional", "/bible-journaling-app", "/best-bible-apps"],
+  related: ["/best-daily-devotional-apps", "/ai-devotional-app", "/guides/how-to-start-a-daily-devotional"],
 };
 
 export const JOURNALING: Article = {
@@ -218,7 +218,163 @@ export const BEST_BIBLE_APPS: Article = {
     { question: "Which Bible app is best for beginners?", answer: "YouVersion is the simplest place to begin, because it is free and has easy-to-read translations and short plans." },
     { question: "Is Unfold the same as Unfold Bible?", answer: "No. Unfold: Personal Bible Study, made by The Creative Co. Marketing Firm LLC, is the app on this website. Other companies publish separate apps with similar names. Ours has App Store ID 6760814444." },
   ],
-  related: ["/daily-devotional-app", "/bible-journaling-app", "/guides/how-to-start-a-daily-devotional"],
+  related: ["/best-daily-devotional-apps", "/daily-devotional-app", "/bible-journaling-app"],
 };
 
-export const PAGES: Article[] = [DAILY_DEVOTIONAL, JOURNALING, BEST_BIBLE_APPS];
+// Checked against each maker's own site or App Store page on the date above.
+// Check them again before changing `updated`.
+export const BEST_DEVOTIONAL_APPS: Article = {
+  path: "/best-daily-devotional-apps",
+  name: "Best daily devotional apps",
+  title: "The Best Daily Devotional Apps for iPhone in 2026 | Unfold",
+  description: "Eight daily devotional apps for iPhone compared by who writes them, what they cost, and who they suit, including free, guided, and personalized options.",
+  heading: "The best daily devotional apps for iPhone",
+  summary: "For most people, YouVersion is the best free place to find devotionals. Choose Our Daily Bread for a short classic reading, First 5 to study through books of the Bible, Lectio 365 for guided prayer, and Glorify for a ten-minute routine. If you want readings written around your own situation, compare Unfold, Devote, and FaithSpark.",
+  published: DATE,
+  updated: DATE,
+  sections: [
+    {
+      id: "disclosure",
+      heading: "Who wrote this",
+      blocks: [
+        "We make Unfold, one of the apps on this page, so read our view of it with that in mind. We compared what each maker says on its own website or App Store page in December 2026. We have not tested the other apps side by side or scored them, and no one paid to be included. If something is out of date, write to support@unfoldapp.co.",
+      ],
+    },
+    {
+      id: "comparison",
+      heading: "Compared at a glance",
+      blocks: [
+        { table: { caption: "Eight devotional apps for iPhone, U.S. prices, December 2026", columns: ["App", "Best for", "Who writes the devotional", "Price"], rows: [
+          ["YouVersion", "The widest choice of plans", "Many authors and ministries", "Free"],
+          ["Our Daily Bread", "A short classic reading", "Our Daily Bread Ministries", "Free"],
+          ["First 5", "Studying through books of the Bible", "Proverbs 31 Ministries", "Free app"],
+          ["Lectio 365", "Guided prayer, three times a day", "The 24-7 Prayer movement", "Free"],
+          ["Glorify", "A ten-minute routine with worship music", "Glorify", "Free with paid Plus plan"],
+          ["Unfold", "A series built around your life and study methods", "AI, around your answers", "First series free; Premium is $9.99 a month or $69.99 a year"],
+          ["Devote", "Personal plans with a wide choice of translations", "AI, around your answers", "Free version; Plus is $12.99 a month or $69.99 a year"],
+          ["FaithSpark", "Personal readings with no paywall on the devotional", "AI, around your answers", "Core devotional free"],
+        ] } },
+      ],
+    },
+    {
+      id: "same-for-everyone",
+      heading: "Devotionals that everyone reads together",
+      blocks: [
+        "These are written by people, and everyone gets the same page. That makes them easy to share with a spouse, a friend, or a small group.",
+        { list: [
+          "**YouVersion** has thousands of plans on almost any topic, from a few days to a year. The quality varies by author, so look at who wrote a plan before you start. [Visit YouVersion](https://www.youversion.com/bible-app).",
+          "**Our Daily Bread** gives you one devotion a day with a reflection question and a prayer. You can also listen to it. [See Our Daily Bread on the App Store](https://apps.apple.com/us/app/id437496538).",
+          "**First 5** offers a short daily teaching that moves through whole books of the Bible, with community groups. [Visit First 5](https://first5.org/).",
+          "**Lectio 365** leads you through prayer in the morning, at midday, and at night. It is closer to prayer than to study. [Visit Lectio 365](https://lectio365.com/).",
+          "**Glorify** puts a passage, a devotional, and worship music into about ten minutes. [See Glorify on the App Store](https://apps.apple.com/us/app/id1490587079).",
+        ] },
+      ],
+    },
+    {
+      id: "personalized",
+      heading: "Devotionals written around you",
+      blocks: [
+        "These apps ask what you are going through and use AI to write a reading for it. They suit a season that no printed page seems to fit. AI can be wrong, so check what you read against the Bible itself. Our page on [AI devotional apps](/ai-devotional-app) lists what to look for.",
+        { list: [
+          "**Unfold** plans a connected series and draws on [32 study methods](/methods), such as SOAP and Lectio Divina. It includes an offline Bible in two translations, the BSB and KJV, and has no ads. It is new, and it runs only on iPhone and iPad. See [how it works](/daily-devotional-app).",
+          "**Devote** writes a plan for as many days as you ask, and has an audio Bible in the NIV, ESV, and NKJV. [See Devote on the App Store](https://apps.apple.com/us/app/devote-bible-study/id6738973167).",
+          "**FaithSpark** writes one reading a day around your name and situation, and also runs on Android. [Visit FaithSpark](https://faithspark.app/daily-devotional-app).",
+        ] },
+      ],
+    },
+    {
+      id: "how-to-choose",
+      heading: "How to choose one you will keep using",
+      blocks: [
+        { list: [
+          "Decide who you want writing to you: a known author, a ministry, or an app that answers your own situation.",
+          "Be honest about time. Five minutes you keep is worth more than thirty you skip.",
+          "Try one app for two weeks before adding another.",
+          "Check what stays free after the first series or the trial.",
+        ] },
+        "If the habit is the hard part, read [how to start a daily devotional](/guides/how-to-start-a-daily-devotional).",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "What is the best free daily devotional app for iPhone?", answer: "YouVersion has the most to choose from. Our Daily Bread and Lectio 365 are also free, and each gives you one clear thing to do each day." },
+    { question: "Which devotional app is personalized?", answer: "Unfold, Devote, and FaithSpark all write readings around what you tell them. Unfold builds a connected series with study methods, Devote offers more translations, and FaithSpark keeps its core devotional free." },
+    { question: "How long does a daily devotional take?", answer: "Most take five to fifteen minutes. In Unfold you choose how long you like to read." },
+  ],
+  related: ["/daily-devotional-app", "/ai-devotional-app", "/best-bible-apps"],
+};
+
+export const AI_DEVOTIONAL: Article = {
+  path: "/ai-devotional-app",
+  name: "AI devotional app",
+  title: "AI Devotional Apps: How They Work and What to Check | Unfold",
+  description: "How AI devotional apps write a reading, where they go wrong, what happens to your words, and seven checks to make before you trust one. By the makers of Unfold.",
+  heading: "AI devotional apps, and how to use one wisely",
+  summary: "An AI devotional app asks about your life and writes a reading around your answers. It can meet you in a season no printed page covers. It can also be wrong, so choose one that uses a real Bible translation, says plainly that AI wrote the reflection, and tells you where your words go. Unfold is one of these apps, and we make it.",
+  published: DATE,
+  updated: DATE,
+  sections: [
+    {
+      id: "how-unfold-does-it",
+      heading: "How Unfold uses AI",
+      blocks: [
+        { list: [
+          "**The reflections are written by AI.** Unfold uses Anthropic's Claude models, guided by the answers you give and what you have written in the app.",
+          "**The Bible text is not.** Passages come from the Berean Standard Bible and the King James Version.",
+          "**You can ask questions.** A companion answers inside the app, with 5 messages a day on the free version.",
+        ] },
+        "A pastor does not review each reading before you see it. Read it the way you would read a thoughtful friend's notes, with your Bible open.",
+      ],
+    },
+    {
+      id: "limits",
+      heading: "What AI gets wrong",
+      blocks: [
+        { list: [
+          "It can misquote a verse from memory, or give the wrong reference.",
+          "It can state one side of a question that Christians disagree about as if it were settled.",
+          "It can sound certain and caring about something it does not understand.",
+          "It does not know you, pray for you, or sit with you. People do.",
+        ] },
+        "If you are in danger or thinking about harming yourself, do not turn to an app. Call your local emergency number, or in the United States call or text 988.",
+      ],
+    },
+    {
+      id: "checks",
+      heading: "Seven checks before you trust one",
+      blocks: [
+        { steps: [
+          { name: "Look up the verse", text: "Read the passage in a Bible you trust, along with the verses around it." },
+          { name: "Find the translation", text: "The app should name the Bible translation it uses." },
+          { name: "Look for the word AI", text: "It should be easy to find out that AI writes the readings." },
+          { name: "Ask it a hard question", text: "Try one that churches answer differently. A careful app says that they do." },
+          { name: "Read the privacy policy", text: "Find out who receives what you type, and whether you can delete it." },
+          { name: "Check the price after the trial", text: "Note the date it renews." },
+          { name: "Tell someone what you are reading", text: "A pastor or friend will notice things that an app will not." },
+        ] },
+      ],
+    },
+    {
+      id: "privacy",
+      heading: "Where your words go in Unfold",
+      blocks: [
+        "What you write is stored on your device and backed up to our server. The backup is not end-to-end encrypted, so we are technically able to read it. Your answers and what you write are also sent to an AI provider, through our server, when Unfold writes your next devotional, when you message the companion, and in some other features. We do not sell your data, and there are no ads. The [privacy policy](/privacy) lists what each feature sends.",
+      ],
+    },
+    {
+      id: "alternatives",
+      heading: "If you would rather not use AI",
+      blocks: [
+        "That is a good choice too. YouVersion, Our Daily Bread, and Lectio 365 are free and written by people. Our list of the [best daily devotional apps](/best-daily-devotional-apps) covers them, and our [study guides](/guides) need nothing but a Bible and a pen.",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "Is it wrong to use AI for a devotional?", answer: "Christians hold different views. Many treat it as a study aid, like a commentary that can be mistaken, and keep Scripture, prayer, and church at the center. If it bothers your conscience, choose a devotional written by a person." },
+    { question: "Can AI replace a pastor or a church?", answer: "No. It cannot know you, pray for you, or be present with you. Unfold is meant to sit beside your church life." },
+    { question: "Does Unfold's AI write the Bible verses?", answer: "No. The Bible text comes from the Berean Standard Bible and the King James Version. AI writes the reflection around it." },
+  ],
+  related: ["/daily-devotional-app", "/best-daily-devotional-apps", "/guides/how-to-start-a-daily-devotional"],
+};
+
+export const PAGES: Article[] = [DAILY_DEVOTIONAL, JOURNALING, BEST_BIBLE_APPS, BEST_DEVOTIONAL_APPS, AI_DEVOTIONAL];
