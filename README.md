@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# unfoldapp.co
 
-## Getting Started
+The website of Unfold, a personal Bible study and daily devotional app for iPhone and iPad. Next.js, exported as static files to `dist`.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm ci
+npm run dev        # http://localhost:3000
+npm test && npm run lint && npm run typecheck && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `content/` holds the words of the search pages, guides, methods and most of the home page.
+- `components/home/` is the home page's sky (one WebGL shader), its 3D phone (`phone-gl.ts` draws it, `phone.tsx` says where it stands in each section) and the parts visitors can touch. `engine.ts` is the one clock they share.
+- Every other page is a `SitePage`: its `opening` stands under the same sky, and its words lie on the world below. `PageRail` turns the headings into a constellation that lights as you read.
+- A section asks for its light with `skyAt({ horizon, sun, day, glow, stars })`. The words turn dark or light with it.
+- `components/site-page.tsx` frames every other page.
+- The pictures in `components/home/shots/` are screens of the real app, without their status bar.
