@@ -8,9 +8,9 @@ export const SAMPLES: Article = {
   path: "/sample-devotionals",
   name: "Sample devotionals",
   title: "Sample Daily Devotionals, Written for Three Lives | Unfold",
-  description: "Read three complete AI-written sample devotionals for three different people: one facing a parent's illness, one with an empty house, and one with doubts.",
+  description: "Read three full AI-written sample devotionals for three different people: one facing a parent's illness, one with an empty house, and one with doubts.",
   heading: "Three sample devotionals, written for three different people",
-  summary: "Unfold writes each devotional around what a reader is walking through. Here are three complete sample readings, free to read without an account. An AI wrote them for three made-up people: one whose father is ill, one whose last child has left home, and one who isn't sure that any of it is true.",
+  summary: "Unfold writes each devotional around what a reader is walking through. Here are three full sample readings, without the questions, free to read without an account. An AI wrote them for three made-up people: one whose father is ill, one whose last child has left home, and one who isn't sure that any of it is true.",
   published: DATE,
   updated: DATE,
   sections: [
@@ -82,8 +82,8 @@ export const SAMPLES: Article = {
     },
   ],
   faqs: [
-    { question: "Are these real devotionals from the app?", answer: "They are complete samples from our own tests, written from the instructions Unfold uses for a first reading. They were not copied from the app, and the readers are made up. A reading in the app also has questions for you to answer." },
-    { question: "Can I read a devotional without signing up?", answer: "Yes. The three on this page are complete and free. In the app, reading your devotionals does not need an account either, and your first series is free." },
+    { question: "Are these real devotionals from the app?", answer: "No. They are samples from our own tests, written from the instructions Unfold uses for a first reading. The readers are made up. In the app, a reading also comes with questions for you to answer." },
+    { question: "Can I read a devotional without signing up?", answer: "Yes. The three on this page are free. In the app, reading your devotionals does not need an account either, and your first series is free." },
     { question: "Can I share these with someone?", answer: "Yes. Send them the link to this page." },
   ],
   related: ["/daily-devotional-app", "/guides/how-to-start-a-daily-devotional", "/guides/soap-bible-study"],
