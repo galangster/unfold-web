@@ -18,7 +18,7 @@ const features = [
   { name: "Personalized daily devotionals", text: "Tell Unfold what you are walking through and what you hope to learn. Each series brings Scripture, a devotional reflection, and questions for your own response together in one daily reading." },
   { name: "Bible reading and study", text: "Read the Berean Standard Bible or King James Version, highlight a verse, and return to it later. Unfold includes 32 study methods, from SOAP journaling to verse-by-verse study and Lectio Divina." },
   { name: "Prayer and reflection", text: "Keep prayers and journal entries alongside your reading. When you don't know what to write, a guided prompt gives you a question to start from." },
-  { name: "Audio and reminders", text: "Listen to devotional readings with Premium, or read at your own pace. Optional reminders and reading streaks help you keep the habit." },
+  { name: "Check-ins and reminders", text: "Premium adds midday and evening check-ins to your daily reading. Optional reminders and reading streaks help you keep the habit." },
 ];
 
 const differences = [
@@ -31,7 +31,7 @@ const differences = [
 
 const faqs = [
   { id: "what-is-unfold", question: "What is Unfold?", answer: "Unfold is a personal Bible study and daily devotional app. It combines devotional series, Scripture reading, guided reflection, and prayer journaling to help Christians build a regular quiet-time practice." },
-  { id: "is-unfold-free", question: "Is Unfold free to use?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds further devotional series, audio narration, journaling, and more customization. U.S. pricing is $9.99 per month or $69.99 per year; local prices appear in the App Store." },
+  { id: "is-unfold-free", question: "Is Unfold free to use?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds further devotional series, journaling, midday and evening check-ins, and more customization. U.S. pricing is $9.99 per month or $69.99 per year; local prices appear in the App Store." },
   { id: "bible-translations", question: "Which Bible translations does Unfold include?", answer: "Unfold includes the Berean Standard Bible (BSB) and the King James Version (KJV). The app downloads both translations once and keeps them on your device, so you can read them without an internet connection. Preparing a new devotional requires a connection." },
   { id: "devices", question: "Where can I download Unfold?", answer: "Download Unfold: Personal Bible Study from Apple's App Store. Unfold runs on iPhone and iPad with iOS or iPadOS 16.4 or later. There is currently no Android or browser version of the app." },
   { id: "which-unfold", question: "Is this the same as other apps named Unfold?", answer: "This website belongs to Unfold: Personal Bible Study, published by The Creative Co. Marketing Firm LLC. Its App Store ID is 6760814444. It is not connected to Unfold Bible, the Bible study app at unfoldbible.app, or to Unfold, the photo and story editor. Use the download link on this page to find the correct app." },
