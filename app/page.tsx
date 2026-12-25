@@ -108,8 +108,8 @@ export default function Home() {
 
         <section className="finale tone-night" {...skyAt({ horizon: 0.96, sun: -0.2, glow: 0.4, stars: 0.6 })}>
           <div className="finale-words" data-phone="dawn">
-            <h2>Your first series is free.</h2>
-            <p>Answer a few questions and Unfold writes your first reading. It can remind you when the next one is ready.</p>
+            <h2>Your first reading is free.</h2>
+            <p>Answer a few questions and Unfold writes your first reading. A full series, with a new reading each day, is part of Premium.</p>
             <div className="finale-get" {...skyAt({ horizon: 0.72, sun: 0.12, glow: 1.3 })}>
               <StoreBadge />
               <Image src="/app-store-qr.svg" alt="QR code that opens Unfold on the App Store" width={92} height={92} className="finale-qr" loading="lazy" />

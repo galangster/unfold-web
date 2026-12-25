@@ -23,7 +23,7 @@ Other products share the name Unfold. This app is not Unfold Bible (unfoldbible.
 
 Unfold builds a devotional series around a reader's spiritual life and what they want to explore. Each reading brings together Scripture, a devotional reflection, and questions for a personal response.
 
-The app includes a full Bible reader, verse highlighting, guided reflection, prayer journaling, a companion for questions, and optional reminders. Premium adds further devotional series, midday and evening check-ins, journaling, and reading customization.
+The app includes a full Bible reader, verse highlighting, guided reflection, prayer journaling, a companion for questions, and optional reminders. Premium adds personalized devotional series, midday and evening check-ins, journaling, and reading customization.
 
 Unfold includes 32 named study methods, including SOAP journaling, Inductive Study, Lectio Divina, and verse-by-verse study. See the full descriptions at https://unfoldapp.co/methods.
 
@@ -31,7 +31,7 @@ Unfold downloads the Berean Standard Bible (BSB) and the King James Version (KJV
 
 ## Pricing
 
-Unfold is free to download. The first devotional series and full Bible reader are included.
+Unfold is free to download. One introductory devotional reading and the full Bible reader are included. Personalized devotional series require Premium.
 
 U.S. Premium pricing is $9.99 per month or $69.99 per year. Local prices may vary. A free trial is available to eligible new subscribers. Subscriptions renew automatically until cancelled and are managed through Apple at https://apps.apple.com/account/subscriptions.
 

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://unfoldapp.co"),
   title: "Unfold: Personal Bible Study & Daily Devotional App",
   description:
-    "Unfold is a personal Bible study app for iPhone and iPad. Daily devotionals written around your life, a full offline Bible, and a prayer journal. Free to start.",
+    "Unfold is a personal Bible study app for iPhone and iPad. Daily devotionals written around your life, a full offline Bible, and a prayer journal. Free to download.",
   alternates: {
     canonical: "/",
   },

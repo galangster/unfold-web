@@ -31,7 +31,7 @@ const differences = [
 
 const faqs = [
   { id: "what-is-unfold", question: "What is Unfold?", answer: "Unfold is a personal Bible study and daily devotional app. It combines devotional series, Scripture reading, guided reflection, and prayer journaling to help Christians build a regular quiet-time practice." },
-  { id: "is-unfold-free", question: "Is Unfold free to use?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds further devotional series, journaling, midday and evening check-ins, and more customization. U.S. pricing is $9.99 per month or $69.99 per year; local prices appear in the App Store." },
+  { id: "is-unfold-free", question: "Is Unfold free to use?", answer: "Unfold is free to download. One introductory devotional reading and the full Bible reader are included. Premium adds personalized devotional series, journaling, midday and evening check-ins, and more customization. U.S. pricing is $9.99 per month or $69.99 per year; local prices appear in the App Store." },
   { id: "bible-translations", question: "Which Bible translations does Unfold include?", answer: "Unfold includes the Berean Standard Bible (BSB) and the King James Version (KJV). The app downloads both translations once and keeps them on your device, so you can read them without an internet connection. Preparing a new devotional requires a connection." },
   { id: "devices", question: "Where can I download Unfold?", answer: "Download Unfold: Personal Bible Study from Apple's App Store. Unfold runs on iPhone and iPad with iOS or iPadOS 16.4 or later. There is currently no Android or browser version of the app." },
   { id: "which-unfold", question: "Is this the same as other apps named Unfold?", answer: "This website belongs to Unfold: Personal Bible Study, published by The Creative Co. Marketing Firm LLC. Its App Store ID is 6760814444. It is not connected to Unfold Bible, the Bible study app at unfoldbible.app, or to Unfold, the photo and story editor. Use the download link on this page to find the correct app." },
@@ -132,7 +132,7 @@ export default function AboutPage() {
             <li><strong>Read each day.</strong> Read the Bible passage and the devotional, then answer the questions that come with them.</li>
             <li><strong>Go further if you like.</strong> Write in your journal, pray, highlight a verse, or ask the companion a question. Start another series when you are ready.</li>
           </ol>
-          <p>The first devotional series is free. Premium is optional, and you can manage or cancel a subscription through Apple. Visit <Link href="/support">Support</Link> for help with the app.</p>
+          <p>Your first reading and the Bible reader are free. Devotional series are part of Premium, which is optional. You can manage or cancel a subscription through Apple. Visit <Link href="/support">Support</Link> for help with the app.</p>
         </section>
 
         <section aria-labelledby="key-facts">
