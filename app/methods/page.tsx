@@ -1,100 +1,67 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { METHODS } from "@/content/methods";
-import { APP_STORE_URL } from "@/lib/site";
+import { skyAt } from "@/components/home/sky-at";
+import { MethodsWalk } from "@/components/methods/methods-walk";
 import { SitePage } from "@/components/site-page";
+import { METHOD_GROUPS, methodAnchor } from "@/content/methods";
+import { APP_STORE_URL } from "@/lib/site";
+import "./methods.css";
 
 export const metadata: Metadata = {
   title: "32 Bible Study Methods, Explained Simply | Unfold",
   description:
-    "Every Bible study method Unfold uses, from Lectio Divina and SOAP journaling to verse mapping and inductive study. 32 named methods, each with what it is and how it feels to read.",
+    "Every Bible study method in Unfold, from Lectio Divina and SOAP to verse mapping and inductive study. Each one explained in plain words, with a working screen to try.",
   alternates: { canonical: "/methods" },
   openGraph: {
     title: "The 32 Bible Study Methods in Unfold",
-    description:
-      "Every Bible study method Unfold uses, each with what it is and how it feels to read.",
+    description: "Each method explained in plain words, with a working screen to try.",
     url: "/methods",
     type: "website",
   },
 };
 
-const DIFFICULTY_LABEL: Record<string, string> = {
-  accessible: "Anyone can start here",
-  intermediate: "Some familiarity helps",
-  advanced: "For deeper study",
-};
-
-const GROUPS = ["accessible", "intermediate", "advanced"] as const;
-
 export default function MethodsPage() {
   return (
-    <SitePage invite opening={<>
+    <SitePage
+      invite
+      opening={<>
         <h1>The 32 Bible study methods in Unfold</h1>
         <p className="opening-lead">
           A study method is a way to read a Bible passage. Unfold uses 32 of
-          them and picks one that suits the passage. One day you might study a
-          single word closely, and the next you might pray through a psalm.
+          them, and each has its own page to read, touch and pray through.
+          Every phone below works and shows an example, so try them.
         </p>
-    </>}>
-        <p className="sheet-lead">
-          The methods are built into the app and stay the same. The devotional
-          you read is written fresh each time by Anthropic&apos;s Claude
-          models. Reading the Bible in Unfold
-          is free; see{" "}
-          <Link href="/#pricing">
-            pricing
-          </Link>{" "}
-          for what Premium adds. For step-by-step help with SOAP, Lectio
-          Divina and others, see our{" "}
-          <Link href="/guides">
-            study guides
-          </Link>
-          .
-        </p>
-
-        {GROUPS.map((level) => {
-          const group = METHODS.filter((m) => m.difficulty === level);
-          if (group.length === 0) return null;
-          return (
-            <section key={level}>
-              <h2>
-                {DIFFICULTY_LABEL[level]}
-              </h2>
-              <p className="methods-count">
-                {group.length} {group.length === 1 ? "method" : "methods"}
-              </p>
-              <dl className="methods-list">
-                {group.map((m) => (
-                  <div key={m.name}>
-                    <dt>
-                      {m.name}
-                    </dt>
-                    <dd>
-                      {m.description}
-                    </dd>
-                    <dd className="methods-texture">
-                      {m.texture}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          );
-        })}
-
-        <p>
-          That is 32 methods in total. Unfold is free to download on iPhone,
-          iOS 16.4 or later.{" "}
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get it on the App Store
-          </a>
-          .
-        </p>
-
-    </SitePage>
+      </>}
+      open={<>
+        <nav className="glance night" aria-label="All 32 methods" {...skyAt({ horizon: 1.12, sun: -0.3, glow: 0.35, stars: 1 })}>
+          {METHOD_GROUPS.map(({ id, title, methods }) => (
+            <div key={id}>
+              <h2><a href={`#${id}`}>{title}</a></h2>
+              <ul>
+                {methods.map((method) => <li key={method.id}><a href={`#${methodAnchor(method.id)}`}>{method.name}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <MethodsWalk />
+        <div className="walk-end night">
+          <p>
+            That is all 32. Unfold picks the one that suits each day’s passage,
+            so you don’t have to choose. The phones above show examples. In the
+            app, the page follows your own reading that day, and the same words
+            are always one tap away as a plain page. Your devotional is written
+            fresh each time by Anthropic’s Claude models.
+          </p>
+          <p>
+            Reading the Bible in Unfold is free. See{" "}
+            <Link href="/#pricing">what Premium adds</Link>, or learn SOAP,
+            Lectio Divina and others step by step in our{" "}
+            <Link href="/guides">study guides</Link>. You can{" "}
+            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">get Unfold on the App Store</a>{" "}
+            for iPhone, iOS 16.4 or later.
+          </p>
+        </div>
+      </>}
+    />
   );
 }

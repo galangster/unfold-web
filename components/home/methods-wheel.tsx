@@ -1,12 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { METHODS } from "@/content/methods";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { MethodStage, useWindowMatch } from "@/components/methods/method-phone";
+import { METHODS, methodAnchor } from "@/content/methods";
 import { clamp, onFrame, pageTop } from "./engine";
 
 /** All 32 methods on a wheel that turns with the page. Without scripts, or with less motion, it is a plain list. */
 export function MethodsWheel() {
   const ref = useRef<HTMLOListElement>(null);
+  /** Room for a phone beside the wheel. The same line is in home.css. */
+  const roomy = useWindowMatch("(min-width: 1180px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+  const [here, setHere] = useState(0);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting));
+    seen.observe(ref.current!.closest("section")!);
+    return () => seen.disconnect();
+  }, []);
 
   useEffect(() => {
     const list = ref.current!;
@@ -22,6 +34,7 @@ export function MethodsWheel() {
       const at = clamp((y - pageTop(section)) / (section.offsetHeight - height)) * (items.length - 1);
       if (at === last) return;
       last = at;
+      setHere(Math.round(at));
       items.forEach((item, i) => {
         // Each name rests for a moment before the next one takes its place.
         const raw = i - at;
@@ -43,10 +56,13 @@ export function MethodsWheel() {
   }, []);
 
   return (
-    <ol ref={ref} className="wheel">
-      {METHODS.map(({ name, description }) => (
-        <li key={name}><h3>{name}</h3><p>{description}</p></li>
-      ))}
-    </ol>
+    <>
+      <ol ref={ref} className="wheel">
+        {METHODS.map(({ id, name, description }) => (
+          <li key={id}><h3><Link href={`/methods#${methodAnchor(id)}`}>{name}</Link></h3><p>{description}</p></li>
+        ))}
+      </ol>
+      {roomy && <div className="wheel-phone"><MethodStage id={METHODS[here].id} live={near} /></div>}
+    </>
   );
 }

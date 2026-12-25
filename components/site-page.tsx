@@ -16,20 +16,23 @@ type Props = {
   phone?: "devotional" | "journaling";
   /** Ends on a sunrise and the App Store badge. Leave out on legal and help pages. */
   invite?: boolean;
+  /** What stands under the open sky, for a page whose words don't lie on the world below. */
+  open?: ReactNode;
   children?: ReactNode;
 };
 
 /** Every page except the home page: a night sky, and the words on the world below it. */
-export function SitePage({ opening, phone, invite, children }: Props) {
+export function SitePage({ opening, phone, invite, open, children }: Props) {
   return (
     <div className="site-page">
       <Sky />
       {phone && <Phone />}
       <SiteHeader />
       <main id="main">
-        <div className={`opening night${phone ? " opening-phone" : ""}${children ? "" : " opening-only"}`} data-phone={phone} {...skyAt({ horizon: 0.86, sun: -0.05, glow: 1.1, stars: 1 })}>
+        <div className={`opening night${phone ? " opening-phone" : ""}${children || open ? "" : " opening-only"}`} data-phone={phone} {...skyAt({ horizon: 0.86, sun: -0.05, glow: 1.1, stars: 1 })}>
           <div className="opening-words">{opening}</div>
         </div>
+        {open}
         {children && (
           <div className="sheet" data-sheet="">
             <PageRail />
