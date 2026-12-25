@@ -1,4 +1,4 @@
-// One clock for everything on the home page that follows the scroll. Parts
+// One clock for everything that is drawn or follows the scroll. Parts
 // subscribe, get the same frame, and nothing runs while the tab is hidden.
 export type Frame = {
   time: number;
@@ -110,6 +110,20 @@ export function onFrame(listener: Listener) {
   return () => {
     listeners.delete(listener);
     if (listeners.size === 0) stop();
+  };
+}
+
+/** Slower graphics get a coarser picture, down to half as sharp. Told the time of each frame, it says how sharp. */
+export function coarseness() {
+  let quality = 1;
+  let slow = 0;
+  let before = 0;
+  return (time: number) => {
+    const took = time - before;
+    before = time;
+    slow = took > 0.024 && took < 0.25 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 30 && quality > 0.5) { slow = 0; quality *= 0.75; }
+    return quality;
   };
 }
 

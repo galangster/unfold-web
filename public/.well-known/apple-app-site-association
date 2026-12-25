@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2M8UE59WH7.com.unfoldapp.ios"],
+        "components": [
+          { "/": "/v", "comment": "A verse someone sent. The verse itself stands after the #." },
+          { "/": "/v/" }
+        ]
+      }
+    ]
+  }
+}

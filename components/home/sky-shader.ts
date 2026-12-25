@@ -105,3 +105,16 @@ void main() {
   color += (hash(gl_FragCoord.xy + fract(uTime)) - .5) / 140.;
   gl_FragColor = vec4(color, 1.);
 }`;
+
+/** A program that draws `fragment` over the whole canvas, or null where the browser can't. */
+export function compile(gl: WebGLRenderingContext, fragment: string) {
+  const program = gl.createProgram()!;
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
+}
