@@ -336,6 +336,7 @@ export const AI_DEVOTIONAL: Article = {
           "It can sound certain and caring about something it does not understand.",
           "It does not know you, pray for you, or sit with you. People do.",
         ] },
+        "Nick Galang, who made Unfold, talks about what AI gets wrong on the RESHAPED podcast. [Watch the conversation](/watch/should-christians-use-ai).",
         "If you are in danger or thinking about harming yourself, do not turn to an app. Call your local emergency number, or in the United States call or text 988.",
       ],
     },

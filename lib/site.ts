@@ -25,6 +25,7 @@ export const FOOTER_GROUPS = [
     links: [
       { href: "/guides", label: "Guides" },
       { href: "/sample-devotionals", label: "Sample devotionals" },
+      { href: "/watch/should-christians-use-ai", label: "Should Christians use AI?" },
       { href: "/daily-devotional-app", label: "Daily devotional app" },
       { href: "/bible-journaling-app", label: "Bible journaling app" },
       { href: "/best-bible-apps", label: "Best Bible apps" },

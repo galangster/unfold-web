@@ -17,6 +17,7 @@ const ROUTES: Array<{ path: string; lastModified: string }> = [
   { path: "/methods", lastModified: "2026-12-24" },
   { path: "/guides", lastModified: "2026-12-24" },
   ...ARTICLES.map(({ path, updated }) => ({ path, lastModified: updated })),
+  { path: "/watch/should-christians-use-ai", lastModified: "2026-12-25" },
   { path: "/support", lastModified: "2026-12-24" },
   { path: "/privacy", lastModified: "2026-12-24" },
   { path: "/terms", lastModified: "2026-02-13" },
