@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FEELINGS } from "@/content/feelings";
 import { HOME_FAQS } from "@/content/home";
-import { METHODS } from "@/content/methods";
+import { METHODS, methodAnchor } from "@/content/methods";
 import { PSALM_23 } from "@/content/psalm-23";
 import { FOOTER_GROUPS, HEADER_LINKS } from "@/lib/site";
 import { planSky } from "@/lib/sky-figure";
@@ -19,6 +19,14 @@ describe("home page", () => {
     const words = HOME_FAQS.map(({ answer }) => answer).join(" ");
     for (const fact of ["$9.99 a month", "$69.99 a year", "16.4 or later", "32 study methods"]) expect(words).toContain(fact);
     expect(METHODS).toHaveLength(32);
+  });
+
+  it("has a working screen, a picture and a place on the page for every method", () => {
+    for (const { id } of METHODS) {
+      expect(existsSync(`components/methods/screens/${id}.jsx`), id).toBe(true);
+      expect(existsSync(`public/methods/${id}.webp`), id).toBe(true);
+    }
+    expect(new Set(METHODS.map(({ id }) => methodAnchor(id))).size).toBe(32);
   });
 
   it("has a passage for all twelve feelings, and six verses in both translations", () => {

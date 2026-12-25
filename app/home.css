@@ -190,6 +190,13 @@ html:not(.sky-on) .band { width: 100%; padding-inline: max(1.5rem, calc((100% - 
 .is-wheel li { --drop: 1; --turn: 0deg; --light: 0; --now: 0; --told: 0; --gap: 0; position: absolute; inset: calc(50% - 1.9rem) 0 auto; }
 .is-wheel h3 { font-size: clamp(1.6rem, 3.2vw, 3rem); line-height: 1.05; letter-spacing: -.015em; white-space: nowrap; opacity: calc(.06 + var(--light) * .3 + var(--now) * .64); transform-origin: 0 50%; transform: translateY(calc(var(--drop) * 44svh)) rotateX(var(--turn)) translateX(calc(var(--now) * 1.25rem)); }
 .is-wheel p { position: absolute; top: 100%; left: 1.25rem; max-width: 30rem; margin-top: .5rem; font-size: 1.0625rem; opacity: var(--told); }
+.methods .wheel a { color: inherit; text-decoration: none; }
+/* Room for a phone that turns with the wheel. The same line is in methods-wheel.tsx. */
+@media (min-width: 1180px) and (min-height: 600px) {
+  .has-wheel .methods-stage { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr) auto; }
+  .is-wheel h3 { font-size: clamp(1.6rem, 2.7vw, 2.75rem); }
+  .wheel-phone .method-phone { --w: min(22rem, 74svh * .455); margin-top: 3.5rem; }
+}
 /* The description needs room, so names below the middle start lower. */
 .is-wheel li { translate: 0 calc(var(--gap) * 4.75rem - 2rem); }
 @media (max-width: 860px) {

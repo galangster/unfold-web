@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, Source_Serif_4 } from "next/font/google";
+import { Frank_Ruhl_Libre, Instrument_Serif, Inter, Source_Serif_4 } from "next/font/google";
 import { APP_STORE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -13,6 +13,9 @@ const inter = Inter({
 
 // Scripture, in the app's default reading font.
 const source = Source_Serif_4({ variable: "--font-reading", subsets: ["latin"], preload: false });
+
+// Hebrew words in the study methods.
+const hebrew = Frank_Ruhl_Libre({ variable: "--font-hebrew", subsets: ["hebrew"], preload: false });
 
 // Runs before the first paint, so a saved choice never flashes.
 const THEME = `try{var t=localStorage.getItem("theme")}catch(e){}document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)`;
@@ -137,7 +140,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrument.variable} ${inter.variable} ${source.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${instrument.variable} ${inter.variable} ${source.variable} ${hebrew.variable}`} suppressHydrationWarning>
       <body className="antialiased font-sans">
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
         <script

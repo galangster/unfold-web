@@ -1,0 +1,23 @@
+/* The phone that holds a study method. */
+.method-phone { --w: 20rem; position: relative; width: var(--w); padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .165); background: linear-gradient(125deg, #6d6a66, #2b2926 22%, #45423e 48%, #1d1b19 72%, #5d5954); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 0 0 calc(var(--w) * .008) #0b0a09, 0 0 0 1px rgb(0 0 0 / .6), 0 calc(var(--w) * .1) calc(var(--w) * .3) rgb(0 0 0 / .55); }
+.method-phone::before { content: ""; position: absolute; z-index: -1; inset: -22% -45%; background: radial-gradient(closest-side, rgb(200 165 92 / .3), rgb(200 165 92 / .1) 45%, transparent); pointer-events: none; }
+/* The Dynamic Island. */
+.method-phone::after { content: ""; position: absolute; top: calc(var(--w) * .058); left: 50%; width: calc(var(--w) * .29); height: calc(var(--w) * .086); border-radius: 99px; background: #000; translate: -50% 0; pointer-events: none; }
+.method-glass { position: relative; overflow: hidden; aspect-ratio: 390 / 844; border-radius: calc(var(--w) * .138); background: #0a0a0a; isolation: isolate; }
+.method-layer { position: absolute; inset: 0; animation: method-in .8s var(--ease-out); }
+.method-picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+.method-screen { position: absolute; top: 0; left: 0; width: 390px; height: 844px; transform: scale(var(--fit, 1)); transform-origin: 0 0; font-size: 16px; line-height: normal; animation: method-in .6s linear; }
+@keyframes method-in { from { opacity: 0; } }
+.method-screen p { max-width: none; }
+.method-screen :is(button, input, textarea) { font: inherit; -webkit-tap-highlight-color: transparent; }
+.method-screen :is(input, textarea)::placeholder { color: currentColor; opacity: .66; }
+.method-screen :focus-visible { outline: 2px solid #c8a55c; outline-offset: 3px; }
+.screen-bar { position: absolute; z-index: 30; inset: 54px 12px auto; display: flex; align-items: center; justify-content: space-between; }
+.screen-bar button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; }
+.screen-bar svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.screen-bar p { font: 500 15px/20px var(--font-sans), sans-serif; }
+.method-ask { position: absolute; inset: 0; touch-action: pan-y; }
+
+@media (prefers-reduced-motion: reduce) {
+  .method-layer, .method-screen, .method-screen * { animation: none !important; transition: none !important; }
+}
