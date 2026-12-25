@@ -62,7 +62,7 @@ export const GUIDES: Article[] = [
         id: "with-unfold",
         heading: "Doing this in Unfold",
         blocks: [
-          "Unfold asks what you are walking through, then writes a series of daily readings around it. Each day brings a Bible passage, a reflection, and questions to answer. The first series is free. See [how the daily devotional works](/daily-devotional-app).",
+          "Unfold asks what you are walking through, then writes a series of daily readings around it. Each day brings a Bible passage, a reflection, and questions to answer. Your first reading is free, and a full series is part of Premium. See [how the daily devotional works](/daily-devotional-app).",
         ],
       },
     ],

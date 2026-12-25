@@ -63,7 +63,7 @@ export const CHURCHES: Article = {
     },
   ],
   faqs: [
-    { question: "What does Unfold cost?", answer: "The full Bible reader and the first devotional series are free. Premium, which includes writing in the journal, is $9.99 a month or $69.99 a year in the United States. The handout and the worksheet are free, and they don't need the app." },
+    { question: "What does Unfold cost?", answer: "The app is free to download, with the full Bible reader and one introductory devotional reading. Premium, which includes devotional series and writing in the journal, is $9.99 a month or $69.99 a year in the United States. The handout and the worksheet are free, and they don't need the app." },
     { question: "Does Unfold work on Android?", answer: "No. Unfold runs on iPhone and iPad. The handout, the worksheet and the guides on this website work for everyone." },
     { question: "Is there a church plan or a group discount?", answer: "No. Each person downloads Unfold from the App Store for themselves." },
     { question: "How can I ask a question?", answer: "Write to support@unfoldapp.co." },

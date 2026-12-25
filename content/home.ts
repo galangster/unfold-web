@@ -8,7 +8,7 @@ export const STEPS = [
     id: "reading",
     title: "Written for what you’re going through.",
     text: "Tell Unfold that your father is ill, or that a new job starts Monday. Each day, AI writes a new reading that connects it to a Bible passage. You choose how long it is.",
-    note: "Your first series is free.",
+    note: "Your first reading is free. A full series is part of Premium.",
     link: { href: "/sample-devotionals", label: "Read three samples" },
   },
   {
@@ -32,7 +32,7 @@ export const STEPS = [
 ] as const;
 
 export const FREE = [
-  "Your first devotional series",
+  "One introductory devotional reading",
   "The full Bible in two translations, offline",
   "Five companion messages a day",
   "One app theme",
@@ -49,7 +49,7 @@ export const PREMIUM = [
 
 export const HOME_FAQS = [
   { question: "What is Unfold?", answer: "Unfold is a personal Bible study and daily devotional app for iPhone and iPad. It brings together devotional series written around your life, a full Bible reader, 32 study methods, guided reflection and a prayer journal." },
-  { question: "Is Unfold free?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds unlimited series, journaling, check-ins and more for $9.99 a month or $69.99 a year in the U.S. Local prices appear in the App Store." },
+  { question: "Is Unfold free?", answer: "Unfold is free to download. One introductory devotional reading and the full Bible reader are included. Premium adds unlimited personalized series, journaling, check-ins and more for $9.99 a month or $69.99 a year in the U.S. Local prices appear in the App Store." },
   { question: "Who writes the devotionals?", answer: "Anthropic’s Claude AI models write each reading fresh, using what you tell Unfold about your life and one of 32 established study methods. The Bible reader holds the published text of the Berean Standard Bible and the King James Version." },
   { question: "Does Unfold work offline?", answer: "Yes, for reading the Bible. The app downloads both translations once and keeps them on your device, so you can read them without a connection. Preparing a new devotional needs one." },
   { question: "What happens to what I write?", answer: "Your entries stay on your device and are backed up to our server so they are not lost. The backup is encrypted in transit but not end-to-end encrypted. What you write is sent to an AI model when a feature needs it, for example to write your next devotional, answer you in the companion, go deeper on a journal entry or reflect on your evening. We never sell your data, and there is no advertising or ad tracking. The privacy policy lists each one." },

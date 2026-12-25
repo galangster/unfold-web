@@ -83,7 +83,7 @@ export const SAMPLES: Article = {
   ],
   faqs: [
     { question: "Are these real devotionals from the app?", answer: "No. They are samples from our own tests, written from the instructions Unfold uses for a first reading. The readers are made up. In the app, a reading also comes with questions for you to answer." },
-    { question: "Can I read a devotional without signing up?", answer: "Yes. The three on this page are free. In the app, reading your devotionals does not need an account either, and your first series is free." },
+    { question: "Can I read a devotional without signing up?", answer: "Yes. The three on this page are free. In the app, reading your devotionals does not need an account either, and your first reading is free. A full series is part of Premium." },
     { question: "Can I share these with someone?", answer: "Yes. Send them the link to this page." },
   ],
   related: ["/daily-devotional-app", "/guides/how-to-start-a-daily-devotional", "/guides/soap-bible-study"],

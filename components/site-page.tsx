@@ -38,7 +38,7 @@ export function SitePage({ opening, phone, invite, children }: Props) {
         )}
         {invite && (
           <div className="invite night" {...skyAt({ horizon: 0.86, sun: 0.07, glow: 1.2, stars: 0.4 })}>
-            <p>Your first series is free.</p>
+            <p>Your first reading is free.</p>
             <StoreBadge />
             <span>Free to download. iOS 16.4 or later.</span>
           </div>
