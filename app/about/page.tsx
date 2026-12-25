@@ -120,7 +120,7 @@ export default function AboutPage() {
         <section aria-labelledby="team">
           <h2 id="team">The team behind Unfold</h2>
           <h3 id="founder">Nick Galang, founder</h3>
-          <p>Nick built Unfold because he needed it himself. He was a new dad, in a season of life that felt like the wilderness. Unfold began there, in Honolulu in 2026.</p>
+          <p>Nick built Unfold because he needed it himself. He was a new dad, in a season of life that felt like the wilderness. Unfold began there, in Honolulu in 2026. He tells more of the story <Link href="/watch/should-christians-use-ai">on the RESHAPED podcast</Link>.</p>
           <p>Unfold is still made for that: help from the Bible for what you are going through. It is published by The Creative Co. Marketing Firm LLC, the company listed on our App Store page.</p>
           <p>Questions and feedback reach us at <a href="mailto:support@unfoldapp.co" className="break-words">support@unfoldapp.co</a>. Tell us what helps you and what is confusing.</p>
         </section>
