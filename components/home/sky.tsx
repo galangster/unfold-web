@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clamp, ease, hold, onFrame, pageTop } from "./engine";
-import { FRAGMENT, VERTEX } from "./sky-shader";
+import { clamp, coarseness, ease, hold, onFrame, pageTop } from "./engine";
+import { compile, FRAGMENT } from "./sky-shader";
 
 // horizon, sun, day, glow, stars, narrow horizon: written by `skyAt`.
 type Scene = [number, number, number, number, number, number];
@@ -11,18 +11,6 @@ let pulse = { x: 0, y: 0, at: -10 };
 /** A ring of light from a point in the window, given in pixels. */
 export function pulseSky(x: number, y: number) {
   pulse = { x: x - window.innerWidth / 2, y, at: performance.now() / 1000 };
-}
-
-function compile(gl: WebGLRenderingContext) {
-  const program = gl.createProgram()!;
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
 
 /** The sky's color behind the menu bar, by the same sum as the end of the shader. */
@@ -46,7 +34,7 @@ export function Sky() {
     canvas.addEventListener("webglcontextrestored", restored);
     const forget = () => canvas.removeEventListener("webglcontextrestored", restored);
     const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
-    const program = gl && compile(gl);
+    const program = gl && compile(gl, FRAGMENT);
     if (!gl || !program) return forget;
 
     gl.useProgram(program);
@@ -66,20 +54,16 @@ export function Sky() {
     let size = "", drawn = "", color = "";
     let last = -1;
     let ready = false;
-    // Slower graphics get a coarser sky, which is soft enough not to show it.
+    const keepsUp = coarseness();
     let quality = 1;
-    let slow = 0;
-    let before = 0;
 
     const lost = (event: Event) => { event.preventDefault(); root.classList.remove("sky-on"); };
     canvas.addEventListener("webglcontextlost", lost);
 
     const off = onFrame((frame) => {
       if (gl.isContextLost()) return;
-      const took = frame.time - before;
-      before = frame.time;
-      slow = took > 0.024 && took < 0.25 ? slow + 1 : Math.max(0, slow - 0.5);
-      if (slow > 30 && quality > 0.5) { slow = 0; quality *= 0.75; size = ""; }
+      const fits = keepsUp(frame.time);
+      if (fits !== quality) { quality = fits; size = ""; }
       if (sheet && dark !== root.classList.contains("dark")) size = "";
       const pulsing = frame.time - pulse.at < 1.6;
       // While nothing moves, the stars only need a few frames a second.
