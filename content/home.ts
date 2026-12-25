@@ -9,6 +9,7 @@ export const STEPS = [
     title: "Written for what you’re going through.",
     text: "Tell Unfold that your father is ill, or that a new job starts Monday. Each day, AI writes a new reading that connects it to a Bible passage. You choose how long it is.",
     note: "Your first series is free.",
+    link: { href: "/sample-devotionals", label: "Read three samples" },
   },
   {
     id: "bible",
