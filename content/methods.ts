@@ -1,6 +1,8 @@
 // Mirrored from the app's own method registry, which a unit test pins at 32
 // entries. Name, description and emotional texture only: the prompt text that
 // tells the model how to write each devotional is deliberately not published.
+// Word Study and Comparative Translation Study are worded here to match what
+// the readings do, so keep these two when copying the registry again.
 export type Method = {
   name: string;
   description: string;
@@ -11,7 +13,7 @@ export type Method = {
 export const METHODS: Method[] = [
   { name: "Expository (Verse-by-Verse)", description: "Systematic line-by-line analysis unpacking what the text says, meant, and means today.", texture: "Intellectual depth and layered understanding.", difficulty: "intermediate" },
   { name: "Inductive Study (OIA)", description: "Self-discovery through Observation, Interpretation, Application — the reader is the detective.", texture: "Empowering, detective-like discovery.", difficulty: "intermediate" },
-  { name: "Word Study", description: "Deep dive into one Hebrew or Greek word — its root, semantic range, and how context shapes meaning.", texture: "Mind-expanding, with fresh eyes on familiar text.", difficulty: "intermediate" },
+  { name: "Word Study", description: "Deep dive into one Hebrew or Greek word — how it is translated, how often it appears, and how context shapes meaning.", texture: "Mind-expanding, with fresh eyes on familiar text.", difficulty: "intermediate" },
   { name: "Rhetorical / Literary Analysis", description: "Surface the literary architecture — parallelism, chiasmus, inclusio, repetition, irony.", texture: "Elegant and revelatory — seeing the artistry behind the text.", difficulty: "advanced" },
   { name: "Manuscript Study", description: "Strip away verse numbers and headings — engage the raw text as the original audience received it.", texture: "Immersive and raw — seeing the text as whole cloth.", difficulty: "advanced" },
   { name: "Typological Study", description: "Old Testament people, events, and objects that foreshadow Christ — the shadow points to the substance.", texture: "Awe-inducing — “it was all pointing here.”", difficulty: "intermediate" },
@@ -37,7 +39,7 @@ export const METHODS: Method[] = [
   { name: "Covenant Study", description: "Examine the passage through the lens of God\u2019s covenants — their promises, terms, signs, and fulfillment.", texture: "Foundational and relational — God binding Himself to people.", difficulty: "advanced" },
   { name: "Parable Study", description: "Interpret Jesus\u2019 parables with proper guardrails — one central point, audience context, first-century culture.", texture: "Surprising and subversive — parables flip expectations.", difficulty: "intermediate" },
   { name: "Lament Study", description: "Follow the lament structure: address → complaint → trust → petition → praise. Permission to grieve.", texture: "Raw and honest — permission to bring pain to God.", difficulty: "accessible" },
-  { name: "Comparative Translation Study", description: "Read the same verse across 4-5 translations and notice what each reveals.", texture: "Illuminating and accessible — familiar verses become fresh.", difficulty: "accessible" },
+  { name: "Comparative Translation Study", description: "Read the same verse in the BSB and the KJV and notice what each reveals.", texture: "Illuminating and accessible — familiar verses become fresh.", difficulty: "accessible" },
   { name: "Praying the Psalms", description: "Use the psalm as an actual prayer — substitute your situation into the psalmist\u2019s language.", texture: "Conversational and personal — the psalm becomes your prayer.", difficulty: "accessible" },
   { name: "Scriptural Storytelling / Re-narration", description: "Retell the biblical text in vivid detail, filling the sensory and emotional gaps the text leaves sparse.", texture: "Immersive and alive — the text becomes a world you enter.", difficulty: "accessible" },
   { name: "Examen with Scripture", description: "Review the day\u2019s events through the lens of a passage — where did God show up? Where was He absent?", texture: "Reflective and integrative — connecting Scripture to lived experience.", difficulty: "accessible" },

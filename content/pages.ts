@@ -19,7 +19,7 @@ export const DAILY_DEVOTIONAL: Article = {
         { steps: [
           { name: "You answer a few questions", text: "Say what is going on in your life, what you want to explore, and how long you like to read." },
           { name: "Unfold plans a series", text: "The days build on one another, so a series has a direction instead of a new topic each morning." },
-          { name: "Each day is written for you", text: "A reading pairs Scripture with a reflection, and draws on one of [32 study methods](/methods) when the passage calls for it." },
+          { name: "Each day is written for you", text: "A reading pairs Scripture with a reflection, and follows one of [32 study methods](/methods)." },
           { name: "You respond", text: "Answer the questions, highlight a verse, or pray." },
         ] },
         "The reflections are written by AI, using Anthropic's Claude models. The Bible text is not. It comes from the Berean Standard Bible and the King James Version.",
