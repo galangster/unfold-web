@@ -16,6 +16,7 @@ export const FOOTER_GROUPS = [
       { href: "/about", label: "About" },
       { href: "/methods", label: "Study methods" },
       { href: "/#pricing", label: "Pricing" },
+      { href: "/churches", label: "For churches" },
       { href: "/support", label: "Support" },
     ],
   },
