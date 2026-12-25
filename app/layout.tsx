@@ -82,7 +82,6 @@ const APP_SCHEMA = {
     "32 Bible study methods",
     "Verse highlighting",
     "Prayer journal",
-    "Audio devotionals",
   ],
   sameAs: [APP_STORE_URL],
   description:

@@ -42,14 +42,14 @@ export const PREMIUM = [
   "Unlimited devotional series",
   "A companion that adapts to you",
   "Prayer journal and guided prompts",
-  "Audio for every reading",
+  "Midday and evening check-ins",
   "Longer, deeper readings",
   "All themes, fonts and colors",
 ];
 
 export const HOME_FAQS = [
   { question: "What is Unfold?", answer: "Unfold is a personal Bible study and daily devotional app for iPhone and iPad. It brings together devotional series written around your life, a full Bible reader, 32 study methods, guided reflection and a prayer journal." },
-  { question: "Is Unfold free?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds unlimited series, narration, journaling and more for $9.99 a month or $69.99 a year in the U.S. Local prices appear in the App Store." },
+  { question: "Is Unfold free?", answer: "Unfold is free to download. Your first devotional series and the full Bible reader are included. Premium adds unlimited series, journaling, check-ins and more for $9.99 a month or $69.99 a year in the U.S. Local prices appear in the App Store." },
   { question: "Who writes the devotionals?", answer: "Anthropic’s Claude AI models write each reading fresh, using what you tell Unfold about your life and one of 32 established study methods. The Bible reader holds the published text of the Berean Standard Bible and the King James Version." },
   { question: "Does Unfold work offline?", answer: "Yes, for reading the Bible. The app downloads both translations once and keeps them on your device, so you can read them without a connection. Preparing a new devotional needs one." },
   { question: "What happens to what I write?", answer: "Your entries stay on your device and are backed up to our server so they are not lost. The backup is encrypted in transit but not end-to-end encrypted. What you write is sent to an AI model when a feature needs it, for example to write your next devotional, answer you in the companion, go deeper on a journal entry or reflect on your evening. We never sell your data, and there is no advertising or ad tracking. The privacy policy lists each one." },
