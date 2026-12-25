@@ -5,7 +5,7 @@ export const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"
 export const FRAGMENT = `
 precision highp float;
 uniform vec2 uSize;
-uniform float uTime, uHorizon, uSun, uDay, uGlow, uStars;
+uniform float uTall, uTime, uHorizon, uSun, uDay, uGlow, uStars;
 uniform vec3 uGround;
 uniform vec2 uPointer;
 uniform vec3 uPulse;
@@ -39,7 +39,7 @@ float stars(vec2 at, float scale, float chance) {
 
 void main() {
   float aspect = uSize.x / uSize.y;
-  vec2 at = vec2((gl_FragCoord.x - .5 * uSize.x) / uSize.y, 1. - gl_FragCoord.y / uSize.y);
+  vec2 at = vec2((gl_FragCoord.x - .5 * uSize.x) / uSize.y, (uTall - gl_FragCoord.y) / uSize.y);
   float across = at.x / (.5 * aspect);
   float limb = uHorizon + min(.065 * aspect, .1) * across * across;
   float up = limb - at.y;
