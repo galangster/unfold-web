@@ -63,6 +63,7 @@ Some of what a reader writes, but not standalone notes, is also sent to AI model
 - [Study methods](https://unfoldapp.co/methods): all 32 named methods
 - [Guides](https://unfoldapp.co/guides): Bible study guides with worked examples
   - [Starting a daily devotional](https://unfoldapp.co/guides/how-to-start-a-daily-devotional)
+  - [Bible study vs. devotional](https://unfoldapp.co/guides/bible-study-vs-devotional), with both done on James 1:19-27
   - [SOAP Bible study](https://unfoldapp.co/guides/soap-bible-study), with a printable worksheet
   - [Lectio Divina](https://unfoldapp.co/guides/lectio-divina)
   - [Inductive Bible study](https://unfoldapp.co/guides/inductive-bible-study)

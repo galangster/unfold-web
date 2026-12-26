@@ -11,7 +11,7 @@ export const GUIDES: Article[] = [
     heading: "How to start a daily devotional",
     summary: "Pick one time of day, read one short passage, ask one question about it, and answer God in a sentence or two of prayer. Ten minutes is enough. Start with seven days in one book, so you never have to decide what to read next.",
     published: DATE,
-    updated: DATE,
+    updated: "2026-12-25",
     sections: [
       {
         id: "ten-minutes",
@@ -55,7 +55,7 @@ export const GUIDES: Article[] = [
         id: "different-approach",
         heading: "When it starts to feel dry",
         blocks: [
-          "Change the method before you change the habit. If you have been studying, try [Lectio Divina](/guides/lectio-divina), which is slower and closer to prayer. If your mind wanders, try [SOAP](/guides/soap-bible-study), which keeps a pen in your hand.",
+          "Change the method before you change the habit. If you have been studying, try [Lectio Divina](/guides/lectio-divina), which is slower and closer to prayer. If your mind wanders, try [SOAP](/guides/soap-bible-study), which keeps a pen in your hand. If you aren't sure whether you need a devotional or a study, [see both on the same passage](/guides/bible-study-vs-devotional).",
         ],
       },
       {
@@ -71,7 +71,94 @@ export const GUIDES: Article[] = [
       { question: "What is the best time of day for a devotional?", answer: "The time you will actually keep. Many people choose the morning because fewer things interrupt it, but lunch or bedtime works just as well." },
       { question: "Where should a beginner start reading the Bible?", answer: "Start with the Gospel of Mark or the letter to the Philippians. Both are short and easy to follow. Genesis is also readable, but many people who start there stall in Leviticus." },
     ],
-    related: ["/guides/soap-bible-study", "/guides/lectio-divina", "/daily-devotional-app"],
+    related: ["/guides/bible-study-vs-devotional", "/guides/soap-bible-study", "/guides/lectio-divina", "/daily-devotional-app"],
+  },
+  {
+    path: "/guides/bible-study-vs-devotional",
+    name: "Bible study vs. devotional",
+    title: "Bible Study vs. Devotional: What's the Difference? | Unfold",
+    description: "A devotional turns a passage into prayer and a response today. Bible study asks what it means first. Compare both on James 1:19-27, and see which one to do.",
+    heading: "Bible study vs. a devotional: what’s the difference?",
+    summary: "A devotional helps you turn a passage of Scripture into prayer, reflection, and a faithful response today. Bible study asks you to slow down and find out what the passage says and means in its context before you apply it. They are not rivals. They can be two parts of one time with God.",
+    published: "2026-12-25",
+    updated: "2026-12-25",
+    sections: [
+      {
+        id: "which-one",
+        heading: "Which one should I do?",
+        blocks: [
+          "If you have five minutes, start with a short passage and a prayer. If you want to know what a verse means, or you are getting ready to teach it, set aside time to study the whole passage. Neither one replaces reading the Bible itself.",
+          { table: { caption: "A devotional and a Bible study side by side", columns: ["", "Devotional", "Bible study"], rows: [
+            ["What you do", "Read, notice, reflect, pray", "Observe, interpret, check the context, apply"],
+            ["Main question", "How can I respond to God today?", "What is the author saying, and how should I respond?"],
+            ["What you need", "A Bible and a notebook", "A Bible, a notebook, related passages, and a commentary you trust"],
+            ["What you end with", "One prayer, or one clear next step", "A better understanding that shapes how you pray and act"],
+          ] } },
+        ],
+      },
+      {
+        id: "example",
+        heading: "One passage, two ways",
+        blocks: [
+          "Open your own Bible to James 1:19–27. James tells his readers to listen readily, to hold back their words and their anger, and to put what they hear from God into practice.",
+          { quote: "Be doers of the word, and not hearers only. Otherwise, you are deceiving yourselves.", reference: "James 1:22, BSB" },
+        ],
+      },
+      {
+        id: "five-minute-devotional",
+        heading: "A five-minute devotional on James 1:19–27",
+        blocks: [
+          { steps: [
+            { name: "Read", text: "Read verses 19–27 slowly." },
+            { name: "Notice", text: "More than once, James warns against hearing without doing." },
+            { name: "Reflect", text: "Is someone you love trying to tell you something difficult? Before you offer advice today, give them room to say all of it." },
+            { name: "Pray", text: "Ask God for humility, and for the patience to act on what you hear." },
+          ] },
+        ],
+      },
+      {
+        id: "twenty-minute-study",
+        heading: "A twenty-minute study of the same verses",
+        blocks: [
+          { steps: [
+            { name: "Observe", text: "Read all of chapter 1, then come back to verses 19–27. Mark each instruction James gives, and each reason. Notice the person who looks in a mirror and then forgets what they saw." },
+            { name: "Interpret", text: "James uses the mirror to picture hearing without doing. Verses 21–25 are about receiving God's word and doing it, so ask whether \"quick to listen\" in verse 19 is only about other people. Then ask why verses 26–27 put the way we speak next to the care of orphans and widows." },
+            { name: "Check", text: "Now open a commentary or your study notes, and see where they agree with you and where they don't." },
+            { name: "Apply", text: "The passage asks for more than being a good listener. It describes people who humbly accept God's word and then do what it says: in how they speak, in how they care for others, and in keeping themselves from what is wrong in the world. You might listen before you speak today, and then do one practical thing for someone who is going through hardship." },
+          ] },
+          "Both can end in prayer. The study also helps you see why your response fits the passage.",
+        ],
+      },
+      {
+        id: "rhythm",
+        heading: "A simple rhythm for both",
+        blocks: [
+          "Try a short devotional on ordinary days, and one longer study when you have room. For the study, go back to a passage that raised a question that week, so you don't need a new topic. Write down three things:",
+          { list: [
+            "What the text says.",
+            "What you still don't understand.",
+            "One response that follows from it.",
+          ] },
+          "Take the hard questions to a pastor or a mature Christian you trust. You don't have to settle everything alone.",
+          "For the short days, see [how to start a daily devotional](/guides/how-to-start-a-daily-devotional). For the longer one, use the [inductive method](/guides/inductive-bible-study). [SOAP](/guides/soap-bible-study) sits between the two: it takes about fifteen minutes and ends in prayer.",
+        ],
+      },
+      {
+        id: "apps-and-study-bibles",
+        heading: "What if I use a devotional app or a study Bible?",
+        blocks: [
+          "A devotional can help you get started, whether a person or an AI wrote it. It is not Scripture, and it can be wrong. Read the passage it names, and the verses around it, for yourself. Then test what it says against the text.",
+          "A study Bible or a commentary helps with language, history, and difficult passages. Read the text first, and the notes after.",
+          "Unfold's readings are written by AI. The Bible reader and one introductory reading are free, and a full personalized series is part of Premium. You can read three [sample devotionals](/sample-devotionals) without the app, and every one of our [guides](/guides) works with a paper Bible and a notebook.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Do devotionals count as Bible study?", answer: "They can, if they take the meaning and the context of the passage seriously. Many devotionals only comment on a verse or two, so don't expect one to explain a whole book of the Bible." },
+      { question: "Does Bible study have to be long?", answer: "No. Ten careful minutes on one paragraph is real study." },
+      { question: "Do I need both every day?", answer: "No. Many weeks will be short devotionals with one longer study, and that is a good week." },
+    ],
+    related: ["/guides/how-to-start-a-daily-devotional", "/guides/inductive-bible-study", "/guides/soap-bible-study", "/sample-devotionals"],
   },
   {
     path: "/guides/soap-bible-study",
@@ -202,7 +289,7 @@ export const GUIDES: Article[] = [
     heading: "How to do an inductive Bible study",
     summary: "Inductive Bible study starts with the text and works toward a conclusion. You observe what the passage says, interpret what it meant to its first readers, and then apply it to your life, in that order. Most of the time goes to observation.",
     published: DATE,
-    updated: DATE,
+    updated: "2026-12-25",
     sections: [
       {
         id: "stages",
@@ -242,7 +329,7 @@ export const GUIDES: Article[] = [
       { question: "What is the difference between inductive and deductive Bible study?", answer: "Inductive study begins with a passage and draws a conclusion from it. Deductive study begins with a statement, such as a doctrine, and looks for passages that support or test it." },
       { question: "How is it different from SOAP?", answer: "SOAP is a short daily journaling format that ends in prayer. Inductive study spends much longer on observation and adds a separate interpretation stage." },
     ],
-    related: ["/guides/soap-bible-study", "/guides/verse-mapping", "/methods"],
+    related: ["/guides/bible-study-vs-devotional", "/guides/soap-bible-study", "/guides/verse-mapping", "/methods"],
   },
   {
     path: "/guides/verse-mapping",
