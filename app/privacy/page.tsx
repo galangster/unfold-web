@@ -17,7 +17,7 @@ export default function PrivacyPage() {
   return (
     <SitePage opening={<>
       <h1>Privacy Policy</h1>
-      <p className="opening-note">Last updated: December 24, 2026</p>
+      <p className="opening-note">Last updated: December 26, 2026</p>
     </>}>
 
         
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
           </p>
 
           <p>
-            Companion replies include up to the last 60 messages in that conversation, together with your first name, the name you gave your companion, the conversation style you chose, the title of the devotional you are on, which day you are on and how many days it has, the titles of your past series, your streak count, the time of day and your device&apos;s timezone. The companion can also look up lines you highlighted and short excerpts from your earlier conversations with it. If you ask for a reply to be regenerated, the previous reply and the reason you gave are sent too.
+            Companion replies include up to the last 60 messages in that conversation, together with your first name, the name you gave your companion, the conversation style you chose, the title of the devotional you are on, which day you are on and how many days it has, the titles of your past series, the time of day and your device&apos;s timezone. The companion can also look up lines you highlighted and short excerpts from your earlier conversations with it. If you ask for a reply to be regenerated, the previous reply and the reason you gave are sent too.
           </p>
 
           <p>
