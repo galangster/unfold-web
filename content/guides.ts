@@ -11,7 +11,7 @@ export const GUIDES: Article[] = [
     heading: "How to start a daily devotional",
     summary: "Pick one time of day, read one short passage, ask one question about it, and answer God in a sentence or two of prayer. Ten minutes is enough. Start with seven days in one book, so you never have to decide what to read next.",
     published: DATE,
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     sections: [
       {
         id: "ten-minutes",
@@ -80,8 +80,8 @@ export const GUIDES: Article[] = [
     description: "A devotional turns a passage into prayer and a response today. Bible study asks what it means first. Compare both on James 1:19-27, and see which one to do.",
     heading: "Bible study vs. a devotional: what’s the difference?",
     summary: "A devotional helps you turn a passage of Scripture into prayer, reflection, and a faithful response today. Bible study asks you to slow down and find out what the passage says and means in its context before you apply it. They are not rivals. They can be two parts of one time with God.",
-    published: "2026-12-25",
-    updated: "2026-12-25",
+    published: "2026-12-26",
+    updated: "2026-12-26",
     sections: [
       {
         id: "which-one",
@@ -289,7 +289,7 @@ export const GUIDES: Article[] = [
     heading: "How to do an inductive Bible study",
     summary: "Inductive Bible study starts with the text and works toward a conclusion. You observe what the passage says, interpret what it meant to its first readers, and then apply it to your life, in that order. Most of the time goes to observation.",
     published: DATE,
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     sections: [
       {
         id: "stages",
