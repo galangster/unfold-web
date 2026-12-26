@@ -18,7 +18,7 @@ const features = [
   { name: "Personalized daily devotionals", text: "Tell Unfold what you are walking through and what you hope to learn. Each series brings Scripture, a devotional reflection, and questions for your own response together in one daily reading." },
   { name: "Bible reading and study", text: "Read the Berean Standard Bible or King James Version, highlight a verse, and return to it later. Unfold includes 32 study methods, from SOAP journaling to verse-by-verse study and Lectio Divina." },
   { name: "Prayer and reflection", text: "Keep prayers and journal entries alongside your reading. When you don't know what to write, a guided prompt gives you a question to start from." },
-  { name: "Check-ins and reminders", text: "Premium adds midday and evening check-ins to your daily reading. Optional reminders and reading streaks help you keep the habit." },
+  { name: "Check-ins and reminders", text: "Premium adds midday and evening check-ins to your daily reading. Optional reminders help you come back, and nothing is lost when you miss a day." },
 ];
 
 const differences = [
